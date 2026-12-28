@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Apprendre le SQL — parcours professionnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<style>
+:root{
+  --fond:#eef2f7; --surface:#ffffff; --surface2:#e6edf6; --texte:#10233c; --doux:#4d647f;
+  --bord:#c9d6e6; --accent:#0b6bcb; --accent2:#e8590c; --vert:#087f5b; --rouge:#c92a2a;
+  --code-fond:#0b1d33; --code-texte:#d8ecff; --ombre:0 14px 34px rgba(16,35,60,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{--fond:#081423;--surface:#0e2138;--surface2:#132c49;--texte:#eaf2fb;--doux:#a9bfd6;
+  --bord:#24425f;--accent:#4dabf7;--accent2:#ffa94d;--vert:#51cf66;--rouge:#ff8787;
+  --code-fond:#05101e;--code-texte:#d8ecff;--ombre:0 14px 34px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:"Source Sans 3",system-ui,sans-serif;font-size:17px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.12;margin:0}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem}
+p{margin:.6em 0}
+a{color:var(--accent);font-weight:700}
+code,pre,textarea,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.conteneur{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:56px 0 8px}
+.surtitre{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
+.intro{color:var(--doux);max-width:760px;font-size:1.08rem}
+/* Navigation */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bord)}
+.nav-interieur{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-interieur .marque{font-family:Archivo,sans-serif;font-weight:900;margin-right:auto;padding:8px 0}
+.nav-interieur .marque span{color:var(--accent)}
+nav a{color:var(--texte);text-decoration:none;font-weight:600;font-size:.95rem;padding:9px 10px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--surface2)}
+.pastille-progression{font-family:"IBM Plex Mono",monospace;font-size:.82rem;background:var(--surface2);border:1px solid var(--bord);border-radius:999px;padding:7px 12px;white-space:nowrap}
+/* Boutons */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;border:1px solid var(--bord);background:var(--surface);color:var(--texte);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.bouton:hover{border-color:var(--accent)}
+.bouton.principal{background:var(--accent);border-color:var(--accent);color:#fff}
+.bouton.orange{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.bouton.petit{min-height:40px;padding:7px 13px;font-size:.93rem}
+.bouton:disabled{opacity:.55;cursor:wait}
+/* Héros */
+.heros{padding:64px 0 40px;background:linear-gradient(160deg,var(--surface2),var(--fond) 65%)}
+.heros-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.heros .accroche{font-size:1.18rem;color:var(--doux);max-width:560px}
+.etiquettes{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.etiquette{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;border:1px solid var(--bord);background:var(--surface);border-radius:999px;padding:6px 12px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.terminal{background:var(--code-fond);color:var(--code-texte);border-radius:16px;box-shadow:var(--ombre);overflow:hidden}
+.terminal-barre{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.14);font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:#9db8d2}
+.point{width:11px;height:11px;border-radius:50%}
+.terminal pre{margin:0;padding:18px;font-size:.92rem;white-space:pre-wrap;word-break:break-word}
+.terminal .motcle{color:#ffa94d;font-weight:600}
+.terminal .chaine{color:#8ce99a}
+.mini-resultat{margin:0 18px 18px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;font-family:"IBM Plex Mono",monospace;font-size:.85rem}
+.mini-resultat table{width:100%;border-collapse:collapse}
+.mini-resultat th,.mini-resultat td{padding:8px 12px;text-align:left}
+.mini-resultat th{background:rgba(255,255,255,.1);color:#fff}
+.chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.chiffre{background:var(--surface);border:1px solid var(--bord);border-radius:14px;padding:18px}
+.chiffre b{font-family:Archivo,sans-serif;font-size:1.9rem;display:block}
+.chiffre span{color:var(--doux);font-size:.93rem}
+/* Cartes et grilles */
+.grille{display:grid;gap:16px;margin-top:26px}
+.grille.c2{grid-template-columns:repeat(2,1fr)}
+.grille.c3{grid-template-columns:repeat(3,1fr)}
+.carte{background:var(--surface);border:1px solid var(--bord);border-radius:16px;padding:22px}
+.carte p{color:var(--doux)}
+.carte .numero{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent2)}
+/* Leçons */
+details.lecon{background:var(--surface);border:1px solid var(--bord);border-radius:16px;margin-top:14px;overflow:hidden}
+details.lecon summary{cursor:pointer;padding:20px 22px;font-family:Archivo,sans-serif;font-weight:800;font-size:1.08rem;min-height:44px;list-style:none;display:flex;gap:12px;align-items:baseline}
+details.lecon summary::-webkit-details-marker{display:none}
+details.lecon summary .num{font-family:"IBM Plex Mono",monospace;color:var(--accent2);font-size:.9rem}
+details.lecon summary .niveau{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;color:var(--doux);border:1px solid var(--bord);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.lecon-corps{padding:0 22px 22px;color:var(--doux)}
+.lecon-corps strong{color:var(--texte)}
+.piege{border:1px dashed var(--accent2);border-radius:12px;padding:14px 16px;margin-top:14px;color:var(--texte);background:color-mix(in srgb,var(--accent2) 7%,var(--surface))}
+.piege b{color:var(--accent2)}
+pre.code{background:var(--code-fond);color:var(--code-texte);border-radius:12px;padding:16px;font-size:.9rem;white-space:pre-wrap;word-break:break-word;margin:14px 0 0}
+.bloc-code{position:relative}
+.bloc-code .copier{position:absolute;top:8px;right:8px;min-height:36px;padding:5px 11px;font-size:.82rem;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font:inherit;font-weight:700}
+/* Ordre d'exécution */
+.ordre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+.ordre .etape{font-family:"IBM Plex Mono",monospace;font-weight:600;background:var(--surface);border:1px solid var(--bord);border-radius:10px;padding:10px 14px}
+.ordre .fleche{color:var(--accent2);font-weight:900}
+/* Atelier */
+.atelier{background:var(--surface);border:1px solid var(--bord);border-radius:18px;box-shadow:var(--ombre);overflow:hidden;margin-top:26px}
+.atelier-barre{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--bord);background:var(--surface2)}
+.atelier-barre b{font-family:Archivo,sans-serif;margin-right:auto}
+.etat{font-family:"IBM Plex Mono",monospace;font-size:.83rem;color:var(--doux)}
+.etat.ok{color:var(--vert);font-weight:600}
+.atelier-grille{display:grid;grid-template-columns:270px 1fr}
+.schema{border-right:1px solid var(--bord);padding:18px}
+.schema h3{margin-bottom:6px}
+.schema p{color:var(--doux);font-size:.92rem}
+.table-bouton{display:block;width:100%;text-align:left;background:var(--fond);border:1px solid var(--bord);border-radius:12px;padding:12px 14px;margin-top:10px;cursor:pointer;color:var(--texte);font:inherit;min-height:44px}
+.table-bouton:hover{border-color:var(--accent)}
+.table-bouton b{font-family:"IBM Plex Mono",monospace}
+.table-bouton span{display:block;color:var(--doux);font-size:.83rem;font-family:"IBM Plex Mono",monospace;word-break:break-word}
+.editeur{padding:18px;min-width:0}
+.editeur label{font-weight:700;display:block;margin-bottom:8px}
+textarea#requete{width:100%;min-height:170px;resize:vertical;background:var(--code-fond);color:var(--code-texte);border:1px solid var(--bord);border-radius:12px;padding:16px;font-size:.95rem;line-height:1.6}
+.barre-outils{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+select{font:inherit;min-height:46px;border-radius:10px;border:1px solid var(--bord);background:var(--surface);color:var(--texte);padding:8px 10px;max-width:100%}
+.raccourci{color:var(--doux);font-size:.88rem}
+.message{border-radius:12px;padding:14px 16px;margin-top:16px;display:none}
+.message.visible{display:block}
+.message.erreur{background:color-mix(in srgb,var(--rouge) 10%,var(--surface));border:1px solid var(--rouge)}
+.message.succes{background:color-mix(in srgb,var(--vert) 12%,var(--surface));border:1px solid var(--vert)}
+.message.info{background:var(--surface2);border:1px solid var(--bord)}
+.resultat{margin-top:16px}
+.resultat-meta{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--doux);margin-bottom:8px}
+.resultat table{width:100%;border-collapse:collapse;font-size:.92rem}
+.resultat th,.resultat td{border:1px solid var(--bord);padding:8px 10px;text-align:left;word-break:break-word;vertical-align:top}
+.resultat th{background:var(--surface2);font-family:"IBM Plex Mono",monospace;font-size:.83rem}
+.resultat td{font-family:"IBM Plex Mono",monospace;font-size:.88rem}
+.resultat .nul{color:var(--doux);font-style:italic}
+/* Exercices */
+.progression{height:14px;background:var(--surface2);border:1px solid var(--bord);border-radius:999px;overflow:hidden;margin-top:18px}
+.progression div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--vert));transition:width .4s}
+.exercice{display:flex;flex-direction:column}
+.exercice.reussi{border-color:var(--vert)}
+.exercice .entete{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.niveau-etiquette{font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid var(--bord);color:var(--doux)}
+.niveau-etiquette.facile{color:var(--vert);border-color:var(--vert)}
+.niveau-etiquette.moyen{color:var(--accent2);border-color:var(--accent2)}
+.niveau-etiquette.avance{color:var(--rouge);border-color:var(--rouge)}
+.coche{margin-left:auto;font-weight:800;color:var(--vert);display:none}
+.exercice.reussi .coche{display:inline}
+.exercice .actions{margin-top:auto;padding-top:16px}
+.exercice details{margin-top:10px}
+.exercice summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;color:var(--accent)}
+/* Comparateur */
+.onglets{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.onglet{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--bord);background:var(--surface);color:var(--texte);font:inherit;font-weight:700;cursor:pointer}
+.onglet.actif{background:var(--accent);border-color:var(--accent);color:#fff}
+.comparaison{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.comparaison .carte h3 .sous{display:block;font-family:"Source Sans 3",sans-serif;font-weight:600;color:var(--doux);font-size:.9rem;margin-top:3px}
+.note-comparaison{color:var(--doux);margin-top:14px}
+/* Étapes */
+.etapes{counter-reset:etape;margin-top:26px;display:grid;gap:14px}
+.etape-ligne{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;background:var(--surface);border:1px solid var(--bord);border-radius:16px;padding:20px}
+.etape-ligne>div{min-width:0}
+.etape-ligne code{word-break:break-word}
+.etape-ligne::before{counter-increment:etape;content:counter(etape);font-family:Archivo,sans-serif;font-weight:900;font-size:1.3rem;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center}
+.etape-ligne p{color:var(--doux)}
+.etape-ligne pre.code{margin-top:10px}
+/* Quiz */
+.quiz-question{margin-top:16px}
+.quiz-choix{display:grid;gap:9px;margin-top:12px}
+.quiz-choix button{text-align:left;min-height:46px;padding:11px 15px;border-radius:11px;border:1px solid var(--bord);background:var(--fond);color:var(--texte);font:inherit;cursor:pointer}
+.quiz-choix button.bonne{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 13%,var(--surface));font-weight:700}
+.quiz-choix button.mauvaise{border-color:var(--rouge);background:color-mix(in srgb,var(--rouge) 10%,var(--surface))}
+.quiz-retour{margin-top:10px;color:var(--doux);display:none}
+.quiz-retour.visible{display:block}
+footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--doux)}
+@media (max-width:900px){
+  .heros-grille{grid-template-columns:1fr}
+  .chiffres{grid-template-columns:repeat(2,1fr)}
+  .grille.c2,.grille.c3,.comparaison{grid-template-columns:1fr}
+  .atelier-grille{grid-template-columns:1fr}
+  .schema{border-right:none;border-bottom:1px solid var(--bord)}
+  section{padding-top:42px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progression div{transition:none}}
+@media print{nav,.actions,.barre-outils,.onglets{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigation principale">
+  <div class="nav-interieur">
+    <span class="marque">SQL<span>.</span>atelier</span>
+    <a href="#parcours">Parcours</a>
+    <a href="#atelier">Atelier</a>
+    <a href="#exercices">Exercices</a>
+    <a href="#dialectes">Oracle / Snowflake</a>
+    <a href="#donnees">Données</a>
+    <a href="#git">Git et hébergement</a>
+    <span class="pastille-progression" id="pastille-progression">0 / 10 exercices</span>
+  </div>
+</nav>
+
+<header class="heros">
+  <div class="conteneur">
+    <div class="heros-grille">
+      <div>
+        <p class="surtitre">Objectif professionnel · en français</p>
+        <h1>Apprends le SQL comme on l’utilise au travail.</h1>
+        <p class="accroche">Clients, commandes, chiffre d’affaires, employés : tu écris de vraies requêtes, tu les exécutes ici même, et tu apprends au passage ce qui change entre Oracle, Snowflake et ton outil du quotidien, DBeaver.</p>
+        <div class="etiquettes">
+          <span class="etiquette">Oracle</span><span class="etiquette">Snowflake</span>
+          <span class="etiquette">DBeaver</span><span class="etiquette">Données d’entreprise</span>
+          <span class="etiquette">Code source téléchargeable</span>
+        </div>
+        <div class="actions">
+          <a class="bouton principal" href="#atelier">Ouvrir l’atelier SQL</a>
+          <a class="bouton" href="#parcours">Voir le parcours</a>
+        </div>
+      </div>
+      <div class="terminal" aria-label="Exemple de requête SQL et son résultat">
+        <div class="terminal-barre"><span class="point" style="background:#ff6b6b"></span><span class="point" style="background:#ffd43b"></span><span class="point" style="background:#51cf66"></span>&nbsp;requete.sql — base d’entraînement</div>
+        <pre><span class="motcle">SELECT</span> c.nom,
+       <span class="motcle">SUM</span>(l.quantite * l.prix_unitaire) <span class="motcle">AS</span> chiffre_affaires
+<span class="motcle">FROM</span> clients c
+<span class="motcle">JOIN</span> commandes co <span class="motcle">ON</span> co.client_id = c.id
+<span class="motcle">JOIN</span> lignes_commande l <span class="motcle">ON</span> l.commande_id = co.id
+<span class="motcle">WHERE</span> co.statut = <span class="chaine">'livrée'</span>
+<span class="motcle">GROUP BY</span> c.nom
+<span class="motcle">ORDER BY</span> chiffre_affaires <span class="motcle">DESC</span>;</pre>
+        <div class="mini-resultat"><table>
+          <tr><th>nom</th><th>chiffre_affaires</th></tr>
+          <tr><td>Atlas Négoce</td><td>14 620 €</td></tr>
+          <tr><td>Sahel Distribution</td><td>12 143 €</td></tr>
+          <tr><td>Rhône Industrie</td><td>11 810 €</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="chiffres">
+      <div class="chiffre"><b>6</b><span>modules, du filtre simple aux fonctions fenêtre</span></div>
+      <div class="chiffre"><b>10</b><span>exercices corrigés automatiquement</span></div>
+      <div class="chiffre"><b>5</b><span>tables métier à interroger librement</span></div>
+      <div class="chiffre"><b>3</b><span>dialectes comparés : Oracle, Snowflake, atelier</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="conteneur">
+
+<section id="parcours">
+  <p class="surtitre">Le parcours</p>
+  <h2>Six modules, dans l’ordre où un poste te les demandera</h2>
+  <p class="intro">Chaque module tient en une idée, un exemple exécutable dans l’atelier ci-dessous, et le piège qui coûte cher en entreprise. Ouvre un module, lis, puis va tester.</p>
+  <div id="liste-lecons"></div>
+
+  <h3 style="margin-top:36px">L’ordre dans lequel la base lit ta requête</h3>
+  <p class="intro">Tu écris <code>SELECT</code> en premier, mais la base commence par <code>FROM</code>. C’est pour cela qu’un alias créé dans <code>SELECT</code> est inutilisable dans <code>WHERE</code>, et que <code>HAVING</code> filtre après le regroupement.</p>
+  <div class="ordre" aria-label="Ordre d'exécution d'une requête">
+    <span class="etape">FROM / JOIN</span><span class="fleche">→</span>
+    <span class="etape">WHERE</span><span class="fleche">→</span>
+    <span class="etape">GROUP BY</span><span class="fleche">→</span>
+    <span class="etape">HAVING</span><span class="fleche">→</span>
+    <span class="etape">SELECT</span><span class="fleche">→</span>
+    <span class="etape">ORDER BY</span><span class="fleche">→</span>
+    <span class="etape">LIMIT</span>
+  </div>
+
+  <div class="grille c2">
+    <div class="carte"><span class="numero">Semaines 1–2</span><h3>Les fondations</h3><p>Modules 1 à 3, puis les exercices 1 à 5. Objectif : répondre seul à « combien a-t-on vendu, à qui, et où ? » sans aide.</p></div>
+    <div class="carte"><span class="numero">Semaines 3–4</span><h3>Le niveau confirmé</h3><p>Modules 4 à 6, exercices 6 à 10, et une première connexion DBeaver à une vraie base. Objectif : classements, cumuls et requêtes relisibles par un collègue.</p></div>
+  </div>
+</section>
+
+<section id="atelier">
+  <p class="surtitre">Atelier SQL</p>
+  <h2>Écris, exécute, corrige : la base est réelle</h2>
+  <p class="intro">Une base SQLite tourne dans ton navigateur, avec des données d’entreprise fictives inspirées des schémas d’exemple Oracle (ressources humaines, commandes clients) et des tables de ventes type TPC-H de Snowflake. Rien n’est envoyé sur un serveur : tu peux même essayer <code>INSERT</code>, <code>UPDATE</code> ou <code>DELETE</code>, puis réinitialiser.</p>
+  <div class="atelier">
+    <div class="atelier-barre">
+      <b>Base d’entraînement « ventes et employés »</b>
+      <span class="etat" id="etat-base">Chargement de la base…</span>
+    </div>
+    <div class="atelier-grille">
+      <aside class="schema">
+        <h3>Les tables</h3>
+        <p>Touche une table pour l’afficher dans l’éditeur.</p>
+        <div id="liste-tables"></div>
+      </aside>
+      <div class="editeur">
+        <label for="requete">Ta requête SQL</label>
+        <textarea id="requete" spellcheck="false">SELECT c.nom, c.ville, COUNT(co.id) AS nb_commandes
+FROM clients c
+LEFT JOIN commandes co ON co.client_id = c.id
+GROUP BY c.nom, c.ville
+ORDER BY nb_commandes DESC;</textarea>
+        <div class="barre-outils">
+          <button class="bouton principal" id="bouton-executer" disabled>▶ Exécuter</button>
+          <button class="bouton" id="bouton-verifier" disabled>Vérifier l’exercice en cours</button>
+          <button class="bouton" id="bouton-reinitialiser" disabled>Réinitialiser les données</button>
+          <select id="exemples" aria-label="Charger un exemple de requête">
+            <option value="">Charger un exemple…</option>
+          </select>
+        </div>
+        <p class="raccourci">Astuce : <span class="mono">Ctrl + Entrée</span> exécute la requête, comme dans DBeaver. <span id="exercice-en-cours">Aucun exercice chargé pour le moment.</span></p>
+        <div class="message" id="message" role="status"></div>
+        <div class="resultat" id="resultat"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="exercices">
+  <p class="surtitre">Exercices corrigés</p>
+  <h2>Dix questions métier, vérifiées automatiquement</h2>
+  <p class="intro">Charge un exercice dans l’atelier, écris ta requête, exécute-la pour voir le résultat, puis appuie sur « Vérifier l’exercice en cours ». La correction compare ton résultat à celui attendu, ligne par ligne — une autre écriture correcte est acceptée.</p>
+  <div class="progression" aria-label="Progression des exercices"><div id="barre-progression"></div></div>
+  <p class="etat" id="texte-progression" style="margin-top:8px">0 exercice réussi sur 10. La progression reste dans cette session.</p>
+  <div class="grille c2" id="liste-exercices"></div>
+</section>
+
+<section id="dialectes">
+  <p class="surtitre">Oracle, Snowflake et l’atelier</p>
+  <h2>Le même SQL, quelques accents différents</h2>
+  <p class="intro">Le cœur du langage est commun : <code>SELECT</code>, <code>JOIN</code>, <code>GROUP BY</code> et les fonctions fenêtre s’écrivent presque pareil partout. Ce sont les fonctions et les limites qui changent. Choisis un besoin, compare les trois écritures.</p>
+  <div class="onglets" id="onglets-dialectes" role="tablist" aria-label="Choisir un besoin à comparer"></div>
+  <div class="comparaison" id="comparaison"></div>
+  <p class="note-comparaison" id="note-comparaison"></p>
+
+  <div class="grille c3">
+    <div class="carte"><h3>Oracle</h3><p>Base transactionnelle historique des grandes entreprises. Points de vigilance : <code>SYSDATE</code>, <code>NVL</code>, la table <code>DUAL</code>, <code>ROWNUM</code> (ancien) ou <code>FETCH FIRST</code> (moderne), et des chaînes vides traitées comme <code>NULL</code>.</p></div>
+    <div class="carte"><h3>Snowflake</h3><p>Entrepôt de données dans le nuage, pensé pour l’analyse de gros volumes. Conforts appréciés : <code>LIMIT</code>, <code>ILIKE</code>, <code>QUALIFY</code> pour filtrer après une fonction fenêtre, et la lecture directe de JSON avec <code>VARIANT</code>.</p></div>
+    <div class="carte"><h3>DBeaver</h3><p>Ce n’est pas une base de données : c’est le logiciel client, gratuit et open source, qui se connecte à Oracle, Snowflake, PostgreSQL, SQLite et bien d’autres. Tu y écris ton SQL, tu explores les tables, tu exportes en CSV.</p></div>
+  </div>
+</section>
+
+<section id="dbeaver">
+  <p class="surtitre">Passer au réel avec DBeaver</p>
+  <h2>Ton premier branchement, pas à pas</h2>
+  <div class="etapes">
+    <div class="etape-ligne"><div><h3>Installe DBeaver Community</h3><p>C’est l’édition gratuite et open source, pour Windows, macOS et Linux. Un tutoriel complet en français est lié dans la section des données ci-dessous.</p></div></div>
+    <div class="etape-ligne"><div><h3>Crée une connexion</h3><p>Menu « Base de données » → « Nouvelle connexion », choisis le type (Oracle, Snowflake, SQLite…), puis renseigne l’hôte, le port, la base, l’utilisateur et le mot de passe fournis par ton entreprise ou ton compte d’essai. Clique sur « Tester la connexion » : DBeaver télécharge le pilote nécessaire la première fois.</p></div></div>
+    <div class="etape-ligne"><div><h3>Commence en lecture seule</h3><p>Sur une base de travail, débute toujours par des <code>SELECT</code> avec une limite, et vérifie le nombre de lignes avant tout <code>UPDATE</code> ou <code>DELETE</code>. Un <code>WHERE</code> oublié ne pardonne pas.</p>
+    <div class="bloc-code"><pre class="code">SELECT *
+FROM clients
+FETCH FIRST 20 ROWS ONLY;  -- Oracle ; LIMIT 20 sur Snowflake</pre></div></div></div>
+    <div class="etape-ligne"><div><h3>Explore, exécute, exporte</h3><p>Le navigateur de gauche montre schémas, tables et colonnes. <span class="mono">Ctrl + Entrée</span> exécute la requête sous le curseur, <span class="mono">Alt + X</span> tout le script. Clic droit sur un résultat → exporter en CSV ou Excel pour partager ton analyse.</p></div></div>
+    <div class="etape-ligne"><div><h3>Reproduis l’atelier chez toi</h3><p>Télécharge le script de données de ce site (section Git ci-dessous), crée une connexion SQLite dans DBeaver pointant sur un nouveau fichier, puis exécute le script : tu retrouves exactement les cinq tables d’entraînement, hors ligne.</p></div></div>
+  </div>
+</section>
+
+<section id="donnees">
+  <p class="surtitre">Données d’exemple</p>
+  <h2>Les bases d’entraînement des éditeurs, et ce qu’elles sont vraiment</h2>
+  <p class="intro">Tu m’as demandé de m’appuyer sur les données ouvertes d’Oracle, Snowflake et DBeaver. Voici la carte honnête : ce qui est open source, ce qui est simplement partagé, et où les récupérer.</p>
+  <div class="grille c2">
+    <div class="carte">
+      <h3>Oracle — schémas d’exemple HR, CO, SH</h3>
+      <p>Oracle publie ses schémas d’exemple sur GitHub sous licence MIT : <strong>HR</strong> (employés, départements — parfait pour débuter), <strong>CO</strong> (commandes clients, avec du JSON) et <strong>SH</strong> (historique de ventes, gros volumes). Notre table <code>employes</code> s’inspire de HR, nos commandes de CO. Attention : les scripts d’installation suppriment les comptes HR, OE, PM, SH existants — à n’installer que sur une base d’essai.</p>
+      <p><a href="https://github.com/oracle-samples/db-sample-schemas" target="_blank" rel="noopener">Dépôt officiel Oracle sur GitHub</a></p>
+    </div>
+    <div class="carte">
+      <h3>Snowflake — SNOWFLAKE_SAMPLE_DATA (TPC-H)</h3>
+      <p>Chaque compte Snowflake contient la base partagée <code>SNOWFLAKE_SAMPLE_DATA</code>, avec les données TPC-H en quatre tailles (<code>TPCH_SF1</code> à <code>TPCH_SF1000</code>) : clients, commandes, lignes, fournisseurs, sur des millions de lignes. Ce n’est pas de l’open source à télécharger, mais un jeu d’entraînement intégré, idéal pour tester des requêtes analytiques réalistes.</p>
+      <p><a href="https://docs.snowflake.com/fr/user-guide/sample-data-tpch" target="_blank" rel="noopener">Documentation Snowflake en français</a></p>
+    </div>
+    <div class="carte">
+      <h3>DBeaver — le client open source</h3>
+      <p>DBeaver Community est le maillon réellement open source de ta liste : un client universel qui parle à presque toutes les bases via JDBC. C’est lui qui te servira au quotidien pour interroger Oracle ou Snowflake, explorer un schéma inconnu et exporter tes résultats.</p>
+      <p><a href="https://www.beekeeperstudio.io/fr/blog/how-to-use-dbeaver/" target="_blank" rel="noopener">Tutoriel DBeaver pas à pas en français</a></p>
+    </div>
+    <div class="carte">
+      <h3>Pour aller plus loin</h3>
+      <p>Quand les cinq tables d’ici te sembleront petites, les classiques d’entraînement s’appellent <strong>Sakila</strong> et <strong>Pagila</strong> (location de films, MySQL et PostgreSQL) et <strong>Chinook</strong> (magasin de musique, disponible pour SQLite — donc directement ouvrable dans DBeaver). Cherche-les par leur nom, vérifie toujours la licence avant un usage professionnel.</p>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <p class="surtitre">Vérifie tes réflexes</p>
+  <h2>Quatre questions que les entretiens adorent</h2>
+  <div class="grille c2" id="liste-quiz"></div>
+</section>
+
+<section id="git">
+  <p class="surtitre">Ton code, ton hébergement</p>
+  <h2>Tu as déjà Git : voici comment ce site devient le tien</h2>
+  <p class="intro">Ce site tient en un seul fichier <code>index.html</code> : aucun serveur, aucune compilation. Seule condition pour l’atelier : une connexion Internet, le temps de charger le moteur SQL et les polices depuis leurs réseaux de diffusion. Tu peux le télécharger, le versionner avec Git, le modifier, et le publier gratuitement avec GitHub Pages. Tu es l’administrateur de ton dépôt : le code source est entièrement à toi.</p>
+  <div class="actions">
+    <button class="bouton principal" id="telecharger-source">Télécharger le code source (index.html)</button>
+    <button class="bouton" id="telecharger-donnees">Télécharger les données (donnees.sql)</button>
+    <button class="bouton" id="telecharger-readme">Télécharger le guide (README.md)</button>
+  </div>
+  <div class="etapes">
+    <div class="etape-ligne"><div><h3>Crée le dossier du projet</h3><p>Place les fichiers téléchargés dans un dossier, par exemple <code>apprendre-sql</code>. La structure suffit telle quelle :</p>
+    <div class="bloc-code"><pre class="code">apprendre-sql/
+├── index.html    ← le site complet
+├── donnees.sql   ← les 5 tables, à rejouer dans DBeaver
+└── README.md     ← le guide du projet</pre></div></div></div>
+    <div class="etape-ligne"><div><h3>Initialise Git et fais ton premier commit</h3>
+    <div class="bloc-code"><pre class="code">cd apprendre-sql
+git init -b main
+git add .
+git commit -m "Premier site pour apprendre le SQL"</pre></div></div></div>
+    <div class="etape-ligne"><div><h3>Crée un dépôt vide sur GitHub, puis pousse</h3><p>Sur GitHub, crée un dépôt nommé par exemple <code>apprendre-sql</code>, sans fichier README initial. Remplace <code>TON-PSEUDO</code> par ton nom d’utilisateur :</p>
+    <div class="bloc-code"><pre class="code">git remote add origin https://github.com/TON-PSEUDO/apprendre-sql.git
+git push -u origin main</pre></div></div></div>
+    <div class="etape-ligne"><div><h3>Active GitHub Pages</h3><p>Dans ton dépôt : <strong>Settings</strong> → <strong>Pages</strong> → sous « Build and deployment », choisis <strong>Deploy from a branch</strong>, la branche <code>main</code> et le dossier <code>/ (root)</code>, puis <strong>Save</strong>. Quelques minutes plus tard, ton site répond à l’adresse <code>https://TON-PSEUDO.github.io/apprendre-sql/</code>. Chaque <code>git push</code> mettra le site à jour.</p>
+    <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site?apiVersion=2022-11-28" target="_blank" rel="noopener">Documentation officielle GitHub Pages</a></p></div></div>
+    <div class="etape-ligne"><div><h3>Deux règles de sécurité</h3><p>Un site GitHub Pages est public, même si le dépôt est privé avec certains plans : ne mets jamais de mot de passe, de clé d’accès ni de vraies données clients dans le dépôt. Et si tu ajoutes un jour des comptes utilisateurs ou une progression sauvegardée sur serveur, il faudra un hébergement avec base de données — GitHub Pages ne sert que des fichiers statiques, ce qui suffit largement pour apprendre.</p></div></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="conteneur">
+    <p><strong>SQL.atelier</strong> — parcours professionnel en français. Données d’entraînement fictives, inspirées des schémas d’exemple Oracle et des tables de ventes TPC-H de Snowflake. À toi de jouer : une requête par jour vaut mieux qu’un marathon le dimanche.</p>
+  </div>
+</footer>
+<script>
+"use strict";
+/* ============ Données d'entraînement ============ */
+var GRAINE = [
+"-- Base d'entraînement « ventes et employés »",
+"-- Inspirée des schémas d'exemple Oracle (HR, CO) et des ventes TPC-H (Snowflake).",
+"-- Rejouable dans DBeaver sur une connexion SQLite neuve.",
+"",
+"CREATE TABLE clients (",
+"  id INTEGER PRIMARY KEY,",
+"  nom TEXT NOT NULL,",
+"  ville TEXT,",
+"  pays TEXT,",
+"  segment TEXT,",
+"  date_inscription TEXT",
+");",
+"INSERT INTO clients VALUES",
+"(1,'Atlas Négoce','Casablanca','Maroc','grand compte','2023-02-14'),",
+"(2,'Sahel Distribution','Dakar','Sénégal','grand compte','2023-05-02'),",
+"(3,'Hexagone Conseil','Paris','France','PME','2024-01-19'),",
+"(4,'Lumière Média','Paris','France','PME','2024-03-08'),",
+"(5,'Baobab Logistique','Dakar','Sénégal','PME','2024-06-21'),",
+"(6,'Rhône Industrie','Lyon','France','grand compte','2022-11-30'),",
+"(7,'Ivoire Agro','Abidjan','Côte d''Ivoire','PME','2025-01-12'),",
+"(8,'Seine Immobilier','Paris','France','grand compte','2023-09-15'),",
+"(9,'Alizé Tourisme','Saint-Louis','Sénégal','TPE','2025-04-03'),",
+"(10,'Nord Littoral','Lille','France','TPE','2025-07-25');",
+"",
+"CREATE TABLE produits (",
+"  id INTEGER PRIMARY KEY,",
+"  nom TEXT NOT NULL,",
+"  categorie TEXT,",
+"  prix REAL,",
+"  stock INTEGER",
+");",
+"INSERT INTO produits VALUES",
+"(1,'Ordinateur portable 14 pouces','informatique',1199,42),",
+"(2,'Écran 27 pouces','informatique',349,87),",
+"(3,'Clavier mécanique','informatique',129,210),",
+"(4,'Licence bureautique annuelle','logiciel',149,999),",
+"(5,'Licence analyse de données','logiciel',899,999),",
+"(6,'Formation SQL 2 jours','service',1450,20),",
+"(7,'Audit base de données','service',2900,8),",
+"(8,'Disque SSD 1 To','informatique',119,156),",
+"(9,'Chaise ergonomique','mobilier',449,35),",
+"(10,'Imprimante laser','informatique',279,0);",
+"",
+"CREATE TABLE commandes (",
+"  id INTEGER PRIMARY KEY,",
+"  client_id INTEGER REFERENCES clients(id),",
+"  date_commande TEXT,",
+"  statut TEXT,",
+"  canal TEXT",
+");",
+"INSERT INTO commandes VALUES",
+"(101,1,'2025-09-04','livrée','commercial'),",
+"(102,2,'2025-09-18','livrée','en ligne'),",
+"(103,3,'2025-10-02','livrée','en ligne'),",
+"(104,6,'2025-10-21','livrée','commercial'),",
+"(105,2,'2025-11-06','livrée','commercial'),",
+"(106,8,'2025-11-19','livrée','en ligne'),",
+"(107,4,'2025-12-03','annulée','en ligne'),",
+"(108,1,'2025-12-15','livrée','commercial'),",
+"(109,5,'2026-01-09','livrée','en ligne'),",
+"(110,3,'2026-01-22','livrée','en ligne'),",
+"(111,7,'2026-02-05','en cours','commercial'),",
+"(112,6,'2026-02-17','livrée','commercial'),",
+"(113,9,'2026-03-02','en cours','en ligne'),",
+"(114,2,'2026-03-20','livrée','en ligne');",
+"",
+"CREATE TABLE lignes_commande (",
+"  id INTEGER PRIMARY KEY,",
+"  commande_id INTEGER REFERENCES commandes(id),",
+"  produit_id INTEGER REFERENCES produits(id),",
+"  quantite INTEGER,",
+"  prix_unitaire REAL",
+");",
+"INSERT INTO lignes_commande VALUES",
+"(1,101,1,4,1150),(2,101,2,4,330),(3,102,5,3,850),(4,102,6,2,1400),",
+"(5,103,4,12,140),(6,103,3,6,120),(7,104,7,1,2800),(8,104,5,2,880),",
+"(9,105,1,3,1170),(10,105,8,6,110),(11,106,9,8,430),(12,107,2,2,340),",
+"(13,108,6,4,1450),(14,108,4,20,145),(15,109,8,10,115),(16,109,3,10,125),",
+"(17,110,5,1,899),(18,110,4,5,149),(19,111,1,2,1199),(20,112,7,2,2900),",
+"(21,112,6,1,1450),(22,113,4,3,149),(23,114,2,5,345),(24,114,9,2,449);",
+"",
+"CREATE TABLE employes (",
+"  id INTEGER PRIMARY KEY,",
+"  nom TEXT NOT NULL,",
+"  poste TEXT,",
+"  departement TEXT,",
+"  salaire REAL,",
+"  manager_id INTEGER REFERENCES employes(id),",
+"  date_embauche TEXT",
+");",
+"INSERT INTO employes VALUES",
+"(1,'Awa Ndiaye','directrice des ventes','ventes',7200,NULL,'2019-03-04'),",
+"(2,'Karim Benali','commercial senior','ventes',4600,1,'2020-06-15'),",
+"(3,'Claire Fontaine','commerciale','ventes',3900,1,'2021-09-01'),",
+"(4,'Moussa Diallo','responsable données','données',6400,NULL,'2018-11-12'),",
+"(5,'Léa Moreau','analyste SQL','données',4200,4,'2022-02-07'),",
+"(6,'Yanis Cherif','ingénieur données','données',5100,4,'2021-04-19'),",
+"(7,'Fatou Sow','analyste SQL','données',3950,4,'2023-01-23'),",
+"(8,'Hugo Lambert','technicien support','support',3100,NULL,'2020-10-05'),",
+"(9,'Nour Haddad','technicienne support','support',3300,8,'2022-08-29'),",
+"(10,'Inès Petit','comptable','finance',3600,NULL,'2019-07-08');"
+].join("\n");
+
+var TABLES = [
+  {nom:"clients", colonnes:"id, nom, ville, pays, segment, date_inscription"},
+  {nom:"produits", colonnes:"id, nom, categorie, prix, stock"},
+  {nom:"commandes", colonnes:"id, client_id, date_commande, statut, canal"},
+  {nom:"lignes_commande", colonnes:"id, commande_id, produit_id, quantite, prix_unitaire"},
+  {nom:"employes", colonnes:"id, nom, poste, departement, salaire, manager_id, date_embauche"}
+];
+
+/* ============ Leçons ============ */
+var LECONS = [
+{titre:"Filtrer et trier : SELECT, WHERE, ORDER BY", niveau:"débutant",
+ texte:"<strong>L’idée :</strong> presque toute demande métier commence par « donne-moi les lignes qui… ». <code>WHERE</code> filtre les lignes, <code>ORDER BY</code> les trie, et on ne sélectionne que les colonnes utiles — jamais <code>SELECT *</code> dans un rapport livré à un collègue.",
+ code:"SELECT nom, ville, segment\nFROM clients\nWHERE pays = 'France'\n  AND segment <> 'TPE'\nORDER BY ville, nom;",
+ piege:"Comparer à <code>NULL</code> avec <code>=</code> ne renvoie rien : il faut <code>IS NULL</code>. Et <code>LIKE 'Par%'</code> cherche un préfixe, <code>LIKE '%par%'</code> cherche partout — le second empêche souvent l’usage d’un index."},
+{titre:"Relier les tables : JOIN et LEFT JOIN", niveau:"débutant +",
+ texte:"<strong>L’idée :</strong> les données sont réparties en tables pour éviter les doublons ; <code>JOIN</code> les recoud par les clés. <code>LEFT JOIN</code> garde aussi les lignes sans correspondance — indispensable pour trouver « les clients qui n’ont jamais commandé ».",
+ code:"SELECT c.nom, co.id, co.date_commande, co.statut\nFROM clients c\nLEFT JOIN commandes co ON co.client_id = c.id\nORDER BY c.nom, co.date_commande;",
+ piege:"Une jointure peut multiplier les lignes : si un client a 3 commandes, il apparaît 3 fois. Avant de compter, demande-toi toujours « une ligne de mon résultat représente quoi ? »."},
+{titre:"Résumer : GROUP BY, HAVING et les agrégats", niveau:"intermédiaire",
+ texte:"<strong>L’idée :</strong> <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> résument un groupe de lignes. <code>WHERE</code> filtre avant le regroupement, <code>HAVING</code> filtre après — c’est là que se joue le « chiffre d’affaires par client, uniquement au-dessus de 5 000 € ».",
+ code:"SELECT c.nom,\n       SUM(l.quantite * l.prix_unitaire) AS chiffre_affaires\nFROM clients c\nJOIN commandes co ON co.client_id = c.id\nJOIN lignes_commande l ON l.commande_id = co.id\nWHERE co.statut = 'livrée'\nGROUP BY c.nom\nHAVING SUM(l.quantite * l.prix_unitaire) > 5000\nORDER BY chiffre_affaires DESC;",
+ piege:"<code>COUNT(*)</code> compte les lignes, <code>COUNT(colonne)</code> ignore les <code>NULL</code>, <code>COUNT(DISTINCT colonne)</code> compte les valeurs uniques. Confondre les trois fausse un indicateur sans faire d’erreur visible."},
+{titre:"Décomposer : sous-requêtes et CTE (WITH)", niveau:"intermédiaire +",
+ texte:"<strong>L’idée :</strong> une CTE (<code>WITH … AS</code>) nomme une étape intermédiaire, comme une variable. La requête devient relisible, testable étape par étape, et c’est exactement ce qu’un relecteur attend en entreprise.",
+ code:"WITH ca_client AS (\n  SELECT co.client_id,\n         SUM(l.quantite * l.prix_unitaire) AS ca\n  FROM commandes co\n  JOIN lignes_commande l ON l.commande_id = co.id\n  WHERE co.statut = 'livrée'\n  GROUP BY co.client_id\n)\nSELECT c.nom, ca_client.ca\nFROM ca_client\nJOIN clients c ON c.id = ca_client.client_id\nORDER BY ca_client.ca DESC\nLIMIT 3;",
+ piege:"<code>NOT IN</code> avec un <code>NULL</code> dans la sous-requête renvoie zéro ligne, silencieusement. Préfère <code>NOT EXISTS</code>, qui se comporte comme on l’attend."},
+{titre:"Classer et cumuler : les fonctions fenêtre", niveau:"confirmé",
+ texte:"<strong>L’idée :</strong> <code>RANK() OVER (PARTITION BY … ORDER BY …)</code> classe à l’intérieur de chaque groupe sans écraser les lignes, contrairement à <code>GROUP BY</code>. C’est l’outil des « meilleurs vendeurs par région », des cumuls mensuels et des comparaisons à la ligne précédente avec <code>LAG</code>.",
+ code:"SELECT nom, departement, salaire,\n       RANK() OVER (\n         PARTITION BY departement\n         ORDER BY salaire DESC\n       ) AS rang\nFROM employes\nORDER BY departement, rang;",
+ piege:"<code>RANK</code> saute des numéros après une égalité (1, 2, 2, 4), <code>DENSE_RANK</code> non (1, 2, 2, 3), <code>ROW_NUMBER</code> ne partage jamais. Choisis selon la règle métier, pas au hasard."},
+{titre:"Travailler proprement : Oracle, Snowflake, DBeaver", niveau:"professionnel",
+ texte:"<strong>L’idée :</strong> en poste, la requête ne suffit pas : il faut la tester sur un échantillon, lire son plan d’exécution quand elle rame, la formater pour la relecture, et la versionner dans Git comme du code. DBeaver sert d’atelier ; Oracle et Snowflake sont les moteurs, avec leurs accents propres (voir le comparateur plus bas).",
+ code:"-- Réflexe avant tout UPDATE ou DELETE :\n-- 1. compter les lignes touchées\nSELECT COUNT(*) FROM commandes WHERE statut = 'annulée';\n-- 2. seulement ensuite, modifier, dans une transaction",
+ piege:"Ne lance jamais un <code>UPDATE</code> sans <code>WHERE</code> « pour tester » sur une base partagée. Et garde tes requêtes utiles dans un dépôt Git : c’est ta mémoire professionnelle."}
+];
+
+/* ============ Exercices ============ */
+var EXERCICES = [
+{niveau:"facile", titre:"Les clients parisiens",
+ consigne:"Affiche le nom et la ville des clients situés à Paris, triés par nom.",
+ indice:"Un filtre WHERE sur la ville, un tri ORDER BY sur le nom.",
+ depart:"SELECT nom, ville\nFROM clients\nWHERE ...\nORDER BY ...;",
+ solution:"SELECT nom, ville FROM clients WHERE ville = 'Paris' ORDER BY nom;", ordonne:true},
+{niveau:"facile", titre:"Les commandes livrées en 2026",
+ consigne:"Affiche l’identifiant, le client et la date des commandes livrées depuis le 1er janvier 2026, de la plus récente à la plus ancienne.",
+ indice:"Deux conditions reliées par AND ; les dates au format '2026-01-01' se comparent comme du texte.",
+ depart:"SELECT id, client_id, date_commande\nFROM commandes\nWHERE ...\nORDER BY ...;",
+ solution:"SELECT id, client_id, date_commande FROM commandes WHERE statut = 'livrée' AND date_commande >= '2026-01-01' ORDER BY date_commande DESC;", ordonne:true},
+{niveau:"moyen", titre:"Chiffre d’affaires par client",
+ consigne:"Pour chaque client, calcule le chiffre d’affaires des commandes livrées (quantité × prix unitaire), du plus gros au plus petit. Deux colonnes : le nom, puis le montant.",
+ indice:"Trois tables à relier : clients, commandes, lignes_commande. Puis GROUP BY et SUM.",
+ depart:"SELECT c.nom, SUM(...) AS chiffre_affaires\nFROM clients c\nJOIN ...\nWHERE co.statut = 'livrée'\nGROUP BY ...\nORDER BY ...;",
+ solution:"SELECT c.nom, SUM(l.quantite * l.prix_unitaire) FROM clients c JOIN commandes co ON co.client_id = c.id JOIN lignes_commande l ON l.commande_id = co.id WHERE co.statut = 'livrée' GROUP BY c.nom ORDER BY 2 DESC;", ordonne:true},
+{niveau:"moyen", titre:"Les produits jamais commandés",
+ consigne:"Affiche le nom des produits qui n’apparaissent dans aucune ligne de commande.",
+ indice:"LEFT JOIN puis ne garder que les lignes où la correspondance est NULL — ou NOT EXISTS.",
+ depart:"SELECT p.nom\nFROM produits p\nLEFT JOIN lignes_commande l ON ...\nWHERE ...;",
+ solution:"SELECT p.nom FROM produits p LEFT JOIN lignes_commande l ON l.produit_id = p.id WHERE l.id IS NULL;", ordonne:false},
+{niveau:"moyen", titre:"Les catégories qui rapportent",
+ consigne:"Affiche chaque catégorie de produit et son chiffre d’affaires livré, en ne gardant que les catégories au-dessus de 3 000 €, triées par montant décroissant.",
+ indice:"Le filtre sur le total se fait avec HAVING, pas WHERE.",
+ depart:"SELECT p.categorie, SUM(...) AS ca\nFROM produits p\nJOIN lignes_commande l ON ...\nJOIN commandes co ON ...\nWHERE co.statut = 'livrée'\nGROUP BY p.categorie\nHAVING ...\nORDER BY ca DESC;",
+ solution:"SELECT p.categorie, SUM(l.quantite * l.prix_unitaire) FROM produits p JOIN lignes_commande l ON l.produit_id = p.id JOIN commandes co ON co.id = l.commande_id WHERE co.statut = 'livrée' GROUP BY p.categorie HAVING SUM(l.quantite * l.prix_unitaire) > 3000 ORDER BY 2 DESC;", ordonne:true},
+{niveau:"moyen", titre:"Les clients sans commande",
+ consigne:"Affiche le nom des clients qui n’ont passé aucune commande.",
+ indice:"NOT EXISTS avec une sous-requête corrélée sur client_id.",
+ depart:"SELECT c.nom\nFROM clients c\nWHERE NOT EXISTS (\n  SELECT 1 FROM commandes co WHERE ...\n);",
+ solution:"SELECT c.nom FROM clients c WHERE NOT EXISTS (SELECT 1 FROM commandes co WHERE co.client_id = c.id);", ordonne:false},
+{niveau:"avancé", titre:"Les trois meilleurs clients, en CTE",
+ consigne:"Avec une CTE nommée ca_client, affiche le nom et le chiffre d’affaires livré des trois meilleurs clients.",
+ indice:"La CTE calcule le montant par client_id ; la requête principale joint clients, trie et limite à 3.",
+ depart:"WITH ca_client AS (\n  SELECT co.client_id, SUM(...) AS ca\n  FROM ...\n  GROUP BY co.client_id\n)\nSELECT c.nom, ca_client.ca\nFROM ca_client\nJOIN clients c ON ...\nORDER BY ...\nLIMIT 3;",
+ solution:"WITH ca_client AS (SELECT co.client_id, SUM(l.quantite * l.prix_unitaire) AS ca FROM commandes co JOIN lignes_commande l ON l.commande_id = co.id WHERE co.statut = 'livrée' GROUP BY co.client_id) SELECT c.nom, ca_client.ca FROM ca_client JOIN clients c ON c.id = ca_client.client_id ORDER BY ca_client.ca DESC LIMIT 3;", ordonne:true},
+{niveau:"avancé", titre:"Classer les salaires par département",
+ consigne:"Affiche le nom, le département, le salaire et le rang de chaque employé dans son département (salaire le plus élevé = rang 1), triés par département puis rang.",
+ indice:"RANK() OVER (PARTITION BY departement ORDER BY salaire DESC).",
+ depart:"SELECT nom, departement, salaire,\n       RANK() OVER (...) AS rang\nFROM employes\nORDER BY ...;",
+ solution:"SELECT nom, departement, salaire, RANK() OVER (PARTITION BY departement ORDER BY salaire DESC) FROM employes ORDER BY departement, 4;", ordonne:true},
+{niveau:"avancé", titre:"Chiffre d’affaires mensuel cumulé",
+ consigne:"Affiche chaque mois (format 2025-09), le chiffre d’affaires livré du mois, puis le cumul depuis le début, triés par mois.",
+ indice:"strftime('%Y-%m', date_commande) donne le mois dans l’atelier ; le cumul est un SUM(...) OVER (ORDER BY mois) par-dessus un regroupement — une CTE aide.",
+ depart:"WITH mensuel AS (\n  SELECT strftime('%Y-%m', co.date_commande) AS mois,\n         SUM(...) AS ca\n  FROM ...\n  GROUP BY mois\n)\nSELECT mois, ca, SUM(ca) OVER (ORDER BY mois) AS cumul\nFROM mensuel\nORDER BY mois;",
+ solution:"WITH mensuel AS (SELECT strftime('%Y-%m', co.date_commande) AS mois, SUM(l.quantite * l.prix_unitaire) AS ca FROM commandes co JOIN lignes_commande l ON l.commande_id = co.id WHERE co.statut = 'livrée' GROUP BY mois) SELECT mois, ca, SUM(ca) OVER (ORDER BY mois) FROM mensuel ORDER BY mois;", ordonne:true},
+{niveau:"avancé", titre:"Au-dessus de la moyenne de leur département",
+ consigne:"Affiche le nom, le département et le salaire des employés qui gagnent plus que la moyenne de leur propre département, triés par département puis salaire décroissant.",
+ indice:"Sous-requête corrélée : AVG(salaire) des employés du même département que la ligne en cours.",
+ depart:"SELECT e.nom, e.departement, e.salaire\nFROM employes e\nWHERE e.salaire > (\n  SELECT AVG(...) FROM employes WHERE ...\n)\nORDER BY ...;",
+ solution:"SELECT e.nom, e.departement, e.salaire FROM employes e WHERE e.salaire > (SELECT AVG(salaire) FROM employes WHERE departement = e.departement) ORDER BY e.departement, e.salaire DESC;", ordonne:true}
+];
+
+/* ============ Comparateur de dialectes ============ */
+var DIALECTES = [
+{besoin:"Limiter à 10 lignes",
+ oracle:"SELECT * FROM clients\nORDER BY nom\nFETCH FIRST 10 ROWS ONLY;",
+ snowflake:"SELECT * FROM clients\nORDER BY nom\nLIMIT 10;",
+ atelier:"SELECT * FROM clients\nORDER BY nom\nLIMIT 10;",
+ note:"Oracle connaît aussi l’ancien ROWNUM, mais FETCH FIRST est l’écriture moderne et portable. Sans ORDER BY, « les 10 premières » ne veut rien dire : l’ordre n’est pas garanti."},
+{besoin:"La date du jour",
+ oracle:"SELECT SYSDATE FROM DUAL;",
+ snowflake:"SELECT CURRENT_DATE();",
+ atelier:"SELECT date('now');",
+ note:"DUAL est la table fictive d’Oracle pour évaluer une expression sans vraie table. Snowflake et l’atelier s’en passent."},
+{besoin:"Remplacer un NULL",
+ oracle:"SELECT NVL(manager_id, 0)\nFROM employes;",
+ snowflake:"SELECT COALESCE(manager_id, 0)\nFROM employes;",
+ atelier:"SELECT COALESCE(manager_id, 0)\nFROM employes;",
+ note:"COALESCE fonctionne partout, y compris Oracle : c’est l’écriture à privilégier quand tu vises la portabilité. NVL reste très présent dans le code Oracle existant."},
+{besoin:"Assembler du texte",
+ oracle:"SELECT nom || ' — ' || ville\nFROM clients;",
+ snowflake:"SELECT nom || ' — ' || ville\nFROM clients;",
+ atelier:"SELECT nom || ' — ' || ville\nFROM clients;",
+ note:"L’opérateur || est commun aux trois. Piège Oracle : une chaîne vide y vaut NULL, donc '' || 'x' donne 'x' là-bas, mais pas forcément ailleurs."},
+{besoin:"Chercher sans tenir compte de la casse",
+ oracle:"SELECT * FROM clients\nWHERE UPPER(ville) LIKE 'PAR%';",
+ snowflake:"SELECT * FROM clients\nWHERE ville ILIKE 'par%';",
+ atelier:"SELECT * FROM clients\nWHERE ville LIKE 'par%';",
+ note:"ILIKE est un confort Snowflake (et PostgreSQL). Sur Oracle, on normalise avec UPPER. Dans l’atelier, LIKE ignore déjà la casse pour les lettres simples."},
+{besoin:"Filtrer après un classement",
+ oracle:"SELECT * FROM (\n  SELECT nom, salaire,\n    RANK() OVER (ORDER BY salaire DESC) AS r\n  FROM employes\n) WHERE r <= 3;",
+ snowflake:"SELECT nom, salaire\nFROM employes\nQUALIFY RANK() OVER (\n  ORDER BY salaire DESC) <= 3;",
+ atelier:"SELECT * FROM (\n  SELECT nom, salaire,\n    RANK() OVER (ORDER BY salaire DESC) AS r\n  FROM employes\n) WHERE r <= 3;",
+ note:"QUALIFY, propre à Snowflake, évite la sous-requête pour filtrer sur une fonction fenêtre. Partout ailleurs, on emballe dans une sous-requête ou une CTE."}
+];
+
+/* ============ Quiz ============ */
+var QUIZ = [
+{question:"Que renvoie SELECT COUNT(*) FROM clients WHERE ville = NULL ?",
+ choix:["Le nombre de clients sans ville","Toujours zéro ligne comptée : 0","Une erreur de syntaxe"], bonne:1,
+ explication:"Toute comparaison avec NULL donne « inconnu », jamais vrai. Il faut écrire ville IS NULL."},
+{question:"WHERE et HAVING : quelle différence ?",
+ choix:["Aucune, ce sont des synonymes","WHERE filtre les lignes avant regroupement, HAVING filtre les groupes après","HAVING ne sert qu’avec ORDER BY"], bonne:1,
+ explication:"C’est l’ordre d’exécution : FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY."},
+{question:"Un client a 3 commandes. Après un JOIN clients–commandes, combien de lignes pour ce client ?",
+ choix:["1, la jointure déduplique","3, une par commande","0 si on n’ajoute pas DISTINCT"], bonne:1,
+ explication:"La jointure produit une ligne par correspondance. D’où la question réflexe : « une ligne de mon résultat représente quoi ? »"},
+{question:"DBeaver, c’est…",
+ choix:["Une base de données open source","Un client qui se connecte aux bases (Oracle, Snowflake…)","Un langage qui remplace SQL"], bonne:1,
+ explication:"DBeaver est l’atelier, pas le moteur : il envoie ton SQL à la base à laquelle tu le connectes."}
+];
+
+var EXEMPLES = [
+{nom:"Chiffre d’affaires par client", sql:"SELECT c.nom,\n       SUM(l.quantite * l.prix_unitaire) AS chiffre_affaires\nFROM clients c\nJOIN commandes co ON co.client_id = c.id\nJOIN lignes_commande l ON l.commande_id = co.id\nWHERE co.statut = 'livrée'\nGROUP BY c.nom\nORDER BY chiffre_affaires DESC;"},
+{nom:"Panier moyen par canal", sql:"SELECT co.canal,\n       COUNT(DISTINCT co.id) AS nb_commandes,\n       ROUND(SUM(l.quantite * l.prix_unitaire) / COUNT(DISTINCT co.id), 2) AS panier_moyen\nFROM commandes co\nJOIN lignes_commande l ON l.commande_id = co.id\nWHERE co.statut = 'livrée'\nGROUP BY co.canal;"},
+{nom:"Stock faible à réapprovisionner", sql:"SELECT nom, categorie, stock\nFROM produits\nWHERE stock < 50\nORDER BY stock;"},
+{nom:"Qui encadre qui ?", sql:"SELECT e.nom AS employe, m.nom AS manager\nFROM employes e\nLEFT JOIN employes m ON m.id = e.manager_id\nORDER BY m.nom, e.nom;"},
+{nom:"Évolution mensuelle du CA", sql:"SELECT strftime('%Y-%m', co.date_commande) AS mois,\n       SUM(l.quantite * l.prix_unitaire) AS ca\nFROM commandes co\nJOIN lignes_commande l ON l.commande_id = co.id\nWHERE co.statut = 'livrée'\nGROUP BY mois\nORDER BY mois;"}
+];
+</script>
+<script>
+"use strict";
+function echapper(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function blocCode(code){
+  return '<div class="bloc-code"><pre class="code">'+echapper(code)+'</pre>'+
+    '<button type="button" class="copier" data-code="'+echapper(code)+'">Copier</button></div>';
+}
+
+/* Leçons */
+document.getElementById("liste-lecons").innerHTML = LECONS.map(function(l,i){
+  return '<details class="lecon"'+(i===0?" open":"")+'><summary><span class="num">0'+(i+1)+'</span> '+echapper(l.titre)+
+    '<span class="niveau">'+echapper(l.niveau)+'</span></summary><div class="lecon-corps"><p>'+l.texte+'</p>'+
+    blocCode(l.code)+'<div class="piege"><b>Piège de pro —</b> '+l.piege+'</div></div></details>';
+}).join("");
+
+/* Tables du schéma */
+document.getElementById("liste-tables").innerHTML = TABLES.map(function(t){
+  return '<button type="button" class="table-bouton" data-table="'+t.nom+'"><b>'+t.nom+'</b><span>'+echapper(t.colonnes)+'</span></button>';
+}).join("");
+
+/* Exercices */
+var reussis = {};
+document.getElementById("liste-exercices").innerHTML = EXERCICES.map(function(e,i){
+  var classe = e.niveau==="facile"?"facile":(e.niveau==="moyen"?"moyen":"avance");
+  return '<article class="carte exercice" id="exercice-'+i+'"><div class="entete">'+
+    '<span class="numero">Exercice '+(i+1)+'</span><span class="niveau-etiquette '+classe+'">'+e.niveau+'</span>'+
+    '<span class="coche">✓ Réussi</span></div><h3 style="margin-top:10px">'+echapper(e.titre)+'</h3>'+
+    '<p>'+echapper(e.consigne)+'</p>'+
+    '<details><summary>Un indice</summary><p>'+echapper(e.indice)+'</p></details>'+
+    '<details><summary>Voir la solution</summary>'+blocCode(e.solution)+'</details>'+
+    '<div class="actions"><button type="button" class="bouton petit principal" data-charger="'+i+'">Charger dans l’atelier</button></div></article>';
+}).join("");
+
+function majProgression(){
+  var n = Object.keys(reussis).length;
+  document.getElementById("barre-progression").style.width = (n*10)+"%";
+  document.getElementById("pastille-progression").textContent = n+" / 10 exercices";
+  document.getElementById("texte-progression").textContent =
+    n===10 ? "Les 10 exercices sont réussis. Direction DBeaver, avec une vraie base !" :
+    n+" exercice"+(n>1?"s":"")+" réussi"+(n>1?"s":"")+" sur 10. La progression reste dans cette session.";
+}
+
+/* Comparateur */
+var onglets = document.getElementById("onglets-dialectes");
+onglets.innerHTML = DIALECTES.map(function(d,i){
+  return '<button type="button" class="onglet'+(i===0?" actif":"")+'" data-dialecte="'+i+'">'+echapper(d.besoin)+'</button>';
+}).join("");
+function afficherDialecte(i){
+  var d = DIALECTES[i];
+  Array.prototype.forEach.call(onglets.children,function(b,j){b.classList.toggle("actif",j===i);});
+  document.getElementById("comparaison").innerHTML =
+    '<div class="carte"><h3>Oracle<span class="sous">base d’entreprise</span></h3>'+blocCode(d.oracle)+'</div>'+
+    '<div class="carte"><h3>Snowflake<span class="sous">entrepôt analytique</span></h3>'+blocCode(d.snowflake)+'</div>'+
+    '<div class="carte"><h3>Dans cet atelier<span class="sous">SQLite, pour t’entraîner</span></h3>'+blocCode(d.atelier)+'</div>';
+  document.getElementById("note-comparaison").textContent = d.note;
+  brancherCopies();
+}
+onglets.addEventListener("click",function(ev){
+  var b = ev.target.closest("[data-dialecte]"); if(b) afficherDialecte(+b.dataset.dialecte);
+});
+
+/* Quiz */
+document.getElementById("liste-quiz").innerHTML = QUIZ.map(function(q,i){
+  return '<article class="carte quiz-question"><span class="numero">Question '+(i+1)+'</span>'+
+    '<h3 style="margin-top:8px">'+echapper(q.question)+'</h3><div class="quiz-choix">'+
+    q.choix.map(function(c,j){return '<button type="button" data-quiz="'+i+'" data-choix="'+j+'">'+echapper(c)+'</button>';}).join("")+
+    '</div><p class="quiz-retour" id="quiz-retour-'+i+'"></p></article>';
+}).join("");
+document.getElementById("liste-quiz").addEventListener("click",function(ev){
+  var b = ev.target.closest("[data-quiz]"); if(!b) return;
+  var q = QUIZ[+b.dataset.quiz], choix = +b.dataset.choix;
+  var boutons = b.parentNode.children;
+  Array.prototype.forEach.call(boutons,function(x,j){
+    x.classList.remove("bonne","mauvaise");
+    if(j===q.bonne) x.classList.add("bonne");
+    else if(j===choix) x.classList.add("mauvaise");
+  });
+  var retour = document.getElementById("quiz-retour-"+b.dataset.quiz);
+  retour.textContent = (choix===q.bonne ? "Exact. " : "Pas tout à fait. ") + q.explication;
+  retour.classList.add("visible");
+});
+
+/* Boutons copier */
+function brancherCopies(){
+  Array.prototype.forEach.call(document.querySelectorAll(".copier"),function(b){
+    if(b.dataset.branche) return; b.dataset.branche="1";
+    b.addEventListener("click",function(){
+      var texte = b.dataset.code;
+      function fait(){ b.textContent="Copié ✓"; setTimeout(function(){b.textContent="Copier";},1600); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(texte).then(fait).catch(function(){copieSecours(texte);fait();});
+      } else { copieSecours(texte); fait(); }
+    });
+  });
+}
+function copieSecours(texte){
+  var t=document.createElement("textarea"); t.value=texte; document.body.appendChild(t);
+  t.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(t);
+}
+brancherCopies(); afficherDialecte(0);
+
+/* Exemples */
+var selectExemples = document.getElementById("exemples");
+EXEMPLES.forEach(function(e,i){
+  var o=document.createElement("option"); o.value=i; o.textContent=e.nom; selectExemples.appendChild(o);
+});
+
+/* ============ Moteur SQL ============ */
+var SQL = null, base = null, exerciceEnCours = null;
+var zoneRequete = document.getElementById("requete");
+var zoneMessage = document.getElementById("message");
+var zoneResultat = document.getElementById("resultat");
+var etatBase = document.getElementById("etat-base");
+
+function message(type, texte){
+  zoneMessage.className = "message visible "+type;
+  zoneMessage.textContent = texte;
+}
+function nouvelleBase(){
+  var b = new SQL.Database();
+  b.run(GRAINE);
+  return b;
+}
+function executerSur(b, sql){
+  var resultats = b.exec(sql);
+  return resultats.length ? resultats[resultats.length-1] : null;
+}
+function afficherResultat(res, duree){
+  if(!res){
+    zoneResultat.innerHTML = '<p class="resultat-meta">Requête exécutée en '+duree+' ms, sans ligne à afficher (écriture ou commande).</p>';
+    return;
+  }
+  var html = '<p class="resultat-meta">'+res.values.length+' ligne'+(res.values.length>1?"s":"")+
+    ' · '+res.columns.length+' colonne'+(res.columns.length>1?"s":"")+' · '+duree+' ms</p><table><thead><tr>'+
+    res.columns.map(function(c){return "<th>"+echapper(c)+"</th>";}).join("")+"</tr></thead><tbody>"+
+    res.values.map(function(ligne){
+      return "<tr>"+ligne.map(function(v){
+        if(v===null) return '<td class="nul">NULL</td>';
+        if(typeof v==="number") return "<td>"+echapper(v.toLocaleString("fr-FR",{maximumFractionDigits:2}))+"</td>";
+        return "<td>"+echapper(v)+"</td>";
+      }).join("")+"</tr>";
+    }).join("")+"</tbody></table>";
+  zoneResultat.innerHTML = html;
+}
+function traduireErreur(e){
+  var m = String(e && e.message || e);
+  if(/no such table/i.test(m)) return "Table introuvable : vérifie le nom dans la liste des tables à gauche. Détail : "+m;
+  if(/no such column/i.test(m)) return "Colonne introuvable : vérifie l’orthographe et la table d’origine. Détail : "+m;
+  if(/syntax error/i.test(m)) return "Erreur de syntaxe : cherche une virgule, une parenthèse ou un mot-clé mal placé. Détail : "+m;
+  if(/ambiguous/i.test(m)) return "Colonne ambiguë : précise la table, par exemple c.nom plutôt que nom. Détail : "+m;
+  return "La base a refusé la requête. Détail : "+m;
+}
+function executer(){
+  if(!base){ message("info","La base charge encore, une seconde…"); return; }
+  var sql = zoneRequete.value.trim();
+  if(!sql){ message("info","Écris d’abord une requête, puis exécute-la."); return; }
+  var debut = performance.now();
+  try{
+    var res = executerSur(base, sql);
+    afficherResultat(res, Math.max(1,Math.round(performance.now()-debut)));
+    message("succes","Requête exécutée sans erreur. Compare le résultat à ce que tu attendais : c’est le vrai test.");
+  }catch(e){
+    zoneResultat.innerHTML="";
+    message("erreur", traduireErreur(e));
+  }
+}
+document.getElementById("bouton-executer").addEventListener("click", executer);
+zoneRequete.addEventListener("keydown",function(ev){
+  if((ev.ctrlKey||ev.metaKey) && ev.key==="Enter"){ ev.preventDefault(); executer(); }
+});
+document.getElementById("bouton-reinitialiser").addEventListener("click",function(){
+  if(!SQL) return;
+  base = nouvelleBase();
+  message("info","Données réinitialisées : les cinq tables sont revenues à leur état de départ.");
+  executer();
+});
+selectExemples.addEventListener("change",function(){
+  if(this.value==="") return;
+  zoneRequete.value = EXEMPLES[+this.value].sql;
+  exerciceEnCours = null; majExerciceEnCours();
+  executer();
+});
+document.getElementById("liste-tables").addEventListener("click",function(ev){
+  var b = ev.target.closest("[data-table]"); if(!b) return;
+  zoneRequete.value = "SELECT *\nFROM "+b.dataset.table+"\nLIMIT 20;";
+  document.getElementById("atelier").scrollIntoView({behavior:"smooth"});
+  executer();
+});
+function majExerciceEnCours(){
+  document.getElementById("exercice-en-cours").textContent = exerciceEnCours===null
+    ? "Aucun exercice chargé pour le moment."
+    : "Exercice en cours : n°"+(exerciceEnCours+1)+" — "+EXERCICES[exerciceEnCours].titre+".";
+}
+document.getElementById("liste-exercices").addEventListener("click",function(ev){
+  var b = ev.target.closest("[data-charger]"); if(!b) return;
+  exerciceEnCours = +b.dataset.charger;
+  zoneRequete.value = EXERCICES[exerciceEnCours].depart;
+  majExerciceEnCours();
+  message("info","Exercice "+(exerciceEnCours+1)+" chargé : remplace les « … », exécute, puis vérifie.");
+  document.getElementById("atelier").scrollIntoView({behavior:"smooth"});
+  zoneRequete.focus();
+});
+
+/* Vérification d'exercice, sur une base neuve pour être équitable */
+function normaliser(res, ordonne){
+  if(!res) return "[]";
+  var lignes = res.values.map(function(ligne){
+    return ligne.map(function(v){
+      if(v===null) return "NULL";
+      if(typeof v==="number") return String(Math.round(v*100)/100);
+      return String(v).trim();
+    }).join(" | ");
+  });
+  if(!ordonne) lignes.sort();
+  return JSON.stringify(lignes);
+}
+document.getElementById("bouton-verifier").addEventListener("click",function(){
+  if(!SQL){ message("info","La base charge encore, une seconde…"); return; }
+  if(exerciceEnCours===null){
+    message("info","Charge d’abord un exercice depuis la section Exercices, écris ta requête, puis reviens vérifier.");
+    return;
+  }
+  var e = EXERCICES[exerciceEnCours];
+  var sql = zoneRequete.value.trim();
+  if(sql.indexOf("...")!==-1){
+    message("info","Il reste des « … » dans ta requête : remplace-les par ton SQL avant de vérifier.");
+    return;
+  }
+  try{
+    var baseTest = nouvelleBase();
+    var obtenu = executerSur(baseTest, sql);
+    var attendu = executerSur(nouvelleBase(), e.solution);
+    afficherResultat(obtenu, 1);
+    if(normaliser(obtenu,e.ordonne)===normaliser(attendu,e.ordonne)){
+      reussis[exerciceEnCours]=true;
+      document.getElementById("exercice-"+exerciceEnCours).classList.add("reussi");
+      majProgression();
+      message("succes","✓ Exercice "+(exerciceEnCours+1)+" réussi : ton résultat correspond exactement à celui attendu. Au suivant !");
+    }else{
+      var nObtenu = obtenu?obtenu.values.length:0, nAttendu = attendu?attendu.values.length:0;
+      message("erreur","Pas encore : tu obtiens "+nObtenu+" ligne"+(nObtenu>1?"s":"")+", le résultat attendu en compte "+nAttendu+
+        (e.ordonne?" (l’ordre des lignes compte ici).":".")+" Indice : "+e.indice);
+    }
+  }catch(err){
+    message("erreur", traduireErreur(err));
+  }
+});
+
+/* Chargement du moteur */
+if(typeof initSqlJs==="function"){
+  initSqlJs({locateFile:function(f){return "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+f;}})
+  .then(function(sql){
+    SQL = sql; base = nouvelleBase();
+    etatBase.textContent = "● Base prête — 5 tables, 68 lignes d’entraînement";
+    etatBase.classList.add("ok");
+    ["bouton-executer","bouton-verifier","bouton-reinitialiser"].forEach(function(id){
+      document.getElementById(id).disabled=false;
+    });
+    executer();
+  })
+  .catch(function(){
+    etatBase.textContent = "Base non chargée";
+    message("erreur","Le moteur SQL n’a pas pu se charger (connexion requise la première fois). Les leçons, les solutions et le guide Git restent lisibles ; recharge la page pour réessayer l’atelier.");
+  });
+}else{
+  etatBase.textContent = "Base non chargée";
+  message("erreur","Le moteur SQL n’a pas pu se charger (connexion requise la première fois). Les leçons, les solutions et le guide Git restent lisibles ; recharge la page pour réessayer l’atelier.");
+}
+
+/* ============ Téléchargements du projet ============ */
+function telecharger(nom, contenu, type){
+  var blob = new Blob([contenu],{type:type});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href=url; a.download=nom; document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},2000);
+}
+document.getElementById("telecharger-source").addEventListener("click",function(){
+  telecharger("index.html","<!doctype html>\n"+document.documentElement.outerHTML,"text/html;charset=utf-8");
+});
+document.getElementById("telecharger-donnees").addEventListener("click",function(){
+  telecharger("donnees.sql",GRAINE+"\n","text/plain;charset=utf-8");
+});
+document.getElementById("telecharger-readme").addEventListener("click",function(){
+  var readme = [
+"# Apprendre le SQL — parcours professionnel",
+"",
+"Site statique en français pour apprendre le SQL avec un objectif professionnel :",
+"leçons, atelier SQL dans le navigateur, 10 exercices corrigés, comparateur",
+"Oracle / Snowflake, et guide DBeaver.",
+"",
+"## Fichiers",
+"",
+"- `index.html` : le site complet, en un fichier (aucune compilation).",
+"  L'atelier charge son moteur SQL depuis Internet : connexion requise.",
+"- `donnees.sql` : les 5 tables d'entraînement, rejouables dans DBeaver",
+"  sur une connexion SQLite neuve.",
+"",
+"## Publier avec GitHub Pages",
+"",
+"```bash",
+"git init -b main",
+"git add .",
+"git commit -m \"Premier site pour apprendre le SQL\"",
+"git remote add origin https://github.com/TON-PSEUDO/apprendre-sql.git",
+"git push -u origin main",
+"```",
+"",
+"Puis, dans le dépôt GitHub : Settings → Pages → Deploy from a branch →",
+"branche `main`, dossier `/ (root)`, Save. Le site répond ensuite à",
+"`https://TON-PSEUDO.github.io/apprendre-sql/`.",
+"",
+"Ne jamais mettre de mot de passe ni de vraies données clients dans le dépôt :",
+"un site GitHub Pages est public."
+].join("\n");
+  telecharger("README.md",readme+"\n","text/markdown;charset=utf-8");
+});
+majProgression(); majExerciceEnCours();
+</script>
+</body>
+</html>
