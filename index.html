@@ -142,6 +142,91 @@ select{font:inherit;min-height:46px;border-radius:10px;border:1px solid var(--bo
 .exercice .actions{margin-top:auto;padding-top:16px}
 .exercice details{margin-top:10px}
 .exercice summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;color:var(--accent)}
+/* Exercices générés et visualisation des tables */
+.atelier-grille{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.panneau-exercice{padding:20px;border-bottom:1px solid var(--bord);background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
+.niveaux{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.niveau-bouton{text-align:left;background:var(--surface);border:2px solid var(--bord);border-radius:14px;padding:15px 16px;color:var(--texte);font:inherit;cursor:pointer;min-height:44px}
+.niveau-bouton:hover{border-color:var(--accent)}
+.niveau-bouton.actif{border-color:var(--accent);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--accent)}
+.niveau-bouton b{font-family:Archivo,sans-serif;font-size:1.08rem;display:block}
+.niveau-bouton small{display:block;color:var(--doux);margin-top:3px}
+.niveau-compte{display:block;font-family:"IBM Plex Mono",monospace;font-size:.86rem;font-weight:600;color:var(--accent2);margin-top:5px}
+.niveau-reussis{display:inline-block;margin-top:9px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--vert);border:1px solid var(--bord);border-radius:999px;padding:2px 9px;background:var(--surface)}
+.barre-exercice{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.choix-numero{display:flex;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap}
+.choix-numero input{width:104px;min-height:42px;border:1px solid var(--bord);border-radius:10px;background:var(--surface);color:var(--texte);font:inherit;font-family:"IBM Plex Mono",monospace;padding:8px 10px}
+.consigne-exercice{background:var(--surface);border:1px solid var(--bord);border-radius:16px;padding:22px;margin-top:16px;scroll-margin-top:88px;box-shadow:var(--ombre)}
+.entete-etape{display:flex;align-items:center;gap:10px;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:14px}
+.pastille-etape{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+.consigne-exercice .entete{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.consigne-exercice .numero{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent2)}
+.consigne-exercice h3{margin-top:12px;font-size:1.45rem}
+.consigne-exercice #exercice-consigne{font-size:1.13rem;line-height:1.6;max-width:900px}
+.suite-etapes{color:var(--doux);border-top:1px solid var(--bord);padding-top:12px;margin-top:14px}
+.suite-etapes b{color:var(--texte)}
+@keyframes enonce-attention{0%{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:var(--ombre)}}
+.consigne-exercice.nouvel-exercice{animation:enonce-attention 1.4s ease-out}
+.theme-exercice{color:var(--doux);font-weight:600}
+.contexte-metier{background:color-mix(in srgb,var(--accent2) 8%,var(--surface));border:1px solid var(--bord);border-radius:12px;padding:12px 14px;margin-top:14px}
+.contexte-metier b{color:var(--accent2)}
+.contrainte-technique{font-family:"IBM Plex Mono",monospace;font-size:.88rem;border:1px dashed var(--accent);border-radius:10px;padding:10px 12px;word-break:break-word}
+.colonnes-attendues{font-family:"IBM Plex Mono",monospace;font-size:.88rem;background:var(--surface2);border:1px solid var(--bord);border-radius:10px;padding:10px 12px;word-break:break-word}
+.aides-exercice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.aides-exercice details{border:1px solid var(--bord);border-radius:12px;padding:6px 14px;background:var(--fond);min-width:0}
+.aides-exercice summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;color:var(--accent)}
+.aides-exercice details p{color:var(--doux)}
+.schema h3,.editeur h3{margin-bottom:8px}
+.onglets-tables{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.table-bouton{width:auto;flex:1 1 150px;margin-top:0;padding:10px 12px}
+.table-bouton.actif{border-color:var(--accent);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--accent)}
+.table-bouton .badge-utile{display:inline-block;margin-left:7px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;color:#fff;background:var(--vert);border-radius:999px;padding:2px 7px;vertical-align:2px}
+.apercu-table{border:1px solid var(--bord);border-radius:14px;background:var(--fond);overflow:hidden}
+.apercu-entete{padding:15px 16px;border-bottom:1px solid var(--bord);background:var(--surface)}
+.apercu-entete h4{font-family:"IBM Plex Mono",monospace;font-size:1.05rem;margin:0}
+.apercu-entete p{color:var(--doux);margin:5px 0 0}
+.apercu-meta{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--accent2);font-weight:600;margin-top:8px}
+.schema-colonnes{display:flex;flex-wrap:wrap;gap:7px;padding:13px 16px;border-bottom:1px solid var(--bord)}
+.schema-colonne{font-family:"IBM Plex Mono",monospace;font-size:.76rem;border:1px solid var(--bord);background:var(--surface);border-radius:999px;padding:5px 9px;word-break:break-word}
+.schema-colonne b{color:var(--accent)}
+.defilement-table{max-height:560px;overflow:auto}
+table.tableau-donnees{width:100%;border-collapse:collapse;font-size:.84rem}
+table.tableau-donnees th,table.tableau-donnees td{border-bottom:1px solid var(--bord);padding:7px 9px;text-align:left;vertical-align:top;word-break:break-word}
+table.tableau-donnees thead th{position:sticky;top:0;background:var(--surface2);font-family:"IBM Plex Mono",monospace;font-size:.78rem;z-index:1}
+table.tableau-donnees td{font-family:"IBM Plex Mono",monospace;font-size:.8rem}
+table.tableau-donnees .nul{color:var(--doux);font-style:italic}
+.editeur label{margin-top:14px}
+textarea#requete{min-height:220px}
+.message .verdict{display:block;font-family:Archivo,sans-serif;font-size:1.18rem;margin-bottom:4px}
+.resultat.attendu{border:1px dashed var(--accent2);border-radius:14px;padding:14px;margin-top:18px;background:color-mix(in srgb,var(--accent2) 5%,var(--surface))}
+.resultat.attendu h4{margin:0 0 8px;font-family:Archivo,sans-serif}
+@media (max-width:900px){
+  .atelier-grille{grid-template-columns:1fr}
+  .aides-exercice{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .panneau-exercice{padding:16px}
+  .niveaux{grid-template-columns:1fr}
+  .niveau-bouton{padding:13px 14px}
+  .barre-exercice .bouton{flex:1 1 auto}
+  .choix-numero{flex:1 1 100%}
+  .choix-numero input{flex:1;min-width:90px}
+  .consigne-exercice{padding:16px;scroll-margin-top:150px}
+  .table-bouton{flex-basis:calc(50% - 4px)}
+  .defilement-table{max-height:480px}
+  table.tableau-donnees,table.tableau-donnees tbody,table.tableau-donnees tr,table.tableau-donnees td{display:block;width:100%}
+  table.tableau-donnees thead{display:none}
+  table.tableau-donnees tr{border-bottom:2px solid var(--bord);padding:8px 10px;background:var(--surface)}
+  table.tableau-donnees td{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--bord);padding:6px 2px;text-align:right}
+  table.tableau-donnees td:last-child{border-bottom:none}
+  table.tableau-donnees td::before{content:attr(data-label);font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--doux);text-align:left;word-break:break-word}
+  .resultat table,.resultat tbody,.resultat tr,.resultat td{display:block;width:100%}
+  .resultat thead{display:none}
+  .resultat tr{border:1px solid var(--bord);border-radius:10px;padding:8px 10px;margin-bottom:10px;background:var(--surface)}
+  .resultat td{display:flex;justify-content:space-between;gap:16px;border:none;border-bottom:1px solid var(--bord);padding:6px 2px;text-align:right}
+  .resultat td:last-child{border-bottom:none}
+  .resultat td::before{content:attr(data-label);font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--doux);text-align:left;word-break:break-word}
+}
 /* Comparateur */
 .onglets{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .onglet{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--bord);background:var(--surface);color:var(--texte);font:inherit;font-weight:700;cursor:pointer}
@@ -174,7 +259,7 @@ footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px
   .schema{border-right:none;border-bottom:1px solid var(--bord)}
   section{padding-top:42px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progression div{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progression div{transition:none}.consigne-exercice.nouvel-exercice{animation:none}}
 @media print{nav,.actions,.barre-outils,.onglets{display:none}body{background:#fff}}
 </style>
 </head>
@@ -184,11 +269,11 @@ footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px
     <span class="marque">SQL<span>.</span>atelier</span>
     <a href="#parcours">Parcours</a>
     <a href="#atelier">Atelier</a>
-    <a href="#exercices">Exercices</a>
+    <a href="#enonce-exercice">Exercices</a>
     <a href="#dialectes">Oracle / Snowflake</a>
     <a href="#donnees">Données</a>
     <a href="#git">Git et hébergement</a>
-    <span class="pastille-progression" id="pastille-progression">0 / 10 exercices</span>
+    <span class="pastille-progression" id="pastille-progression">0 exercice réussi</span>
   </div>
 </nav>
 
@@ -229,7 +314,7 @@ footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px
     </div>
     <div class="chiffres">
       <div class="chiffre"><b>6</b><span>modules, du filtre simple aux fonctions fenêtre</span></div>
-      <div class="chiffre"><b>10</b><span>exercices corrigés automatiquement</span></div>
+      <div class="chiffre"><b>1 000+</b><span>exercices possibles par niveau, corrigés automatiquement</span></div>
       <div class="chiffre"><b>5</b><span>tables métier à interroger librement</span></div>
       <div class="chiffre"><b>3</b><span>dialectes comparés : Oracle, Snowflake, atelier</span></div>
     </div>
@@ -257,56 +342,108 @@ footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px
   </div>
 
   <div class="grille c2">
-    <div class="carte"><span class="numero">Semaines 1–2</span><h3>Les fondations</h3><p>Modules 1 à 3, puis les exercices 1 à 5. Objectif : répondre seul à « combien a-t-on vendu, à qui, et où ? » sans aide.</p></div>
-    <div class="carte"><span class="numero">Semaines 3–4</span><h3>Le niveau confirmé</h3><p>Modules 4 à 6, exercices 6 à 10, et une première connexion DBeaver à une vraie base. Objectif : classements, cumuls et requêtes relisibles par un collègue.</p></div>
+    <div class="carte"><span class="numero">Semaines 1–2</span><h3>Les fondations</h3><p>Modules 1 à 3, puis les exercices du niveau débutant. Objectif : répondre seul à « combien a-t-on vendu, à qui, et où ? » sans aide.</p></div>
+    <div class="carte"><span class="numero">Semaines 3–4</span><h3>Le niveau confirmé</h3><p>Modules 4 à 6, exercices intermédiaires puis avancés, et une première connexion DBeaver à une vraie base. Objectif : classements, cumuls et requêtes relisibles par un collègue.</p></div>
   </div>
 </section>
 
 <section id="atelier">
-  <p class="surtitre">Atelier SQL</p>
-  <h2>Écris, exécute, corrige : la base est réelle</h2>
-  <p class="intro">Une base SQLite tourne dans ton navigateur, avec des données d’entreprise fictives inspirées des schémas d’exemple Oracle (ressources humaines, commandes clients) et des tables de ventes type TPC-H de Snowflake. Rien n’est envoyé sur un serveur : tu peux même essayer <code>INSERT</code>, <code>UPDATE</code> ou <code>DELETE</code>, puis réinitialiser.</p>
-  <div class="atelier">
+  <p class="surtitre">Atelier et exercices corrigés</p>
+  <h2>D’abord l’énoncé, puis les tables, ensuite ton code</h2>
+  <p class="intro">Choisis un niveau, clique sur <strong>Suivant</strong> ou sur <strong>Exercice au hasard</strong> : l’énoncé complet de l’exercice s’affiche en premier et la page défile jusqu’à lui, pour que tu saches exactement ce qui est demandé avant d’écrire quoi que ce soit. Ensuite seulement, tu visualises les tables utiles, puis tu écris toute ta requête dans l’éditeur qui démarre complètement vide, et tu cliques sur <strong>Exécuter et vérifier</strong>. Le site affiche ton résultat et te dit immédiatement si c’est <strong>correct</strong> ; sinon, un message t’indique que c’est <strong>incorrect</strong> et t’aide à trouver l’écart. Chaque niveau compte plus de 1 000 exercices possibles — <span id="comptes-exercices">chargement des compteurs…</span> — générés par combinaisons de filtres, dimensions, mesures, tris et fonctions, et numérotés de façon stable pour pouvoir refaire le même exercice. Aux niveaux intermédiaire et avancé, ce sont de <strong>vrais cas d’entreprise</strong> — demandes d’un manager, du service commercial, des RH, de la finance ou de l’équipe data : meilleurs clients, clients sans commande, produits jamais vendus, salaires au-dessus de la moyenne du département, deuxième salaire par département, commandes au-dessus du panier moyen, part du chiffre d’affaires, clients fidèles, doublons, écarts à la moyenne, top N par groupe, remises à contrôler, réapprovisionnement… Le niveau avancé pousse les <strong>fonctions fenêtre</strong> très loin — <code>ROW_NUMBER</code>, <code>RANK</code>, <code>DENSE_RANK</code>, <code>LAG</code>, <code>LEAD</code>, <code>NTILE</code>, <code>FIRST_VALUE</code>/<code>LAST_VALUE</code>, <code>SUM</code>/<code>AVG</code>/<code>COUNT … OVER</code> avec <code>PARTITION BY</code> et <code>ORDER BY</code>, totaux cumulés, moyennes mobiles, écarts entre lignes successives, parts en pourcentage et déduplication de la ligne la plus récente par groupe — combinées avec CTE et sous-requêtes. Quand une fonction fenêtre est imposée, la correction contrôle aussi sa présence (<code>OVER (…)</code>). Chaque énoncé commence par le <strong>contexte métier</strong>, puis la consigne, les colonnes attendues et les tables utiles. Quand une <strong>CTE (<code>WITH …</code>)</strong> ou une <strong>sous-requête</strong> est imposée, c’est écrit dans l’énoncé et la correction contrôle aussi cette contrainte de syntaxe, en plus du résultat ; quand la technique est libre, toute formulation qui donne le résultat exact est acceptée.</p>
+
+  <div class="atelier" id="exercices">
     <div class="atelier-barre">
       <b>Base d’entraînement « ventes et employés »</b>
       <span class="etat" id="etat-base">Chargement de la base…</span>
     </div>
-    <div class="atelier-grille">
-      <aside class="schema">
-        <h3>Les tables</h3>
-        <p>Touche une table pour l’afficher dans l’éditeur.</p>
-        <div id="liste-tables"></div>
-      </aside>
-      <div class="editeur">
-        <label for="requete">Ta requête SQL</label>
-        <textarea id="requete" spellcheck="false">SELECT c.nom, c.ville, COUNT(co.id) AS nb_commandes
-FROM clients c
-LEFT JOIN commandes co ON co.client_id = c.id
-GROUP BY c.nom, c.ville
-ORDER BY nb_commandes DESC;</textarea>
-        <div class="barre-outils">
-          <button class="bouton principal" id="bouton-executer" disabled>▶ Exécuter</button>
-          <button class="bouton" id="bouton-verifier" disabled>Vérifier l’exercice en cours</button>
-          <button class="bouton" id="bouton-reinitialiser" disabled>Réinitialiser les données</button>
-          <select id="exemples" aria-label="Charger un exemple de requête">
-            <option value="">Charger un exemple…</option>
-          </select>
+
+    <div class="panneau-exercice">
+      <div class="niveaux" role="group" aria-label="Choisir le niveau des exercices">
+        <button type="button" class="niveau-bouton actif" data-niveau="debutant">
+          <b>Débutant</b>
+          <span class="niveau-compte" data-compte="debutant">plus de 1 000 exercices</span>
+          <small>SELECT, WHERE, ORDER BY, LIMIT</small>
+          <span class="niveau-reussis" data-reussis="debutant">0 réussi</span>
+        </button>
+        <button type="button" class="niveau-bouton" data-niveau="intermediaire">
+          <b>Intermédiaire</b>
+          <span class="niveau-compte" data-compte="intermediaire">plus de 1 000 exercices</span>
+          <small>Cas métier : jointures, agrégats, CTE et sous-requêtes</small>
+          <span class="niveau-reussis" data-reussis="intermediaire">0 réussi</span>
+        </button>
+        <button type="button" class="niveau-bouton" data-niveau="avance">
+          <b>Avancé</b>
+          <span class="niveau-compte" data-compte="avance">plus de 1 000 exercices</span>
+          <small>Cas réels d’entreprise : CTE, sous-requêtes, fenêtres</small>
+          <span class="niveau-reussis" data-reussis="avance">0 réussi</span>
+        </button>
+      </div>
+
+      <div class="barre-exercice">
+        <button type="button" class="bouton petit" id="exercice-precedent">← Précédent</button>
+        <label class="choix-numero" for="numero-exercice">Exercice n°
+          <input type="number" id="numero-exercice" min="1" step="1" inputmode="numeric">
+          <span id="total-niveau"></span>
+        </label>
+        <button type="button" class="bouton petit" id="exercice-aller">Aller</button>
+        <button type="button" class="bouton petit" id="exercice-hasard">Exercice au hasard</button>
+        <button type="button" class="bouton petit principal" id="exercice-suivant">Suivant →</button>
+      </div>
+
+      <article class="consigne-exercice" id="enonce-exercice" aria-live="polite">
+        <p class="entete-etape"><span class="pastille-etape" aria-hidden="true">1</span> Lis l’énoncé de l’exercice</p>
+        <div class="entete">
+          <span class="numero" id="exercice-reference">Exercice</span>
+          <span class="niveau-etiquette facile" id="exercice-niveau">Débutant</span>
+          <span class="theme-exercice" id="exercice-theme"></span>
+          <span class="coche" id="exercice-coche">✓ Réussi</span>
         </div>
-        <p class="raccourci">Astuce : <span class="mono">Ctrl + Entrée</span> exécute la requête, comme dans DBeaver. <span id="exercice-en-cours">Aucun exercice chargé pour le moment.</span></p>
-        <div class="message" id="message" role="status"></div>
+        <p class="contexte-metier" id="exercice-contexte"></p>
+        <h3 id="exercice-titre">Chargement de l’exercice…</h3>
+        <p id="exercice-consigne"></p>
+        <p class="colonnes-attendues" id="exercice-colonnes"></p>
+        <p class="contrainte-technique" id="exercice-contrainte"></p>
+        <p class="etat" id="exercice-essais"></p>
+        <p class="suite-etapes">Quand tu sais ce qui est demandé : <b>2.</b> visualise les tables utiles ci-dessous si besoin, <b>3.</b> écris toute ta requête dans l’éditeur vide, <b>4.</b> clique sur « Exécuter et vérifier ».</p>
+        <div class="aides-exercice">
+          <details id="details-indice">
+            <summary>Un indice</summary>
+            <p id="exercice-indice"></p>
+          </details>
+          <details id="details-solution">
+            <summary>Voir la solution</summary>
+            <div id="exercice-solution"></div>
+          </details>
+        </div>
+      </article>
+      <p class="etat" id="texte-progression" style="margin-top:8px">Aucun exercice réussi pour le moment. La progression reste dans cette session.</p>
+    </div>
+
+    <div class="atelier-grille">
+      <aside class="schema" aria-label="Visualiser les tables avant d’écrire le code">
+        <h3>2. Visualise les tables</h3>
+        <p>Choisis une table pour voir sa structure et toutes ses lignes avant d’écrire ton code. Les tables marquées <strong>utile ici</strong> sont celles de l’exercice en cours. L’aperçu montre les données de référence utilisées pour la correction.</p>
+        <div class="onglets-tables" id="liste-tables" role="tablist" aria-label="Choisir une table à visualiser"></div>
+        <div class="apercu-table" id="apercu-table" aria-live="polite"></div>
+      </aside>
+
+      <div class="editeur">
+        <h3>3. Écris ton code</h3>
+        <label for="requete">Ta requête SQL — l’éditeur démarre vide, écris toute la requête</label>
+        <textarea id="requete" spellcheck="false" aria-describedby="aide-editeur"></textarea>
+        <div class="barre-outils">
+          <button class="bouton principal" id="bouton-executer" disabled>▶ Exécuter et vérifier</button>
+          <button class="bouton" id="bouton-attendu" disabled>Voir le résultat attendu</button>
+          <button class="bouton" id="bouton-reinitialiser" disabled>Réinitialiser les données</button>
+        </div>
+        <p class="raccourci" id="aide-editeur"><span class="mono">Ctrl + Entrée</span> exécute la requête, comme dans DBeaver. <strong>Exécuter et vérifier</strong> affiche ton résultat et te dit immédiatement si c’est correct ou incorrect. <span id="exercice-en-cours"></span></p>
+        <div class="message" id="message" role="status" aria-live="polite"></div>
         <div class="resultat" id="resultat"></div>
+        <div class="resultat attendu" id="resultat-attendu" hidden></div>
       </div>
     </div>
   </div>
-</section>
-
-<section id="exercices">
-  <p class="surtitre">Exercices corrigés</p>
-  <h2>Dix questions métier, vérifiées automatiquement</h2>
-  <p class="intro">Charge un exercice dans l’atelier, écris ta requête, exécute-la pour voir le résultat, puis appuie sur « Vérifier l’exercice en cours ». La correction compare ton résultat à celui attendu, ligne par ligne — une autre écriture correcte est acceptée.</p>
-  <div class="progression" aria-label="Progression des exercices"><div id="barre-progression"></div></div>
-  <p class="etat" id="texte-progression" style="margin-top:8px">0 exercice réussi sur 10. La progression reste dans cette session.</p>
-  <div class="grille c2" id="liste-exercices"></div>
 </section>
 
 <section id="dialectes">
@@ -515,11 +652,49 @@ var GRAINE = [
 ].join("\n");
 
 var TABLES = [
-  {nom:"clients", colonnes:"id, nom, ville, pays, segment, date_inscription"},
-  {nom:"produits", colonnes:"id, nom, categorie, prix, stock"},
-  {nom:"commandes", colonnes:"id, client_id, date_commande, statut, canal"},
-  {nom:"lignes_commande", colonnes:"id, commande_id, produit_id, quantite, prix_unitaire"},
-  {nom:"employes", colonnes:"id, nom, poste, departement, salaire, manager_id, date_embauche"}
+  {nom:"clients", description:"Les entreprises clientes, leur ville, leur pays et leur segment.",
+   colonnes:[
+     {nom:"id", type:"INTEGER", role:"clé primaire"},
+     {nom:"nom", type:"TEXT", role:"raison sociale"},
+     {nom:"ville", type:"TEXT", role:"ville du client"},
+     {nom:"pays", type:"TEXT", role:"pays du client"},
+     {nom:"segment", type:"TEXT", role:"TPE, PME ou grand compte"},
+     {nom:"date_inscription", type:"TEXT", role:"date au format AAAA-MM-JJ"}
+   ]},
+  {nom:"produits", description:"Le catalogue vendu : informatique, logiciels, services et mobilier.",
+   colonnes:[
+     {nom:"id", type:"INTEGER", role:"clé primaire"},
+     {nom:"nom", type:"TEXT", role:"nom du produit"},
+     {nom:"categorie", type:"TEXT", role:"famille du produit"},
+     {nom:"prix", type:"REAL", role:"prix catalogue en euros"},
+     {nom:"stock", type:"INTEGER", role:"unités disponibles"}
+   ]},
+  {nom:"commandes", description:"Les commandes passées par les clients, avec leur statut et leur canal.",
+   colonnes:[
+     {nom:"id", type:"INTEGER", role:"clé primaire"},
+     {nom:"client_id", type:"INTEGER", role:"clé étrangère vers clients.id"},
+     {nom:"date_commande", type:"TEXT", role:"date au format AAAA-MM-JJ"},
+     {nom:"statut", type:"TEXT", role:"livrée, en cours ou annulée"},
+     {nom:"canal", type:"TEXT", role:"en ligne ou commercial"}
+   ]},
+  {nom:"lignes_commande", description:"Le détail de chaque commande : produit, quantité et prix réellement facturé.",
+   colonnes:[
+     {nom:"id", type:"INTEGER", role:"clé primaire"},
+     {nom:"commande_id", type:"INTEGER", role:"clé étrangère vers commandes.id"},
+     {nom:"produit_id", type:"INTEGER", role:"clé étrangère vers produits.id"},
+     {nom:"quantite", type:"INTEGER", role:"nombre d’unités"},
+     {nom:"prix_unitaire", type:"REAL", role:"prix facturé par unité, en euros"}
+   ]},
+  {nom:"employes", description:"Les salariés, leur département, leur salaire mensuel et leur manager.",
+   colonnes:[
+     {nom:"id", type:"INTEGER", role:"clé primaire"},
+     {nom:"nom", type:"TEXT", role:"nom du salarié"},
+     {nom:"poste", type:"TEXT", role:"fonction occupée"},
+     {nom:"departement", type:"TEXT", role:"ventes, données, support ou finance"},
+     {nom:"salaire", type:"REAL", role:"salaire mensuel en euros"},
+     {nom:"manager_id", type:"INTEGER", role:"clé étrangère vers employes.id, NULL si aucun manager"},
+     {nom:"date_embauche", type:"TEXT", role:"date au format AAAA-MM-JJ"}
+   ]}
 ];
 
 /* ============ Leçons ============ */
@@ -550,59 +725,1348 @@ var LECONS = [
  piege:"Ne lance jamais un <code>UPDATE</code> sans <code>WHERE</code> « pour tester » sur une base partagée. Et garde tes requêtes utiles dans un dépôt Git : c’est ta mémoire professionnelle."}
 ];
 
-/* ============ Exercices ============ */
-var EXERCICES = [
-{niveau:"facile", titre:"Les clients parisiens",
- consigne:"Affiche le nom et la ville des clients situés à Paris, triés par nom.",
- indice:"Un filtre WHERE sur la ville, un tri ORDER BY sur le nom.",
- depart:"SELECT nom, ville\nFROM clients\nWHERE ...\nORDER BY ...;",
- solution:"SELECT nom, ville FROM clients WHERE ville = 'Paris' ORDER BY nom;", ordonne:true},
-{niveau:"facile", titre:"Les commandes livrées en 2026",
- consigne:"Affiche l’identifiant, le client et la date des commandes livrées depuis le 1er janvier 2026, de la plus récente à la plus ancienne.",
- indice:"Deux conditions reliées par AND ; les dates au format '2026-01-01' se comparent comme du texte.",
- depart:"SELECT id, client_id, date_commande\nFROM commandes\nWHERE ...\nORDER BY ...;",
- solution:"SELECT id, client_id, date_commande FROM commandes WHERE statut = 'livrée' AND date_commande >= '2026-01-01' ORDER BY date_commande DESC;", ordonne:true},
-{niveau:"moyen", titre:"Chiffre d’affaires par client",
- consigne:"Pour chaque client, calcule le chiffre d’affaires des commandes livrées (quantité × prix unitaire), du plus gros au plus petit. Deux colonnes : le nom, puis le montant.",
- indice:"Trois tables à relier : clients, commandes, lignes_commande. Puis GROUP BY et SUM.",
- depart:"SELECT c.nom, SUM(...) AS chiffre_affaires\nFROM clients c\nJOIN ...\nWHERE co.statut = 'livrée'\nGROUP BY ...\nORDER BY ...;",
- solution:"SELECT c.nom, SUM(l.quantite * l.prix_unitaire) FROM clients c JOIN commandes co ON co.client_id = c.id JOIN lignes_commande l ON l.commande_id = co.id WHERE co.statut = 'livrée' GROUP BY c.nom ORDER BY 2 DESC;", ordonne:true},
-{niveau:"moyen", titre:"Les produits jamais commandés",
- consigne:"Affiche le nom des produits qui n’apparaissent dans aucune ligne de commande.",
- indice:"LEFT JOIN puis ne garder que les lignes où la correspondance est NULL — ou NOT EXISTS.",
- depart:"SELECT p.nom\nFROM produits p\nLEFT JOIN lignes_commande l ON ...\nWHERE ...;",
- solution:"SELECT p.nom FROM produits p LEFT JOIN lignes_commande l ON l.produit_id = p.id WHERE l.id IS NULL;", ordonne:false},
-{niveau:"moyen", titre:"Les catégories qui rapportent",
- consigne:"Affiche chaque catégorie de produit et son chiffre d’affaires livré, en ne gardant que les catégories au-dessus de 3 000 €, triées par montant décroissant.",
- indice:"Le filtre sur le total se fait avec HAVING, pas WHERE.",
- depart:"SELECT p.categorie, SUM(...) AS ca\nFROM produits p\nJOIN lignes_commande l ON ...\nJOIN commandes co ON ...\nWHERE co.statut = 'livrée'\nGROUP BY p.categorie\nHAVING ...\nORDER BY ca DESC;",
- solution:"SELECT p.categorie, SUM(l.quantite * l.prix_unitaire) FROM produits p JOIN lignes_commande l ON l.produit_id = p.id JOIN commandes co ON co.id = l.commande_id WHERE co.statut = 'livrée' GROUP BY p.categorie HAVING SUM(l.quantite * l.prix_unitaire) > 3000 ORDER BY 2 DESC;", ordonne:true},
-{niveau:"moyen", titre:"Les clients sans commande",
- consigne:"Affiche le nom des clients qui n’ont passé aucune commande.",
- indice:"NOT EXISTS avec une sous-requête corrélée sur client_id.",
- depart:"SELECT c.nom\nFROM clients c\nWHERE NOT EXISTS (\n  SELECT 1 FROM commandes co WHERE ...\n);",
- solution:"SELECT c.nom FROM clients c WHERE NOT EXISTS (SELECT 1 FROM commandes co WHERE co.client_id = c.id);", ordonne:false},
-{niveau:"avancé", titre:"Les trois meilleurs clients, en CTE",
- consigne:"Avec une CTE nommée ca_client, affiche le nom et le chiffre d’affaires livré des trois meilleurs clients.",
- indice:"La CTE calcule le montant par client_id ; la requête principale joint clients, trie et limite à 3.",
- depart:"WITH ca_client AS (\n  SELECT co.client_id, SUM(...) AS ca\n  FROM ...\n  GROUP BY co.client_id\n)\nSELECT c.nom, ca_client.ca\nFROM ca_client\nJOIN clients c ON ...\nORDER BY ...\nLIMIT 3;",
- solution:"WITH ca_client AS (SELECT co.client_id, SUM(l.quantite * l.prix_unitaire) AS ca FROM commandes co JOIN lignes_commande l ON l.commande_id = co.id WHERE co.statut = 'livrée' GROUP BY co.client_id) SELECT c.nom, ca_client.ca FROM ca_client JOIN clients c ON c.id = ca_client.client_id ORDER BY ca_client.ca DESC LIMIT 3;", ordonne:true},
-{niveau:"avancé", titre:"Classer les salaires par département",
- consigne:"Affiche le nom, le département, le salaire et le rang de chaque employé dans son département (salaire le plus élevé = rang 1), triés par département puis rang.",
- indice:"RANK() OVER (PARTITION BY departement ORDER BY salaire DESC).",
- depart:"SELECT nom, departement, salaire,\n       RANK() OVER (...) AS rang\nFROM employes\nORDER BY ...;",
- solution:"SELECT nom, departement, salaire, RANK() OVER (PARTITION BY departement ORDER BY salaire DESC) FROM employes ORDER BY departement, 4;", ordonne:true},
-{niveau:"avancé", titre:"Chiffre d’affaires mensuel cumulé",
- consigne:"Affiche chaque mois (format 2025-09), le chiffre d’affaires livré du mois, puis le cumul depuis le début, triés par mois.",
- indice:"strftime('%Y-%m', date_commande) donne le mois dans l’atelier ; le cumul est un SUM(...) OVER (ORDER BY mois) par-dessus un regroupement — une CTE aide.",
- depart:"WITH mensuel AS (\n  SELECT strftime('%Y-%m', co.date_commande) AS mois,\n         SUM(...) AS ca\n  FROM ...\n  GROUP BY mois\n)\nSELECT mois, ca, SUM(ca) OVER (ORDER BY mois) AS cumul\nFROM mensuel\nORDER BY mois;",
- solution:"WITH mensuel AS (SELECT strftime('%Y-%m', co.date_commande) AS mois, SUM(l.quantite * l.prix_unitaire) AS ca FROM commandes co JOIN lignes_commande l ON l.commande_id = co.id WHERE co.statut = 'livrée' GROUP BY mois) SELECT mois, ca, SUM(ca) OVER (ORDER BY mois) FROM mensuel ORDER BY mois;", ordonne:true},
-{niveau:"avancé", titre:"Au-dessus de la moyenne de leur département",
- consigne:"Affiche le nom, le département et le salaire des employés qui gagnent plus que la moyenne de leur propre département, triés par département puis salaire décroissant.",
- indice:"Sous-requête corrélée : AVG(salaire) des employés du même département que la ligne en cours.",
- depart:"SELECT e.nom, e.departement, e.salaire\nFROM employes e\nWHERE e.salaire > (\n  SELECT AVG(...) FROM employes WHERE ...\n)\nORDER BY ...;",
- solution:"SELECT e.nom, e.departement, e.salaire FROM employes e WHERE e.salaire > (SELECT AVG(salaire) FROM employes WHERE departement = e.departement) ORDER BY e.departement, e.salaire DESC;", ordonne:true}
+/* ============ Exercices générés ============ */
+/*
+  Chaque famille combine des paramètres métier (filtre, dimension, mesure,
+  tri, limite, fonction fenêtre...). Le numéro d’un exercice désigne donc
+  toujours la même combinaison : on peut le retrouver, le refaire et le
+  partager. Les compteurs affichés sont calculés depuis ces familles.
+*/
+var NIVEAUX = {
+  debutant:{libelle:"Débutant", description:"SELECT, WHERE, ORDER BY et LIMIT"},
+  intermediaire:{libelle:"Intermédiaire", description:"Jointures, GROUP BY et agrégats"},
+  avance:{libelle:"Avancé", description:"CTE, fonctions fenêtre et classements"}
+};
+
+function chaineSql(valeur){ return "'" + String(valeur).replace(/'/g,"''") + "'"; }
+function filtreEx(libelle, sql){ return {libelle:libelle, sql:sql}; }
+function projectionEx(libelle, sql, colonnes){ return {libelle:libelle, sql:sql, colonnes:colonnes}; }
+function triEx(libelle, sql){ return {libelle:libelle, sql:sql}; }
+function limiteEx(nombre){
+  return nombre
+    ? {libelle:" Ne garde que les " + nombre + " premiers résultats.", sql:"\nLIMIT " + nombre}
+    : {libelle:"", sql:""};
+}
+function exerciceGenere(theme, titre, consigne, indice, solution, colonnes, tables, options){
+  options = options || {};
+  return {theme:theme, titre:titre, consigne:consigne, indice:indice,
+          solution:solution, colonnes:colonnes, tables:tables, ordonne:true,
+          contexte:options.contexte || "",
+          contrainte:options.contrainte || "libre",
+          contrainteLibelle:options.contrainteLibelle || ""};
+}
+function casMetier(contexte, contrainte, contrainteLibelle){
+  return {contexte:contexte, contrainte:contrainte, contrainteLibelle:contrainteLibelle};
+}
+/* Contrôle de la contrainte de syntaxe imposée par l’énoncé.
+   On retire commentaires et chaînes pour ne pas être trompé par un mot-clé
+   écrit dans un commentaire ou un texte. */
+function nettoyerSql(sql){
+  return String(sql)
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .replace(/--.*$/gm, " ")
+    .replace(/'([^']|'')*'/g, "''");
+}
+function contientCte(sql){
+  var propre = nettoyerSql(sql);
+  return /^\s*WITH\b/i.test(propre) && /\bAS\s*\(\s*SELECT\b/i.test(propre);
+}
+function contientSousRequete(sql){
+  var propre = nettoyerSql(sql);
+  return /\bEXISTS\s*\(\s*SELECT\b/i.test(propre) ||
+         /\bIN\s*\(\s*SELECT\b/i.test(propre) ||
+         /\b(?:FROM|JOIN)\s*\(\s*SELECT\b/i.test(propre) ||
+         /(?:=|<>|!=|>=|<=|>|<|\+|-|\*|\/)\s*\(\s*SELECT\b/i.test(propre);
+}
+function verifierContrainte(exercice, sql){
+  var type = exercice.contrainte || "libre";
+  if(type === "libre") return {ok:true, message:""};
+  var propre = nettoyerSql(sql);
+  var ok = true, attendu = "";
+  if(type === "cte"){
+    ok = contientCte(sql);
+    attendu = "une CTE, c’est-à-dire une requête qui commence par WITH nom AS (SELECT ...) puis un SELECT final qui lit cette étape nommée";
+  }else if(type === "sous-requete"){
+    ok = contientSousRequete(sql);
+    attendu = "une sous-requête entre parenthèses, par exemple WHERE colonne > (SELECT AVG(...) FROM ...) ou FROM (SELECT ...) AS etape";
+  }else if(type === "cte-ou-sous-requete"){
+    ok = contientCte(sql) || contientSousRequete(sql);
+    attendu = "une étape intermédiaire explicite : soit une CTE (WITH nom AS (SELECT ...)), soit une sous-requête entre parenthèses";
+  }else if(type === "not-exists"){
+    ok = /\bNOT\s+EXISTS\s*\(\s*SELECT\b/i.test(propre);
+    attendu = "NOT EXISTS (SELECT 1 FROM ... WHERE ...), la formulation fiable pour trouver les lignes sans correspondance (elle évite le piège des NULL de NOT IN)";
+  }else if(type === "fenetre" || type.indexOf("fenetre:") === 0){
+    var fonction = type === "fenetre" ? "" : type.split(":")[1];
+    ok = /\bOVER\s*\(/i.test(propre) &&
+         (!fonction || new RegExp("\\b" + fonction + "\\s*\\([^)]*\\)\\s*OVER\\s*\\(", "i").test(propre) ||
+          new RegExp("\\b" + fonction + "\\s*\\([\\s\\S]*?\\)\\s*OVER\\s*\\(", "i").test(propre));
+    attendu = "une fonction fenêtre" + (fonction ? " " + fonction : "") +
+      " avec OVER (...), par exemple " + (fonction || "RANK") + "() OVER (PARTITION BY ... ORDER BY ...)";
+  }else if(type === "cte-fenetre" || type.indexOf("cte-fenetre:") === 0){
+    var fonction2 = type === "cte-fenetre" ? "" : type.split(":")[1];
+    ok = contientCte(sql) && /\bOVER\s*\(/i.test(propre) &&
+         (!fonction2 || new RegExp("\\b" + fonction2 + "\\s*\\([\\s\\S]*?\\)\\s*OVER\\s*\\(", "i").test(propre));
+    attendu = "une CTE (WITH nom AS (SELECT ...)) combinée à une fonction fenêtre" +
+      (fonction2 ? " " + fonction2 : "") + " avec OVER (PARTITION BY ... ORDER BY ...)";
+  }else if(type === "exists"){
+    ok = /\bEXISTS\s*\(\s*SELECT\b/i.test(propre) && !/\bNOT\s+EXISTS\s*\(\s*SELECT\b/i.test(propre);
+    attendu = "EXISTS (SELECT 1 FROM ... WHERE ...), pour garder les lignes qui ont au moins une correspondance";
+  }
+  return {ok:ok, message: ok ? "" :
+    "La contrainte de syntaxe de l’énoncé n’est pas respectée : cet exercice impose " + attendu + "."};
+}
+var LIBELLES_CONTRAINTES = {
+  "libre":"Technique libre : CTE, sous-requête ou requête simple, toute formulation qui donne le résultat exact est acceptée.",
+  "cte":"CTE imposée : ta requête doit commencer par WITH … AS (SELECT …). La correction contrôle cette syntaxe en plus du résultat.",
+  "sous-requete":"Sous-requête imposée : ta requête doit contenir une sous-requête entre parenthèses (dans WHERE, FROM, HAVING, IN ou une comparaison). La correction contrôle cette syntaxe en plus du résultat.",
+  "cte-ou-sous-requete":"Étape intermédiaire imposée : utilise une CTE (WITH …) ou une sous-requête. La correction contrôle cette syntaxe en plus du résultat.",
+  "not-exists":"NOT EXISTS imposé : utilise NOT EXISTS (SELECT 1 FROM … WHERE …). La correction contrôle cette syntaxe en plus du résultat.",
+  "exists":"EXISTS imposé : utilise EXISTS (SELECT 1 FROM … WHERE …). La correction contrôle cette syntaxe en plus du résultat.",
+  "fenetre":"Fonction fenêtre imposée : utilise une fonction avec OVER (PARTITION BY … ORDER BY …). La correction contrôle cette syntaxe en plus du résultat.",
+  "cte-fenetre":"CTE + fonction fenêtre imposées : commence par WITH … AS (SELECT …) et utilise une fonction avec OVER (…). La correction contrôle cette syntaxe en plus du résultat."
+};
+function libelleContrainte(exercice){
+  if(exercice.contrainteLibelle) return exercice.contrainteLibelle;
+  var type = exercice.contrainte || "libre";
+  if(LIBELLES_CONTRAINTES[type]) return LIBELLES_CONTRAINTES[type];
+  if(type.indexOf("cte-fenetre:") === 0)
+    return "CTE + " + type.split(":")[1] + " imposés : commence par WITH … AS (SELECT …) et utilise " + type.split(":")[1] + "(…) OVER (…). La correction contrôle cette syntaxe en plus du résultat.";
+  if(type.indexOf("fenetre:") === 0)
+    return type.split(":")[1] + " imposée : utilise " + type.split(":")[1] + "(…) OVER (PARTITION BY … ORDER BY …). La correction contrôle cette syntaxe en plus du résultat.";
+  return LIBELLES_CONTRAINTES.libre;
+}
+var CONTEXTES_THEMES = {
+  "Filtrer les clients":"Le service commercial prépare une liste ciblée de clients à contacter.",
+  "Filtrer le catalogue":"L’équipe catalogue vérifie une partie de l’offre avant une réunion produits.",
+  "Filtrer les employés":"Les RH préparent une liste de salariés pour un point d’équipe.",
+  "Filtrer les commandes":"Le service des ventes suit l’activité des commandes sur la période.",
+  "Jointures et agrégats":"Ton manager te demande un résumé des ventes pour la réunion hebdomadaire : un chiffre par groupe, trié pour être lu en dix secondes.",
+  "Agrégats sur les salaires":"Les RH préparent la revue des salaires et veulent un résumé chiffré par groupe.",
+  "LEFT JOIN":"Le service commercial veut voir aussi les groupes à zéro : un client sans commande est une information, pas une ligne à perdre.",
+  "Regrouper par mois":"La finance suit l’activité mois par mois pour repérer les tendances et les mois creux.",
+  "Fonctions fenêtre":"Les RH ou ton manager demandent un classement : qui arrive en tête, et à quel rang exactement ?",
+  "CTE et classement":"La direction commerciale veut le classement des clients par chiffre d’affaires, comme on le présenterait en comité.",
+  "Fenêtres sur le temps":"La finance veut l’évolution dans le temps : cumul, mois précédent, variation ou moyenne mobile.",
+  "Part du total":"La direction demande le poids de chaque groupe dans le total, en pourcentage, pour décider où concentrer l’effort.",
+  "Sous-requête corrélée":"Les RH cherchent les salaires au-dessus de la moyenne de leur groupe, pour la revue annuelle.",
+  "CTE et moyenne de groupe":"Le service commercial repère les clients qui pèsent plus que la moyenne de leur groupe."
+};
+function formaterNombre(n){ return Number(n).toLocaleString("fr-FR"); }
+
+/* ---------- Paramètres du niveau débutant ---------- */
+var FILTRES_CLIENTS = [];
+[["France","en","TPE"],["France","en","PME"],["France","en","grand compte"],
+ ["Sénégal","au","TPE"],["Sénégal","au","PME"],["Sénégal","au","grand compte"],
+ ["Maroc","au","grand compte"],["Côte d’Ivoire","en","PME"]].forEach(function(c){
+  FILTRES_CLIENTS.push(filtreEx(
+    "situés " + c[1] + " " + c[0] + " et appartenant au segment « " + c[2] + " »",
+    "pays = " + chaineSql(c[0].replace(/’/g, "'")) + " AND segment = " + chaineSql(c[2])));
+});
+[["Paris","PME"],["Paris","grand compte"],["Dakar","PME"],["Dakar","grand compte"],
+ ["Casablanca","grand compte"],["Lyon","grand compte"],["Abidjan","PME"],
+ ["Saint-Louis","TPE"],["Lille","TPE"]].forEach(function(c){
+  FILTRES_CLIENTS.push(filtreEx(
+    "situés à " + c[0] + " et appartenant au segment « " + c[1] + " »",
+    "ville = " + chaineSql(c[0].replace(/’/g, "'")) + " AND segment = " + chaineSql(c[1])));
+});
+[["France","en",">=","inscrits depuis le 1er janvier 2024"],
+ ["France","en","<","inscrits avant le 1er janvier 2024"],
+ ["Sénégal","au",">=","inscrits depuis le 1er janvier 2024"],
+ ["Sénégal","au","<","inscrits avant le 1er janvier 2024"],
+ ["Maroc","au","<","inscrits avant le 1er janvier 2024"],
+ ["Côte d’Ivoire","en",">=","inscrits depuis le 1er janvier 2024"]].forEach(function(c){
+  FILTRES_CLIENTS.push(filtreEx(
+    "situés " + c[1] + " " + c[0] + " et " + c[3],
+    "pays = " + chaineSql(c[0].replace(/’/g, "'")) + " AND date_inscription " + c[2] + " '2024-01-01'"));
+});
+[["TPE",">=","inscrits depuis le 1er juin 2024"],
+ ["PME",">=","inscrits depuis le 1er juin 2024"],
+ ["PME","<","inscrits avant le 1er juin 2024"],
+ ["grand compte","<","inscrits avant le 1er juin 2024"]].forEach(function(c){
+  FILTRES_CLIENTS.push(filtreEx(
+    "appartenant au segment « " + c[0] + " » et " + c[2],
+    "segment = " + chaineSql(c[0].replace(/’/g, "'")) + " AND date_inscription " + c[1] + " '2024-06-01'"));
+});
+
+var PROJECTIONS_CLIENTS = [
+  projectionEx("le nom", "nom", ["nom"]),
+  projectionEx("le nom et la ville", "nom, ville", ["nom","ville"]),
+  projectionEx("le nom et le pays", "nom, pays", ["nom","pays"]),
+  projectionEx("le nom et le segment", "nom, segment", ["nom","segment"]),
+  projectionEx("le nom, la ville et le pays", "nom, ville, pays", ["nom","ville","pays"]),
+  projectionEx("le nom, la ville, le pays et le segment", "nom, ville, pays, segment", ["nom","ville","pays","segment"])
 ];
+var TRIS_CLIENTS = [
+  triEx("le nom, de A à Z", "nom ASC"),
+  triEx("la ville, puis le nom", "ville ASC, nom ASC"),
+  triEx("la date d’inscription, de la plus récente à la plus ancienne, puis le nom", "date_inscription DESC, nom ASC"),
+  triEx("le segment, puis le nom", "segment ASC, nom ASC")
+];
+
+var FILTRES_PRODUITS = [
+  ["informatique","dont le prix est inférieur à 150 €","prix < 150"],
+  ["informatique","dont le prix est d’au moins 300 €","prix >= 300"],
+  ["informatique","dont le stock est d’au moins 50 unités","stock >= 50"],
+  ["informatique","dont le stock est inférieur à 50 unités","stock < 50"],
+  ["informatique","qui sont en rupture de stock","stock = 0"],
+  ["informatique","dont le prix est compris entre 100 € et 400 €","prix BETWEEN 100 AND 400"],
+  ["logiciel","dont le prix est inférieur à 200 €","prix < 200"],
+  ["logiciel","dont le prix est d’au moins 500 €","prix >= 500"],
+  ["logiciel","qui sont en stock","stock > 0"],
+  ["logiciel","dont le prix est compris entre 100 € et 1 000 €","prix BETWEEN 100 AND 1000"],
+  ["service","dont le prix est inférieur à 2 000 €","prix < 2000"],
+  ["service","dont le prix est d’au moins 2 000 €","prix >= 2000"],
+  ["service","dont le stock est inférieur à 10","stock < 10"],
+  ["service","dont le stock est d’au moins 10","stock >= 10"],
+  ["mobilier","dont le prix est d’au moins 400 €","prix >= 400"],
+  ["mobilier","dont le stock est inférieur à 50 unités","stock < 50"],
+  ["mobilier","qui sont en stock","stock > 0"]
+].map(function(c){
+  return filtreEx("de la catégorie « " + c[0] + " » " + c[1],
+                  "categorie = " + chaineSql(c[0]) + " AND " + c[2]);
+});
+var PROJECTIONS_PRODUITS = [
+  projectionEx("le nom", "nom", ["nom"]),
+  projectionEx("le nom et la catégorie", "nom, categorie", ["nom","categorie"]),
+  projectionEx("le nom et le prix", "nom, prix", ["nom","prix"]),
+  projectionEx("le nom et le stock", "nom, stock", ["nom","stock"]),
+  projectionEx("le nom, la catégorie et le prix", "nom, categorie, prix", ["nom","categorie","prix"]),
+  projectionEx("le nom, la catégorie, le prix et le stock", "nom, categorie, prix, stock", ["nom","categorie","prix","stock"])
+];
+var TRIS_PRODUITS = [
+  triEx("le nom, de A à Z", "nom ASC"),
+  triEx("le prix, du moins cher au plus cher, puis le nom", "prix ASC, nom ASC"),
+  triEx("le prix, du plus cher au moins cher, puis le nom", "prix DESC, nom ASC"),
+  triEx("le stock, du plus faible au plus élevé, puis le nom", "stock ASC, nom ASC")
+];
+
+var FILTRES_EMPLOYES = [
+  ["du département « ventes » dont le salaire est d’au moins 4 000 €","departement = 'ventes' AND salaire >= 4000"],
+  ["du département « ventes » dont le salaire est inférieur à 4 000 €","departement = 'ventes' AND salaire < 4000"],
+  ["du département « ventes » dont le salaire est d’au moins 4 500 €","departement = 'ventes' AND salaire >= 4500"],
+  ["du département « données » dont le salaire est d’au moins 4 000 €","departement = 'données' AND salaire >= 4000"],
+  ["du département « données » dont le salaire est inférieur à 4 500 €","departement = 'données' AND salaire < 4500"],
+  ["du département « données » dont le salaire est d’au moins 5 000 €","departement = 'données' AND salaire >= 5000"],
+  ["du département « support » dont le salaire est d’au moins 3 200 €","departement = 'support' AND salaire >= 3200"],
+  ["du département « support » dont le salaire est inférieur à 3 200 €","departement = 'support' AND salaire < 3200"],
+  ["du département « finance » dont le salaire est d’au moins 3 000 €","departement = 'finance' AND salaire >= 3000"],
+  ["du département « finance » dont le salaire est inférieur à 4 000 €","departement = 'finance' AND salaire < 4000"],
+  ["du département « ventes » qui ont un manager","departement = 'ventes' AND manager_id IS NOT NULL"],
+  ["du département « données » qui ont un manager","departement = 'données' AND manager_id IS NOT NULL"],
+  ["du département « support » qui ont un manager","departement = 'support' AND manager_id IS NOT NULL"],
+  ["du département « finance » qui n’ont pas de manager","departement = 'finance' AND manager_id IS NULL"],
+  ["qui n’ont pas de manager, tous départements confondus","manager_id IS NULL"],
+  ["qui ont un manager, tous départements confondus","manager_id IS NOT NULL"],
+  ["dont le poste contient le mot « analyste »","poste LIKE '%analyste%'"],
+  ["dont le poste contient le mot « commercial »","poste LIKE '%commercial%'"],
+  ["dont le poste contient le mot « support »","poste LIKE '%support%'"],
+  ["dont le poste contient le mot « données »","poste LIKE '%données%'"]
+].map(function(c){ return filtreEx(c[0], c[1]); });
+var PROJECTIONS_EMPLOYES = [
+  projectionEx("le nom et le département", "nom, departement", ["nom","departement"]),
+  projectionEx("le nom, le poste et le département", "nom, poste, departement", ["nom","poste","departement"]),
+  projectionEx("le nom, le département et le salaire", "nom, departement, salaire", ["nom","departement","salaire"]),
+  projectionEx("le nom, le poste et le salaire", "nom, poste, salaire", ["nom","poste","salaire"]),
+  projectionEx("le nom, le département, le salaire et la date d’embauche", "nom, departement, salaire, date_embauche", ["nom","departement","salaire","date_embauche"])
+];
+var TRIS_EMPLOYES = [
+  triEx("le nom, de A à Z", "nom ASC"),
+  triEx("le salaire, du plus élevé au plus faible, puis le nom", "salaire DESC, nom ASC"),
+  triEx("le salaire, du plus faible au plus élevé, puis le nom", "salaire ASC, nom ASC"),
+  triEx("la date d’embauche, de la plus ancienne à la plus récente, puis le nom", "date_embauche ASC, nom ASC")
+];
+
+var FILTRES_COMMANDES = [
+  ["livrées, passées en ligne, sur toute la période","statut = 'livrée' AND canal = 'en ligne'"],
+  ["livrées, passées en ligne en 2025","statut = 'livrée' AND canal = 'en ligne' AND date_commande >= '2025-01-01' AND date_commande < '2026-01-01'"],
+  ["livrées, passées en ligne en 2026","statut = 'livrée' AND canal = 'en ligne' AND date_commande >= '2026-01-01'"],
+  ["livrées, passées par un commercial, sur toute la période","statut = 'livrée' AND canal = 'commercial'"],
+  ["livrées, passées par un commercial en 2025","statut = 'livrée' AND canal = 'commercial' AND date_commande >= '2025-01-01' AND date_commande < '2026-01-01'"],
+  ["livrées, passées par un commercial en 2026","statut = 'livrée' AND canal = 'commercial' AND date_commande >= '2026-01-01'"],
+  ["en cours, passées en ligne en 2026","statut = 'en cours' AND canal = 'en ligne' AND date_commande >= '2026-01-01'"],
+  ["en cours, passées par un commercial en 2026","statut = 'en cours' AND canal = 'commercial' AND date_commande >= '2026-01-01'"],
+  ["annulées, passées en ligne en 2025","statut = 'annulée' AND canal = 'en ligne' AND date_commande >= '2025-01-01' AND date_commande < '2026-01-01'"],
+  ["livrées en 2025, tous canaux confondus","statut = 'livrée' AND date_commande >= '2025-01-01' AND date_commande < '2026-01-01'"],
+  ["livrées en 2026, tous canaux confondus","statut = 'livrée' AND date_commande >= '2026-01-01'"],
+  ["non annulées, passées en ligne","statut <> 'annulée' AND canal = 'en ligne'"],
+  ["non annulées, passées par un commercial","statut <> 'annulée' AND canal = 'commercial'"],
+  ["en cours en 2026, tous canaux confondus","statut = 'en cours' AND date_commande >= '2026-01-01'"]
+].map(function(c){ return filtreEx(c[0], c[1]); });
+var PROJECTIONS_COMMANDES = [
+  projectionEx("l’identifiant, le client et la date", "id, client_id, date_commande", ["id","client_id","date_commande"]),
+  projectionEx("l’identifiant, la date, le statut et le canal", "id, date_commande, statut, canal", ["id","date_commande","statut","canal"]),
+  projectionEx("l’identifiant, le client et le statut", "id, client_id, statut", ["id","client_id","statut"]),
+  projectionEx("l’identifiant, le client, la date, le statut et le canal", "id, client_id, date_commande, statut, canal", ["id","client_id","date_commande","statut","canal"])
+];
+var TRIS_COMMANDES = [
+  triEx("la date, de la plus récente à la plus ancienne, puis l’identifiant", "date_commande DESC, id ASC"),
+  triEx("la date, de la plus ancienne à la plus récente, puis l’identifiant", "date_commande ASC, id ASC"),
+  triEx("le client, puis la date", "client_id ASC, date_commande ASC, id ASC"),
+  triEx("le statut, puis la date", "statut ASC, date_commande ASC, id ASC")
+];
+
+/* ---------- Paramètres des niveaux intermédiaire et avancé ---------- */
+var JOINTURES_VENTES =
+  "FROM clients c\n" +
+  "JOIN commandes co ON co.client_id = c.id\n" +
+  "JOIN lignes_commande l ON l.commande_id = co.id\n" +
+  "JOIN produits p ON p.id = l.produit_id";
+var JOINTURES_LIGNES =
+  "FROM commandes co\n" +
+  "JOIN lignes_commande l ON l.commande_id = co.id\n" +
+  "JOIN produits p ON p.id = l.produit_id";
+var TABLES_VENTES = ["clients","commandes","lignes_commande","produits"];
+var TABLES_LIGNES = ["commandes","lignes_commande","produits"];
+
+var DIMENSIONS_VENTES = [
+  {libelle:"client", colonne:"le nom du client", alias:"client", sql:"c.nom"},
+  {libelle:"ville du client", colonne:"la ville", alias:"ville", sql:"c.ville"},
+  {libelle:"pays du client", colonne:"le pays", alias:"pays", sql:"c.pays"},
+  {libelle:"segment du client", colonne:"le segment", alias:"segment", sql:"c.segment"},
+  {libelle:"catégorie de produit", colonne:"la catégorie", alias:"categorie", sql:"p.categorie"},
+  {libelle:"canal de commande", colonne:"le canal", alias:"canal", sql:"co.canal"}
+];
+var MESURES_VENTES = [
+  {libelle:"le chiffre d’affaires", alias:"chiffre_affaires", sql:"SUM(l.quantite * l.prix_unitaire)"},
+  {libelle:"la quantité totale vendue", alias:"quantite_totale", sql:"SUM(l.quantite)"},
+  {libelle:"le nombre de commandes", alias:"nb_commandes", sql:"COUNT(DISTINCT co.id)"},
+  {libelle:"le nombre de lignes de commande", alias:"nb_lignes", sql:"COUNT(*)"},
+  {libelle:"le panier moyen par commande, arrondi à deux décimales", alias:"panier_moyen",
+   sql:"ROUND(SUM(l.quantite * l.prix_unitaire) / COUNT(DISTINCT co.id), 2)"}
+];
+var CANAUX = [
+  {libelle:"tous canaux confondus", sql:""},
+  {libelle:"uniquement pour le canal « en ligne »", sql:" AND co.canal = 'en ligne'"},
+  {libelle:"uniquement pour le canal « commercial »", sql:" AND co.canal = 'commercial'"}
+];
+function filtresVentes(periodes){
+  var resultat = [];
+  CANAUX.forEach(function(canal){
+    periodes.forEach(function(periode){
+      resultat.push(filtreEx(
+        "pour les commandes livrées, " + canal.libelle + ", " + periode.libelle,
+        "co.statut = 'livrée'" + canal.sql + periode.sql));
+    });
+  });
+  return resultat;
+}
+var FILTRES_VENTES = filtresVentes([
+  {libelle:"sur toute la période", sql:""},
+  {libelle:"en 2026", sql:" AND co.date_commande >= '2026-01-01'"}
+]);
+var FILTRES_VENTES_AVANCE = filtresVentes([
+  {libelle:"sur toute la période", sql:""},
+  {libelle:"en 2025", sql:" AND co.date_commande >= '2025-01-01' AND co.date_commande < '2026-01-01'"},
+  {libelle:"en 2026", sql:" AND co.date_commande >= '2026-01-01'"}
+]);
+var TRIS_MESURE = [
+  {libelle:"décroissante", sql:"DESC"},
+  {libelle:"croissante", sql:"ASC"}
+];
+
+var DIMENSIONS_SALAIRES = [
+  {libelle:"département", colonne:"le département", alias:"departement", sql:"e.departement", jointure:""},
+  {libelle:"poste", colonne:"le poste", alias:"poste", sql:"e.poste", jointure:""},
+  {libelle:"année d’embauche", colonne:"l’année d’embauche", alias:"annee_embauche",
+   sql:"strftime('%Y', e.date_embauche)", jointure:""},
+  {libelle:"manager", colonne:"le nom du manager (ou « Sans manager »)", alias:"manager",
+   sql:"COALESCE(m.nom, 'Sans manager')",
+   jointure:"\nLEFT JOIN employes m ON m.id = e.manager_id"}
+];
+var MESURES_SALAIRES = [
+  {libelle:"l’effectif", alias:"effectif", sql:"COUNT(*)"},
+  {libelle:"le salaire moyen, arrondi à deux décimales", alias:"salaire_moyen", sql:"ROUND(AVG(e.salaire), 2)"},
+  {libelle:"le salaire minimum", alias:"salaire_minimum", sql:"MIN(e.salaire)"},
+  {libelle:"le salaire maximum", alias:"salaire_maximum", sql:"MAX(e.salaire)"},
+  {libelle:"la masse salariale mensuelle", alias:"masse_salariale", sql:"SUM(e.salaire)"},
+  {libelle:"l’écart entre le salaire maximum et le salaire minimum", alias:"ecart_salarial", sql:"MAX(e.salaire) - MIN(e.salaire)"}
+];
+var FILTRES_SALAIRES = [
+  filtreEx("pour tous les employés", "1 = 1"),
+  filtreEx("pour les employés embauchés avant 2022", "e.date_embauche < '2022-01-01'"),
+  filtreEx("pour les employés embauchés depuis 2022", "e.date_embauche >= '2022-01-01'"),
+  filtreEx("pour les employés dont le salaire est d’au moins 3 500 €", "e.salaire >= 3500"),
+  filtreEx("pour les employés qui ont un manager", "e.manager_id IS NOT NULL"),
+  filtreEx("pour les employés qui n’ont pas de manager", "e.manager_id IS NULL")
+];
+
+var DIMENSIONS_CLIENTS = [
+  {libelle:"client", colonne:"le nom du client", alias:"client", sql:"c.nom"},
+  {libelle:"ville", colonne:"la ville", alias:"ville", sql:"c.ville"},
+  {libelle:"pays", colonne:"le pays", alias:"pays", sql:"c.pays"},
+  {libelle:"segment", colonne:"le segment", alias:"segment", sql:"c.segment"}
+];
+var STATUTS_COMMANDES = [
+  {libelle:"toutes les commandes", condition:""},
+  {libelle:"les commandes livrées", condition:" AND co.statut = 'livrée'"},
+  {libelle:"les commandes en cours", condition:" AND co.statut = 'en cours'"},
+  {libelle:"les commandes annulées", condition:" AND co.statut = 'annulée'"}
+];
+var MESURES_COMMANDES_CLIENT = [
+  {libelle:"le nombre de commandes", alias:"nb_commandes", sql:"COUNT(co.id)"},
+  {libelle:"la date de la première commande", alias:"premiere_commande", sql:"MIN(co.date_commande)"},
+  {libelle:"la date de la dernière commande", alias:"derniere_commande", sql:"MAX(co.date_commande)"}
+];
+
+var MESURES_MENSUELLES = [
+  {libelle:"le chiffre d’affaires", alias:"chiffre_affaires", sql:"SUM(l.quantite * l.prix_unitaire)"},
+  {libelle:"la quantité totale vendue", alias:"quantite_totale", sql:"SUM(l.quantite)"},
+  {libelle:"le nombre de commandes", alias:"nb_commandes", sql:"COUNT(DISTINCT co.id)"},
+  {libelle:"le panier moyen par commande, arrondi à deux décimales", alias:"panier_moyen",
+   sql:"ROUND(SUM(l.quantite * l.prix_unitaire) / COUNT(DISTINCT co.id), 2)"}
+];
+var FILTRES_MENSUELS = [];
+CANAUX.forEach(function(canal){
+  [{libelle:"les commandes livrées", sql:"co.statut = 'livrée'"},
+   {libelle:"les commandes non annulées", sql:"co.statut <> 'annulée'"}].forEach(function(statut){
+    FILTRES_MENSUELS.push(filtreEx(
+      "pour " + statut.libelle + ", " + canal.libelle,
+      statut.sql + canal.sql));
+  });
+});
+var TRIS_MENSUELS = [
+  {libelle:"par mois croissant", sql:"mois ASC"},
+  {libelle:"par valeur décroissante, puis par mois", sql:"valeur DESC, mois ASC"}
+];
+
+var FONCTIONS_RANG = [
+  {nom:"RANK", explication:"les égalités partagent le même rang et le rang suivant saute des numéros"},
+  {nom:"DENSE_RANK", explication:"les égalités partagent le même rang, sans trou dans la numérotation"},
+  {nom:"ROW_NUMBER", explication:"chaque ligne reçoit un numéro unique, les égalités étant départagées par le nom"}
+];
+var TOPS_RANG = [
+  {libelle:" Ne garde que les lignes de rang 1.", sql:"\nWHERE rang <= 1"},
+  {libelle:" Ne garde que les lignes de rang 1 à 2.", sql:"\nWHERE rang <= 2"},
+  {libelle:" Ne garde que les lignes de rang 1 à 3.", sql:"\nWHERE rang <= 3"},
+  {libelle:" Garde toutes les lignes.", sql:""}
+];
+function ordreFenetre(fonction, ordre, departage){
+  return ordre + (fonction.nom === "ROW_NUMBER" ? ", " + departage + " ASC" : "");
+}
+
+/* ---------- Familles d’exercices ---------- */
+var FAMILLES_EXERCICES = [
+  /* ===== Débutant ===== */
+  {niveau:"debutant", domaines:[FILTRES_CLIENTS, PROJECTIONS_CLIENTS, TRIS_CLIENTS],
+   fabriquer:function(p){
+     return exerciceGenere("Filtrer les clients", "Sélectionner des clients",
+       "Affiche " + p[1].libelle + " des clients " + p[0].libelle +
+       ". Trie par " + p[2].libelle + ".",
+       "Une seule table suffit : SELECT pour les colonnes demandées, WHERE pour les deux conditions reliées par AND, puis ORDER BY pour le tri.",
+       "SELECT " + p[1].sql + "\nFROM clients\nWHERE " + p[0].sql + "\nORDER BY " + p[2].sql + ";",
+       p[1].colonnes, ["clients"]);
+   }},
+  {niveau:"debutant", domaines:[FILTRES_PRODUITS, PROJECTIONS_PRODUITS, TRIS_PRODUITS, [limiteEx(0), limiteEx(3)]],
+   fabriquer:function(p){
+     return exerciceGenere("Filtrer le catalogue", "Sélectionner des produits",
+       "Affiche " + p[1].libelle + " des produits " + p[0].libelle +
+       ". Trie par " + p[2].libelle + "." + p[3].libelle,
+       "Filtre d’abord sur la catégorie et la condition demandée avec WHERE, trie avec ORDER BY, puis applique LIMIT si l’énoncé le demande.",
+       "SELECT " + p[1].sql + "\nFROM produits\nWHERE " + p[0].sql + "\nORDER BY " + p[2].sql + p[3].sql + ";",
+       p[1].colonnes, ["produits"]);
+   }},
+  {niveau:"debutant", domaines:[FILTRES_EMPLOYES, PROJECTIONS_EMPLOYES, TRIS_EMPLOYES],
+   fabriquer:function(p){
+     return exerciceGenere("Filtrer les employés", "Sélectionner des employés",
+       "Affiche " + p[1].libelle + " des employés " + p[0].libelle +
+       ". Trie par " + p[2].libelle + ".",
+       "Attention aux valeurs absentes : un manager manquant se teste avec IS NULL ou IS NOT NULL, jamais avec = NULL. LIKE avec % cherche un mot dans le poste.",
+       "SELECT " + p[1].sql + "\nFROM employes\nWHERE " + p[0].sql + "\nORDER BY " + p[2].sql + ";",
+       p[1].colonnes, ["employes"]);
+   }},
+  {niveau:"debutant", domaines:[FILTRES_COMMANDES, PROJECTIONS_COMMANDES, TRIS_COMMANDES, [limiteEx(0), limiteEx(5)]],
+   fabriquer:function(p){
+     return exerciceGenere("Filtrer les commandes", "Sélectionner des commandes",
+       "Affiche " + p[1].libelle + " des commandes " + p[0].libelle +
+       ". Trie par " + p[2].libelle + "." + p[3].libelle,
+       "Les dates sont au format AAAA-MM-JJ : elles se comparent directement avec >= et <. Combine statut, canal et période dans le WHERE.",
+       "SELECT " + p[1].sql + "\nFROM commandes\nWHERE " + p[0].sql + "\nORDER BY " + p[2].sql + p[3].sql + ";",
+       p[1].colonnes, ["commandes"]);
+   }},
+
+  /* ===== Intermédiaire ===== */
+  {niveau:"intermediaire",
+   domaines:[DIMENSIONS_VENTES, MESURES_VENTES, FILTRES_VENTES, TRIS_MESURE, [limiteEx(0), limiteEx(3)]],
+   fabriquer:function(p){
+     return exerciceGenere("Jointures et agrégats", "Agréger les ventes par " + p[0].libelle,
+       "Calcule, par " + p[0].libelle + ", " + p[1].libelle + " " + p[2].libelle +
+       ". Affiche " + p[0].colonne + " puis la valeur calculée, triées par valeur " +
+       p[3].libelle + " puis par " + p[0].colonne + " en cas d’égalité." + p[4].libelle,
+       "Relie clients, commandes, lignes_commande et produits, filtre dans WHERE, puis regroupe avec GROUP BY sur la dimension demandée. Le chiffre d’affaires d’une ligne vaut quantite * prix_unitaire.",
+       "SELECT " + p[0].sql + " AS " + p[0].alias + ",\n       " + p[1].sql + " AS " + p[1].alias +
+       "\n" + JOINTURES_VENTES + "\nWHERE " + p[2].sql +
+       "\nGROUP BY " + p[0].sql +
+       "\nORDER BY " + p[1].alias + " " + p[3].sql + ", " + p[0].alias + " ASC" + p[4].sql + ";",
+       [p[0].alias, p[1].alias], TABLES_VENTES);
+   }},
+  {niveau:"intermediaire",
+   domaines:[DIMENSIONS_SALAIRES, MESURES_SALAIRES, FILTRES_SALAIRES, TRIS_MESURE, [limiteEx(0), limiteEx(3)]],
+   fabriquer:function(p){
+     return exerciceGenere("Agrégats sur les salaires", "Résumer les salaires par " + p[0].libelle,
+       "Calcule, par " + p[0].libelle + ", " + p[1].libelle + " " + p[2].libelle +
+       ". Affiche " + p[0].colonne + " puis la valeur calculée, triées par valeur " +
+       p[3].libelle + " puis par " + p[0].colonne + " en cas d’égalité." + p[4].libelle,
+       "Un GROUP BY sur la dimension, un agrégat (COUNT, AVG, MIN, MAX ou SUM) pour la mesure, et le filtre dans WHERE avant le regroupement." +
+       (p[0].alias === "manager" ? " Pour le manager, la table employes se joint à elle-même avec LEFT JOIN." : ""),
+       "SELECT " + p[0].sql + " AS " + p[0].alias + ",\n       " + p[1].sql + " AS " + p[1].alias +
+       "\nFROM employes e" + p[0].jointure + "\nWHERE " + p[2].sql +
+       "\nGROUP BY " + p[0].sql +
+       "\nORDER BY " + p[1].alias + " " + p[3].sql + ", " + p[0].alias + " ASC" + p[4].sql + ";",
+       [p[0].alias, p[1].alias], ["employes"]);
+   }},
+  {niveau:"intermediaire",
+   domaines:[DIMENSIONS_CLIENTS, STATUTS_COMMANDES, MESURES_COMMANDES_CLIENT, TRIS_MESURE, [limiteEx(0), limiteEx(5)]],
+   fabriquer:function(p){
+     return exerciceGenere("LEFT JOIN", "Commandes par " + p[0].libelle + ", zéros compris",
+       "Pour " + p[1].libelle + ", calcule par " + p[0].libelle + " " + p[2].libelle +
+       ", en gardant aussi les groupes qui n’ont aucune commande correspondante. Affiche " +
+       p[0].colonne + " puis la valeur calculée, triées par valeur " + p[3].libelle +
+       " puis par " + p[0].colonne + " en cas d’égalité." + p[4].libelle,
+       "Le LEFT JOIN garde tous les clients ; la condition sur le statut va dans le ON de la jointure, pas dans WHERE, sinon les groupes sans commande disparaissent. COUNT(co.id) vaut alors 0 pour eux.",
+       "SELECT " + p[0].sql + " AS " + p[0].alias + ",\n       " + p[2].sql + " AS " + p[2].alias +
+       "\nFROM clients c\nLEFT JOIN commandes co ON co.client_id = c.id" + p[1].condition +
+       "\nGROUP BY " + p[0].sql +
+       "\nORDER BY " + p[2].alias + " " + p[3].sql + ", " + p[0].alias + " ASC" + p[4].sql + ";",
+       [p[0].alias, p[2].alias], ["clients","commandes"]);
+   }},
+  {niveau:"intermediaire",
+   domaines:[MESURES_MENSUELLES, FILTRES_MENSUELS, TRIS_MENSUELS, [limiteEx(0), limiteEx(3)]],
+   fabriquer:function(p){
+     return exerciceGenere("Regrouper par mois", "Résultat mensuel des ventes",
+       "Calcule, par mois, " + p[0].libelle + " " + p[1].libelle +
+       ". Affiche le mois au format AAAA-MM puis la valeur calculée, triés " +
+       p[2].libelle + "." + p[3].libelle,
+       "strftime('%Y-%m', co.date_commande) extrait le mois dans cet atelier. Regroupe dessus avec GROUP BY, après avoir relié commandes, lignes et produits.",
+       "SELECT strftime('%Y-%m', co.date_commande) AS mois,\n       " + p[0].sql + " AS valeur" +
+       "\n" + JOINTURES_LIGNES + "\nWHERE " + p[1].sql +
+       "\nGROUP BY mois\nORDER BY " + p[2].sql + p[3].sql + ";",
+       ["mois","valeur"], TABLES_LIGNES);
+   }},
+
+  /* ===== Avancé ===== */
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"dans chaque département", sql:"PARTITION BY departement", tri:"departement ASC, rang ASC, nom ASC"},
+      {libelle:"dans toute l’entreprise", sql:"", tri:"rang ASC, nom ASC"}],
+     [{libelle:"le salaire, du plus élevé au plus faible", sql:"salaire DESC"},
+      {libelle:"le salaire, du plus faible au plus élevé", sql:"salaire ASC"},
+      {libelle:"la date d’embauche, de la plus ancienne à la plus récente", sql:"date_embauche ASC"},
+      {libelle:"la date d’embauche, de la plus récente à la plus ancienne", sql:"date_embauche DESC"}],
+     FONCTIONS_RANG,
+     TOPS_RANG,
+     [projectionEx("le nom, le département, le salaire, la date d’embauche et le rang",
+                   "nom, departement, salaire, date_embauche, rang",
+                   ["nom","departement","salaire","date_embauche","rang"]),
+      projectionEx("le nom, le poste, le département, le salaire, la date d’embauche et le rang",
+                   "nom, poste, departement, salaire, date_embauche, rang",
+                   ["nom","poste","departement","salaire","date_embauche","rang"]),
+      projectionEx("le nom, le département, le poste, la date d’embauche, le salaire et le rang",
+                   "nom, departement, poste, date_embauche, salaire, rang",
+                   ["nom","departement","poste","date_embauche","salaire","rang"])],
+     [{libelle:"le département, puis le rang, puis le nom", sql:"departement ASC, rang ASC, nom ASC"},
+      {libelle:"le rang, puis le département, puis le nom", sql:"rang ASC, departement ASC, nom ASC"}]
+   ],
+   fabriquer:function(p){
+     var partition = p[0].sql ? p[0].sql + " " : "";
+     return exerciceGenere("Fonctions fenêtre", "Classer les employés",
+       "Classe les employés " + p[0].libelle + " selon " + p[1].libelle +
+       ", avec " + p[2].nom + " (" + p[2].explication + "). Affiche " + p[4].libelle +
+       ", triés par " + p[5].libelle + "." + p[3].libelle,
+       p[2].nom + "() OVER (" + (p[0].sql ? "PARTITION BY departement " : "") +
+       "ORDER BY ...) calcule le rang sans écraser les lignes. Pour filtrer sur le rang, emballe le calcul dans une CTE puis applique WHERE rang <= ... à l’extérieur.",
+       "WITH classement AS (\n  SELECT nom, poste, departement, salaire, date_embauche,\n         " +
+       p[2].nom + "() OVER (" + partition + "ORDER BY " + ordreFenetre(p[2], p[1].sql, "nom") + ") AS rang\n  FROM employes\n)\n" +
+       "SELECT " + p[4].sql + "\nFROM classement" + p[3].sql +
+       "\nORDER BY " + p[5].sql + ";",
+       p[4].colonnes, ["employes"]);
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"dans chaque pays", sql:"PARTITION BY pays", tri:"pays ASC, rang ASC, nom ASC"},
+      {libelle:"dans chaque segment", sql:"PARTITION BY segment", tri:"segment ASC, rang ASC, nom ASC"},
+      {libelle:"dans le classement général", sql:"", tri:"rang ASC, nom ASC"}],
+     FILTRES_VENTES_AVANCE,
+     FONCTIONS_RANG,
+     TOPS_RANG,
+     [{libelle:"le pays, puis le rang, puis le nom", sql:"pays ASC, rang ASC, nom ASC"},
+      {libelle:"le rang, puis le chiffre d’affaires décroissant, puis le nom", sql:"rang ASC, chiffre_affaires DESC, nom ASC"}]
+   ],
+   fabriquer:function(p){
+     var partition = p[0].sql ? p[0].sql + " " : "";
+     return exerciceGenere("CTE et classement", "Classer les clients par chiffre d’affaires",
+       "Calcule le chiffre d’affaires de chaque client " + p[1].libelle +
+       ", puis classe les clients " + p[0].libelle + " du plus gros au plus petit chiffre d’affaires, avec " +
+       p[2].nom + " (" + p[2].explication + "). Affiche le nom, le pays, le segment, le chiffre d’affaires et le rang, triés par " +
+       p[4].libelle + "." + p[3].libelle,
+       "Deux étapes : une première CTE agrège le chiffre d’affaires par client (jointures + GROUP BY), une seconde applique " +
+       p[2].nom + "() OVER (...) sur ce résultat. Le filtre sur le rang se fait dans la requête finale.",
+       "WITH ca_client AS (\n  SELECT c.nom, c.pays, c.segment,\n         COALESCE(SUM(l.quantite * l.prix_unitaire), 0) AS chiffre_affaires\n  FROM clients c\n  LEFT JOIN commandes co ON co.client_id = c.id AND " + p[1].sql +
+       "\n  LEFT JOIN lignes_commande l ON l.commande_id = co.id" +
+       "\n  GROUP BY c.id, c.nom, c.pays, c.segment\n), classement AS (\n  SELECT nom, pays, segment, chiffre_affaires,\n         " +
+       p[2].nom + "() OVER (" + partition + "ORDER BY " + ordreFenetre(p[2], "chiffre_affaires DESC", "nom") + ") AS rang\n  FROM ca_client\n)\n" +
+       "SELECT nom, pays, segment, chiffre_affaires, rang\nFROM classement" + p[3].sql +
+       "\nORDER BY " + p[4].sql + ";",
+       ["nom","pays","segment","chiffre_affaires","rang"], TABLES_VENTES);
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"dans chaque catégorie", sql:"PARTITION BY categorie", tri:"categorie ASC, rang ASC, nom ASC"},
+      {libelle:"dans le classement général", sql:"", tri:"rang ASC, nom ASC"}],
+     [{libelle:"le chiffre d’affaires", alias:"chiffre_affaires", sql:"SUM(l.quantite * l.prix_unitaire)"},
+      {libelle:"la quantité totale vendue", alias:"quantite_totale", sql:"SUM(l.quantite)"},
+      {libelle:"le nombre de commandes", alias:"nb_commandes", sql:"COUNT(DISTINCT co.id)"}],
+     FILTRES_VENTES_AVANCE,
+     FONCTIONS_RANG,
+     TOPS_RANG
+   ],
+   fabriquer:function(p){
+     var partition = p[0].sql ? p[0].sql + " " : "";
+     return exerciceGenere("CTE et classement", "Classer les produits",
+       "Calcule, pour chaque produit, " + p[1].libelle + " " + p[2].libelle +
+       ", puis classe les produits " + p[0].libelle + " de la plus grande à la plus petite valeur, avec " +
+       p[3].nom + " (" + p[3].explication + "). Affiche le nom, la catégorie, la valeur calculée et le rang, triés par " +
+       (p[0].sql ? "la catégorie, puis le rang, puis le nom" : "le rang, puis le nom") + "." + p[4].libelle,
+       "Agrège d’abord par produit dans une CTE, puis applique " + p[3].nom +
+       "() OVER (" + (p[0].sql ? "PARTITION BY categorie " : "") +
+       "ORDER BY valeur DESC). Le filtre sur le rang va dans la requête finale.",
+       "WITH ventes_produit AS (\n  SELECT p.nom, p.categorie,\n         " + p[1].sql + " AS valeur\n  " +
+       JOINTURES_LIGNES.replace(/\n/g, "\n  ") + "\n  WHERE " + p[2].sql +
+       "\n  GROUP BY p.id, p.nom, p.categorie\n), classement AS (\n  SELECT nom, categorie, valeur,\n         " +
+       p[3].nom + "() OVER (" + partition + "ORDER BY " + ordreFenetre(p[3], "valeur DESC", "nom") + ") AS rang\n  FROM ventes_produit\n)\n" +
+       "SELECT nom, categorie, valeur, rang\nFROM classement" + p[4].sql +
+       "\nORDER BY " + p[0].tri + ";",
+       ["nom","categorie","valeur","rang"], TABLES_LIGNES);
+   }},
+  {niveau:"avance",
+   domaines:[
+     MESURES_MENSUELLES.slice(0,3),
+     CANAUX,
+     [{libelle:"les commandes livrées", sql:"co.statut = 'livrée'"},
+      {libelle:"les commandes non annulées", sql:"co.statut <> 'annulée'"}],
+     [{libelle:"sur toute la période", sql:""},
+      {libelle:"depuis le 1er novembre 2025", sql:" AND co.date_commande >= '2025-11-01'"},
+      {libelle:"en 2025", sql:" AND co.date_commande >= '2025-01-01' AND co.date_commande < '2026-01-01'"}],
+     [{libelle:"le cumul depuis le premier mois affiché", alias:"cumul",
+       sql:"SUM(valeur) OVER (ORDER BY mois)"},
+      {libelle:"la valeur du mois précédent présent dans les données (NULL pour le premier mois)", alias:"mois_precedent",
+       sql:"LAG(valeur) OVER (ORDER BY mois)"},
+      {libelle:"la variation par rapport au mois précédent présent dans les données (NULL pour le premier mois)", alias:"variation",
+       sql:"valeur - LAG(valeur) OVER (ORDER BY mois)"},
+      {libelle:"la moyenne des trois derniers mois affichés, arrondie à deux décimales", alias:"moyenne_3_mois",
+       sql:"ROUND(AVG(valeur) OVER (ORDER BY mois ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2)"},
+      {libelle:"la part du total de la période, en pourcentage arrondi à deux décimales", alias:"part_pct",
+       sql:"ROUND(100.0 * valeur / SUM(valeur) OVER (), 2)"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Fenêtres sur le temps", "Évolution mensuelle",
+       "Calcule, par mois, " + p[0].libelle + " pour " + p[2].libelle + ", " + p[1].libelle +
+       ", " + p[3].libelle + ". Affiche le mois au format AAAA-MM, la valeur du mois, puis " +
+       p[4].libelle + ", triés par mois croissant.",
+       "Première étape dans une CTE : agréger par mois. Seconde étape : la fonction fenêtre (SUM, LAG ou AVG avec OVER) travaille sur ces lignes mensuelles, déjà triées.",
+       "WITH mensuel AS (\n  SELECT strftime('%Y-%m', co.date_commande) AS mois,\n         " + p[0].sql + " AS valeur\n  " +
+       JOINTURES_LIGNES.replace(/\n/g, "\n  ") + "\n  WHERE " + p[2].sql + p[1].sql + p[3].sql +
+       "\n  GROUP BY mois\n)\nSELECT mois, valeur,\n       " + p[4].sql + " AS " + p[4].alias +
+       "\nFROM mensuel\nORDER BY mois ASC;",
+       ["mois","valeur",p[4].alias], TABLES_LIGNES);
+   }},
+  {niveau:"avance",
+   domaines:[DIMENSIONS_VENTES, MESURES_VENTES.slice(0,2), FILTRES_VENTES_AVANCE, TRIS_MESURE,
+             [limiteEx(0), limiteEx(3)]],
+   fabriquer:function(p){
+     return exerciceGenere("Part du total", "Poids de chaque " + p[0].libelle,
+       "Calcule, par " + p[0].libelle + ", " + p[1].libelle + " " + p[2].libelle +
+       ", ainsi que sa part du total de la période, en pourcentage arrondi à deux décimales. Affiche " +
+       p[0].colonne + ", la valeur calculée, puis la part en pourcentage, triées par valeur " +
+       p[3].libelle + " puis par " + p[0].colonne + " en cas d’égalité." + p[4].libelle,
+       "Agrège par dimension dans une CTE, puis divise chaque valeur par SUM(valeur) OVER () : la fenêtre sans PARTITION BY donne le total général sur chaque ligne.",
+       "WITH groupe AS (\n  SELECT " + p[0].sql + " AS dimension,\n         " + p[1].sql + " AS valeur\n  " +
+       JOINTURES_VENTES.replace(/\n/g, "\n  ") + "\n  WHERE " + p[2].sql +
+       "\n  GROUP BY " + p[0].sql +
+       "\n)\nSELECT dimension AS " + p[0].alias + ", valeur AS " + p[1].alias +
+       ",\n       ROUND(100.0 * valeur / SUM(valeur) OVER (), 2) AS part_pct\nFROM groupe" +
+       "\nORDER BY valeur " + p[3].sql + ", dimension ASC" + p[4].sql + ";",
+       [p[0].alias, p[1].alias, "part_pct"], TABLES_VENTES);
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"de leur propre département", partition:"PARTITION BY departement",
+       condition:"departement = e.departement"},
+      {libelle:"de toute l’entreprise", partition:"", condition:"1 = 1"}],
+     [{libelle:"90 % du salaire moyen", facteur:"0.9"},
+      {libelle:"le salaire moyen", facteur:"1"},
+      {libelle:"110 % du salaire moyen", facteur:"1.1"}],
+     [projectionEx("le nom, le département et le salaire", "e.nom, e.departement, e.salaire",
+                   ["nom","departement","salaire"]),
+      projectionEx("le nom, le poste, le département et le salaire", "e.nom, e.poste, e.departement, e.salaire",
+                   ["nom","poste","departement","salaire"]),
+      projectionEx("le nom, le département, le salaire et la date d’embauche",
+                   "e.nom, e.departement, e.salaire, e.date_embauche",
+                   ["nom","departement","salaire","date_embauche"])],
+     [{libelle:"le département, puis le salaire décroissant, puis le nom",
+       sql:"e.departement ASC, e.salaire DESC, e.nom ASC"},
+      {libelle:"le salaire décroissant, puis le nom", sql:"e.salaire DESC, e.nom ASC"},
+      {libelle:"le nom, de A à Z", sql:"e.nom ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Sous-requête corrélée", "Au-dessus de la moyenne salariale",
+       "Affiche " + p[2].libelle + " des employés qui gagnent plus que " + p[1].libelle +
+       " " + p[0].libelle + ". Trie par " + p[3].libelle + ".",
+       "La sous-requête calcule AVG(salaire) pour le groupe de la ligne en cours : c’est une sous-requête corrélée, elle référence la table extérieure (alias e).",
+       "SELECT " + p[2].sql + "\nFROM employes e\nWHERE e.salaire > " + p[1].facteur +
+       " * (\n  SELECT AVG(salaire)\n  FROM employes\n  WHERE " + p[0].condition +
+       "\n)\nORDER BY " + p[3].sql + ";",
+       p[2].colonnes, ["employes"]);
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"de leur pays", sql:"PARTITION BY pays"},
+      {libelle:"de leur segment", sql:"PARTITION BY segment"},
+      {libelle:"de l’ensemble des clients", sql:""}],
+     [{libelle:"tous canaux confondus, sur toute la période", sql:"co.statut = 'livrée'"},
+      {libelle:"uniquement pour le canal « en ligne », sur toute la période",
+       sql:"co.statut = 'livrée' AND co.canal = 'en ligne'"},
+      {libelle:"uniquement pour le canal « commercial », sur toute la période",
+       sql:"co.statut = 'livrée' AND co.canal = 'commercial'"},
+      {libelle:"tous canaux confondus, en 2026",
+       sql:"co.statut = 'livrée' AND co.date_commande >= '2026-01-01'"}],
+     [{libelle:"90 % du chiffre d’affaires moyen", facteur:"0.9"},
+      {libelle:"le chiffre d’affaires moyen", facteur:"1"}]
+   ],
+   fabriquer:function(p){
+     var partition = p[0].sql ? p[0].sql + " " : "";
+     return exerciceGenere("CTE et moyenne de groupe", "Clients au-dessus de la moyenne",
+       "Calcule le chiffre d’affaires livré de chaque client (0 s’il n’a aucune commande correspondante), " + p[1].libelle +
+       ". Affiche le nom, le pays, le segment, le chiffre d’affaires et la moyenne du groupe arrondie à deux décimales, " +
+       "uniquement pour les clients dont le chiffre d’affaires dépasse " + p[2].libelle + " " + p[0].libelle +
+       ". Trie par le pays, puis par le chiffre d’affaires décroissant, puis par le nom.",
+       "Une CTE agrège le chiffre d’affaires par client avec LEFT JOIN et COALESCE(..., 0) pour garder les clients sans vente correspondante ; AVG(chiffre_affaires) OVER (" +
+       (p[0].sql || "sans partition, donc sur tous les clients") +
+       ") ajoute la moyenne du groupe sur chaque ligne, puis WHERE compare les deux.",
+       "WITH ca_client AS (\n  SELECT c.nom, c.pays, c.segment,\n         COALESCE(SUM(l.quantite * l.prix_unitaire), 0) AS chiffre_affaires\n  FROM clients c\n  LEFT JOIN commandes co ON co.client_id = c.id AND " + p[1].sql +
+       "\n  LEFT JOIN lignes_commande l ON l.commande_id = co.id" +
+       "\n  GROUP BY c.id, c.nom, c.pays, c.segment\n), compare AS (\n  SELECT nom, pays, segment, chiffre_affaires,\n         AVG(chiffre_affaires) OVER (" + partition.trim() + ") AS moyenne_groupe\n  FROM ca_client\n)\n" +
+       "SELECT nom, pays, segment, chiffre_affaires,\n       ROUND(moyenne_groupe, 2) AS moyenne_groupe\nFROM compare\nWHERE chiffre_affaires > " +
+       p[2].facteur + " * moyenne_groupe\nORDER BY pays ASC, chiffre_affaires DESC, nom ASC;",
+       ["nom","pays","segment","chiffre_affaires","moyenne_groupe"], ["clients","commandes","lignes_commande"]);
+   }},
+  /* ===== Intermédiaire : vrais cas métier, CTE et sous-requêtes ===== */
+  {niveau:"intermediaire",
+   domaines:[
+     [{libelle:"aucune commande", condition:""},
+      {libelle:"aucune commande livrée", condition:" AND co.statut = 'livrée'"},
+      {libelle:"aucune commande en cours", condition:" AND co.statut = 'en cours'"},
+      {libelle:"aucune commande annulée", condition:" AND co.statut = 'annulée'"}],
+     [{libelle:"tous canaux confondus", condition:""},
+      {libelle:"sur le canal « en ligne »", condition:" AND co.canal = 'en ligne'"},
+      {libelle:"sur le canal « commercial »", condition:" AND co.canal = 'commercial'"}],
+     [{libelle:"sur toute la période", condition:""},
+      {libelle:"en 2025", condition:" AND co.date_commande >= '2025-01-01' AND co.date_commande < '2026-01-01'"},
+      {libelle:"en 2026", condition:" AND co.date_commande >= '2026-01-01'"}],
+     [projectionEx("le nom, la ville, le pays et le segment", "c.nom, c.ville, c.pays, c.segment", ["nom","ville","pays","segment"]),
+      projectionEx("le nom, le pays et le segment", "c.nom, c.pays, c.segment", ["nom","pays","segment"]),
+      projectionEx("le nom, la ville et la date d’inscription", "c.nom, c.ville, c.date_inscription", ["nom","ville","date_inscription"])],
+     [{libelle:"le pays, puis le nom", sql:"c.pays ASC, c.nom ASC"},
+      {libelle:"le nom, de A à Z", sql:"c.nom ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Clients sans commande", "Relancer les clients sans commande",
+       "Le commercial veut relancer les clients qui n’ont passé " + p[0].libelle + " " + p[1].libelle + ", " + p[2].libelle +
+       ". Affiche " + p[3].libelle + " de ces clients, triés par " + p[4].libelle + ".",
+       "NOT EXISTS teste l’absence de correspondance ligne par ligne : la sous-requête cherche une commande du client en cours (co.client_id = c.id) avec tes filtres ; s’il n’y en a aucune, le client est gardé. Évite NOT IN, piégé par les NULL.",
+       "SELECT " + p[3].sql + "\nFROM clients c\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM commandes co\n  WHERE co.client_id = c.id" + p[0].condition + p[1].condition + p[2].condition +
+       "\n)\nORDER BY " + p[4].sql + ";",
+       p[3].colonnes, ["clients","commandes"],
+       casMetier("Réunion commerciale du lundi : ton manager te demande la liste des clients à relancer parce qu’ils n’ont rien commandé sur le périmètre visé. C’est la demande classique « clients sans commande », impossible à obtenir avec un simple JOIN interne.", "not-exists"));
+   }},
+  {niveau:"intermediaire",
+   domaines:[
+     [{libelle:"jamais été vendus", condition:""},
+      {libelle:"jamais été vendus dans une commande livrée", condition:" AND co.statut = 'livrée'"},
+      {libelle:"jamais été vendus dans une commande non annulée", condition:" AND co.statut <> 'annulée'"}],
+     [{libelle:"tous canaux confondus", condition:""},
+      {libelle:"sur le canal « en ligne »", condition:" AND co.canal = 'en ligne'"},
+      {libelle:"sur le canal « commercial »", condition:" AND co.canal = 'commercial'"}],
+     [{libelle:"sur toute la période", condition:""},
+      {libelle:"en 2025", condition:" AND co.date_commande >= '2025-01-01' AND co.date_commande < '2026-01-01'"},
+      {libelle:"en 2026", condition:" AND co.date_commande >= '2026-01-01'"}],
+     [projectionEx("le nom, la catégorie, le prix et le stock", "p.nom, p.categorie, p.prix, p.stock", ["nom","categorie","prix","stock"]),
+      projectionEx("le nom, la catégorie et le stock", "p.nom, p.categorie, p.stock", ["nom","categorie","stock"]),
+      projectionEx("le nom et le prix", "p.nom, p.prix", ["nom","prix"])],
+     [{libelle:"la catégorie, puis le nom", sql:"p.categorie ASC, p.nom ASC"},
+      {libelle:"le stock décroissant, puis le nom", sql:"p.stock DESC, p.nom ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Produits jamais vendus", "Repérer les produits qui ne se vendent pas",
+       "Affiche " + p[3].libelle + " des produits qui n’ont " + p[0].libelle + " " + p[1].libelle + ", " + p[2].libelle +
+       ", triés par " + p[4].libelle + ".",
+       "La sous-requête NOT EXISTS cherche une ligne de commande pour le produit en cours (l.produit_id = p.id), en reliant commandes pour appliquer statut, canal et période.",
+       "SELECT " + p[3].sql + "\nFROM produits p\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM lignes_commande l\n  JOIN commandes co ON co.id = l.commande_id\n  WHERE l.produit_id = p.id" + p[0].condition + p[1].condition + p[2].condition +
+       "\n)\nORDER BY " + p[4].sql + ";",
+       p[3].colonnes, ["produits","lignes_commande","commandes"],
+       casMetier("Revue de catalogue : la direction veut savoir quels produits dorment en stock sans jamais se vendre sur le périmètre, pour décider d’une promotion ou d’un retrait.", "not-exists"));
+   }},
+  {niveau:"intermediaire",
+   domaines:[
+     [{libelle:"les commandes livrées", sql:"co.statut = 'livrée'"},
+      {libelle:"les commandes non annulées", sql:"co.statut <> 'annulée'"}],
+     CANAUX,
+     [{libelle:"sur toute la période", sql:""},
+      {libelle:"en 2025", sql:" AND co.date_commande >= '2025-01-01' AND co.date_commande < '2026-01-01'"}],
+     [{libelle:"90 % du panier moyen", facteur:"0.9"},
+      {libelle:"le panier moyen", facteur:"1"},
+      {libelle:"110 % du panier moyen", facteur:"1.1"}],
+     [{libelle:"le montant décroissant, puis l’identifiant", sql:"montant DESC, id ASC"},
+      {libelle:"la date, puis l’identifiant", sql:"date_commande ASC, id ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Commandes au-dessus du panier moyen", "Contrôler les grosses commandes",
+       "Pour " + p[0].libelle + ", " + p[1].libelle + ", " + p[2].libelle +
+       ", affiche l’identifiant de la commande, le nom du client, la date et le montant de la commande, uniquement pour les commandes dont le montant dépasse " +
+       p[3].libelle + " des commandes du même périmètre. Trie par " + p[4].libelle + ".",
+       "Deux étapes : d’abord le montant de chaque commande (SUM des lignes, GROUP BY commande), ensuite la moyenne de ces montants. Une CTE pour les montants, une seconde pour la moyenne, puis la comparaison dans le SELECT final.",
+       "WITH montants AS (\n  SELECT co.id, c.nom AS client, co.date_commande,\n         SUM(l.quantite * l.prix_unitaire) AS montant\n  FROM commandes co\n  JOIN clients c ON c.id = co.client_id\n  JOIN lignes_commande l ON l.commande_id = co.id\n  WHERE " + p[0].sql + p[1].sql + p[2].sql +
+       "\n  GROUP BY co.id, c.nom, co.date_commande\n), moyenne AS (\n  SELECT AVG(montant) AS panier_moyen FROM montants\n)\nSELECT m.id, m.client, m.date_commande, m.montant\nFROM montants m, moyenne\nWHERE m.montant > " + p[3].facteur + " * moyenne.panier_moyen\nORDER BY " + p[4].sql + ";",
+       ["id","client","date_commande","montant"], ["commandes","clients","lignes_commande"],
+       casMetier("La finance contrôle les commandes atypiquement grosses avant facturation : il faut comparer chaque commande au panier moyen du même périmètre, pas à un seuil deviné.", "cte-ou-sous-requete"));
+   }},
+  {niveau:"intermediaire",
+   domaines:[
+     [{libelle:"les commandes livrées", sql:"co.statut = 'livrée'"},
+      {libelle:"les commandes non annulées", sql:"co.statut <> 'annulée'"}],
+     [{libelle:"au moins 2 commandes", condition:"nb_commandes >= 2"},
+      {libelle:"au moins 3 commandes", condition:"nb_commandes >= 3"},
+      {libelle:"un chiffre d’affaires d’au moins 5 000 €", condition:"chiffre_affaires >= 5000"},
+      {libelle:"un chiffre d’affaires d’au moins 10 000 €", condition:"chiffre_affaires >= 10000"}],
+     [{libelle:"le chiffre d’affaires décroissant, puis le nom", sql:"chiffre_affaires DESC, nom ASC"},
+      {libelle:"le nombre de commandes décroissant, puis le nom", sql:"nb_commandes DESC, nom ASC"}],
+     [projectionEx("le nom, le pays, le segment, le nombre de commandes et le chiffre d’affaires",
+                   "nom, pays, segment, nb_commandes, chiffre_affaires",
+                   ["nom","pays","segment","nb_commandes","chiffre_affaires"]),
+      projectionEx("le nom, le segment, le nombre de commandes et le chiffre d’affaires",
+                   "nom, segment, nb_commandes, chiffre_affaires",
+                   ["nom","segment","nb_commandes","chiffre_affaires"])]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Clients fidèles", "Identifier les clients fidèles",
+       "Sur " + p[0].libelle + ", tous canaux confondus, affiche " + p[3].libelle +
+       " des clients qui ont " + p[1].libelle + ". Trie par " + p[2].libelle + ".",
+       "Agrège d’abord par client dans une CTE (COUNT DISTINCT des commandes et SUM du chiffre d’affaires), puis filtre sur ces agrégats dans la requête finale : c’est l’équivalent lisible d’un HAVING.",
+       "WITH ca_client AS (\n  SELECT c.nom, c.pays, c.segment,\n         COUNT(DISTINCT co.id) AS nb_commandes,\n         SUM(l.quantite * l.prix_unitaire) AS chiffre_affaires\n  FROM clients c\n  JOIN commandes co ON co.client_id = c.id\n  JOIN lignes_commande l ON l.commande_id = co.id\n  WHERE " + p[0].sql +
+       "\n  GROUP BY c.id, c.nom, c.pays, c.segment\n)\nSELECT " + p[3].sql + "\nFROM ca_client\nWHERE " + p[1].condition +
+       "\nORDER BY " + p[2].sql + ";",
+       p[3].colonnes, ["clients","commandes","lignes_commande"],
+       casMetier("Programme de fidélité : le marketing veut la liste des clients fidèles ou à forte valeur pour leur réserver une offre, sans inclure les acheteurs d’un jour.", "cte"));
+   }},
+  {niveau:"intermediaire",
+   domaines:[
+     [{libelle:"toutes catégories confondues", condition:"1 = 1"},
+      {libelle:"dans la catégorie « informatique »", condition:"p.categorie = 'informatique'"},
+      {libelle:"dans la catégorie « logiciel »", condition:"p.categorie = 'logiciel'"},
+      {libelle:"dans la catégorie « service »", condition:"p.categorie = 'service'"}],
+     [{libelle:"90 % du prix moyen de leur catégorie", facteur:"0.9"},
+      {libelle:"le prix moyen de leur catégorie", facteur:"1"},
+      {libelle:"110 % du prix moyen de leur catégorie", facteur:"1.1"}],
+     [projectionEx("le nom, la catégorie et le prix", "p.nom, p.categorie, p.prix", ["nom","categorie","prix"]),
+      projectionEx("le nom, la catégorie, le prix et le stock", "p.nom, p.categorie, p.prix, p.stock", ["nom","categorie","prix","stock"])],
+     [{libelle:"la catégorie, puis le prix décroissant, puis le nom", sql:"p.categorie ASC, p.prix DESC, p.nom ASC"},
+      {libelle:"le prix décroissant, puis le nom", sql:"p.prix DESC, p.nom ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Prix au-dessus de la moyenne", "Produits chers pour leur catégorie",
+       "Affiche " + p[2].libelle + " des produits " + p[0].libelle +
+       " dont le prix dépasse " + p[1].libelle + ". Trie par " + p[3].libelle + ".",
+       "Sous-requête corrélée : pour chaque produit, (SELECT AVG(p2.prix) FROM produits p2 WHERE p2.categorie = p.categorie) recalcule la moyenne de sa propre catégorie.",
+       "SELECT " + p[2].sql + "\nFROM produits p\nWHERE " + p[0].condition +
+       "\n  AND p.prix > " + p[1].facteur + " * (\n    SELECT AVG(p2.prix)\n    FROM produits p2\n    WHERE p2.categorie = p.categorie\n  )\nORDER BY " + p[3].sql + ";",
+       p[2].colonnes, ["produits"],
+       casMetier("Revue tarifaire : l’équipe produits cherche les articles positionnés nettement au-dessus du prix moyen de leur catégorie pour vérifier leur positionnement.", "sous-requete"));
+   }},
+  {niveau:"intermediaire",
+   domaines:[
+     [{libelle:"tous départements confondus", condition:"1 = 1"},
+      {libelle:"dans le département « ventes »", condition:"e.departement = 'ventes'"},
+      {libelle:"dans le département « données »", condition:"e.departement = 'données'"},
+      {libelle:"dans le département « support »", condition:"e.departement = 'support'"}],
+     [{libelle:"au-dessus de la moyenne de leur département", condition:"e.salaire > m.salaire_moyen"},
+      {libelle:"en dessous de la moyenne de leur département", condition:"e.salaire < m.salaire_moyen"},
+      {libelle:"tous, quel que soit l’écart", condition:"1 = 1"}],
+     [{libelle:"l’écart décroissant, puis le nom", sql:"ecart DESC, nom ASC"},
+      {libelle:"le département, puis l’écart décroissant, puis le nom", sql:"e.departement ASC, ecart DESC, nom ASC"}],
+     [projectionEx("le nom, le département, le salaire, le salaire moyen du département arrondi à deux décimales et l’écart arrondi à deux décimales",
+                   "e.nom, e.departement, e.salaire, ROUND(m.salaire_moyen, 2) AS salaire_moyen_departement, ROUND(e.salaire - m.salaire_moyen, 2) AS ecart",
+                   ["nom","departement","salaire","salaire_moyen_departement","ecart"]),
+      projectionEx("le nom, le poste, le département, le salaire, le salaire moyen du département arrondi à deux décimales et l’écart arrondi à deux décimales",
+                   "e.nom, e.poste, e.departement, e.salaire, ROUND(m.salaire_moyen, 2) AS salaire_moyen_departement, ROUND(e.salaire - m.salaire_moyen, 2) AS ecart",
+                   ["nom","poste","departement","salaire","salaire_moyen_departement","ecart"])]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Écart à la moyenne salariale", "Écarts de salaire par département",
+       "Affiche " + p[3].libelle + " des employés " + p[0].libelle + ", " + p[1].libelle +
+       ". Trie par " + p[2].libelle + ".",
+       "Une CTE calcule AVG(salaire) par département, puis tu la joins aux employés pour comparer chaque salaire à la moyenne de son département et calculer l’écart.",
+       "WITH moyennes AS (\n  SELECT departement, AVG(salaire) AS salaire_moyen\n  FROM employes\n  GROUP BY departement\n)\nSELECT " + p[3].sql + "\nFROM employes e\nJOIN moyennes m ON m.departement = e.departement\nWHERE " + p[0].condition +
+       " AND " + p[1].condition + "\nORDER BY " + p[2].sql + ";",
+       p[3].colonnes, ["employes"],
+       casMetier("Revue d’équité salariale : les RH veulent, pour chaque salarié, l’écart exact par rapport à la moyenne de son département, pas seulement un classement.", "cte"));
+   }},
+  {niveau:"intermediaire",
+   domaines:[DIMENSIONS_VENTES, FILTRES_VENTES_AVANCE, TRIS_MESURE],
+   fabriquer:function(p){
+     return exerciceGenere("Part du chiffre d’affaires", "Poids de chaque " + p[0].libelle + " dans le CA",
+       "Calcule, par " + p[0].libelle + ", le chiffre d’affaires " + p[1].libelle +
+       " et sa part du chiffre d’affaires total du même périmètre, en pourcentage arrondi à deux décimales. Affiche " +
+       p[0].colonne + ", le chiffre d’affaires, puis la part en pourcentage, triées par chiffre d’affaires " +
+       p[2].libelle + " puis par " + p[0].colonne + " en cas d’égalité.",
+       "Le total général vient d’une sous-requête scalaire (SELECT SUM(...) FROM ... WHERE même filtre) répétée dans le calcul de la part : 100.0 * valeur du groupe / total.",
+       "SELECT " + p[0].sql + " AS " + p[0].alias + ",\n       SUM(l.quantite * l.prix_unitaire) AS chiffre_affaires,\n       ROUND(100.0 * SUM(l.quantite * l.prix_unitaire) / (\n         SELECT SUM(l.quantite * l.prix_unitaire)\n         " + JOINTURES_VENTES.replace(/\n/g, "\n         ") + "\n         WHERE " + p[1].sql +
+       "\n       ), 2) AS part_pct\n" + JOINTURES_VENTES + "\nWHERE " + p[1].sql +
+       "\nGROUP BY " + p[0].sql +
+       "\nORDER BY chiffre_affaires " + p[2].sql + ", " + p[0].alias + " ASC;",
+       [p[0].alias, "chiffre_affaires", "part_pct"], TABLES_VENTES,
+       casMetier("Comité de direction : on te demande quel poids représente chaque groupe dans le chiffre d’affaires total, en pourcentage, pour arbitrer les priorités commerciales.", "sous-requete"));
+   }},
+  {niveau:"intermediaire",
+   domaines:[
+     [{libelle:"ville de client", table:"clients", sql:"ville", alias:"ville", tables:["clients"]},
+      {libelle:"pays de client", table:"clients", sql:"pays", alias:"pays", tables:["clients"]},
+      {libelle:"segment de client", table:"clients", sql:"segment", alias:"segment", tables:["clients"]},
+      {libelle:"catégorie de produit", table:"produits", sql:"categorie", alias:"categorie", tables:["produits"]},
+      {libelle:"département d’employé", table:"employes", sql:"departement", alias:"departement", tables:["employes"]},
+      {libelle:"statut de commande", table:"commandes", sql:"statut", alias:"statut", tables:["commandes"]}],
+     [{libelle:"au moins 2 fois", seuil:"2"}, {libelle:"au moins 3 fois", seuil:"3"}],
+     [{libelle:"le nombre d’occurrences décroissant, puis la valeur", sql:"nb_occurrences DESC, valeur ASC"},
+      {libelle:"la valeur, de A à Z", sql:"valeur ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Doublons et valeurs partagées", "Contrôler les valeurs répétées",
+       "Affiche chaque " + p[0].libelle + " qui apparaît " + p[1].libelle + " dans la table " + p[0].table +
+       ", avec son nombre d’occurrences. Trie par " + p[2].libelle + ".",
+       "Compte les occurrences par valeur dans une CTE (GROUP BY), puis garde celles dont le compteur atteint le seuil : c’est le contrôle de doublons de base en qualité de données.",
+       "WITH comptage AS (\n  SELECT " + p[0].sql + " AS valeur, COUNT(*) AS nb_occurrences\n  FROM " + p[0].table +
+       "\n  GROUP BY " + p[0].sql + "\n)\nSELECT valeur AS " + p[0].alias + ", nb_occurrences\nFROM comptage\nWHERE nb_occurrences >= " + p[1].seuil +
+       "\nORDER BY " + p[2].sql + ";",
+       [p[0].alias, "nb_occurrences"], p[0].tables,
+       casMetier("Qualité de données : avant une migration, l’équipe data contrôle les valeurs répétées pour repérer les doublons et les référentiels à nettoyer.", "cte"));
+   }},
+
+  /* ===== Avancé : cas complexes, CTE + sous-requêtes + fenêtres ===== */
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"le 1er", rang:"1"}, {libelle:"le 2e", rang:"2"}, {libelle:"le 3e", rang:"3"}],
+     [{libelle:"le salaire le plus élevé", ordre:"salaire DESC"},
+      {libelle:"le salaire le plus faible", ordre:"salaire ASC"}],
+     [{libelle:"DENSE_RANK", nom:"DENSE_RANK"}, {libelle:"RANK", nom:"RANK"}],
+     [{libelle:"dans chaque département", condition:"1 = 1"},
+      {libelle:"dans le département « ventes »", condition:"departement = 'ventes'"},
+      {libelle:"dans le département « données »", condition:"departement = 'données'"}],
+     [{libelle:"le département, puis le nom", sql:"departement ASC, nom ASC"},
+      {libelle:"le salaire décroissant, puis le nom", sql:"salaire DESC, nom ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("N-ième salaire par département", "Trouver le salaire de rang " + p[0].rang + " par département",
+       "Affiche le nom, le poste, le département et le salaire de l’employé qui occupe " + p[0].libelle +
+       " rang " + p[3].libelle + " quand on classe par " + p[1].libelle +
+       ", en utilisant " + p[2].nom + ". Trie par " + p[4].libelle + ".",
+       p[2].nom + "() OVER (PARTITION BY departement ORDER BY salaire ...) dans une CTE, puis WHERE rang = " + p[0].rang +
+       " à l’extérieur : on ne peut pas filtrer une fonction fenêtre dans le même WHERE qui la calcule.",
+       "WITH classement AS (\n  SELECT nom, poste, departement, salaire,\n         " + p[2].nom + "() OVER (PARTITION BY departement ORDER BY " + p[1].ordre + ") AS rang\n  FROM employes\n)\nSELECT nom, poste, departement, salaire\nFROM classement\nWHERE rang = " + p[0].rang + " AND " + p[3].condition +
+       "\nORDER BY " + p[4].sql + ";",
+       ["nom","poste","departement","salaire"], ["employes"],
+       casMetier("Grille salariale : les RH veulent le salaire de référence à un rang précis dans chaque département, la question d’entretien SQL la plus classique — « le deuxième salaire par département ».", "cte-fenetre:" + p[2].nom));
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"le chiffre d’affaires", sql:"SUM(l.quantite * l.prix_unitaire)"},
+      {libelle:"la quantité totale vendue", sql:"SUM(l.quantite)"},
+      {libelle:"le nombre de commandes", sql:"COUNT(DISTINCT co.id)"}],
+     FILTRES_VENTES_AVANCE,
+     [{libelle:"le meilleur produit", n:"1"}, {libelle:"les 2 meilleurs produits", n:"2"}],
+     FONCTIONS_RANG,
+     [{libelle:"la catégorie, puis le rang, puis le nom", sql:"categorie ASC, rang ASC, nom ASC"},
+      {libelle:"le rang, puis la valeur décroissante, puis le nom", sql:"rang ASC, valeur DESC, nom ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Top N par groupe", "Top produits par catégorie",
+       "Calcule, pour chaque produit, " + p[0].libelle + " " + p[1].libelle +
+       ", puis affiche " + p[2].libelle + " de chaque catégorie, classés avec " + p[3].nom +
+       " (" + p[3].explication + "). Affiche le nom, la catégorie, la valeur et le rang, triés par " + p[4].libelle + ".",
+       "Trois étapes lisibles : CTE d’agrégation par produit, CTE de classement avec " + p[3].nom +
+       "() OVER (PARTITION BY categorie ORDER BY valeur DESC), puis WHERE rang <= " + p[2].n + " dans le SELECT final.",
+       "WITH ventes_produit AS (\n  SELECT p.nom, p.categorie, " + p[0].sql + " AS valeur\n  " +
+       JOINTURES_LIGNES.replace(/\n/g, "\n  ") + "\n  WHERE " + p[1].sql +
+       "\n  GROUP BY p.id, p.nom, p.categorie\n), classement AS (\n  SELECT nom, categorie, valeur,\n         " + p[3].nom + "() OVER (PARTITION BY categorie ORDER BY " + ordreFenetre(p[3], "valeur DESC", "nom") + ") AS rang\n  FROM ventes_produit\n)\nSELECT nom, categorie, valeur, rang\nFROM classement\nWHERE rang <= " + p[2].n +
+       "\nORDER BY " + p[4].sql + ";",
+       ["nom","categorie","valeur","rang"], TABLES_LIGNES,
+       casMetier("Revue commerciale par famille : chaque responsable de catégorie veut ses produits stars, pas un classement général qui écrase les petites catégories. C’est le « top N par groupe » demandé partout.", "cte-fenetre:" + p[3].nom));
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"le 1er janvier 2026", date:"2026-01-01"},
+      {libelle:"le 1er novembre 2025", date:"2025-11-01"},
+      {libelle:"le 1er mars 2026", date:"2026-03-01"}],
+     [{libelle:"commande livrée", condition:" AND co.statut = 'livrée'"},
+      {libelle:"commande, quel que soit son statut", condition:""}],
+     [{libelle:"la dernière commande, de la plus ancienne à la plus récente (les clients sans commande d’abord), puis le nom",
+       sql:"derniere_commande ASC, nom ASC"},
+      {libelle:"le pays, puis le nom", sql:"pays ASC, nom ASC"}],
+     [projectionEx("le nom, le pays, le segment et la date de dernière commande",
+                   "nom, pays, segment, derniere_commande", ["nom","pays","segment","derniere_commande"]),
+      projectionEx("le nom, la ville, le pays et la date de dernière commande",
+                   "nom, ville, pays, derniere_commande", ["nom","ville","pays","derniere_commande"])]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Clients inactifs", "Repérer les clients qui décrochent",
+       "Affiche " + p[3].libelle + " des clients qui n’ont passé aucune " + p[1].libelle +
+       " depuis " + p[0].libelle + " (y compris ceux qui n’ont jamais commandé : leur date vaudra NULL). Trie par " + p[2].libelle + ".",
+       "Une CTE calcule MAX(date_commande) par client avec LEFT JOIN pour garder les clients sans commande, puis le filtre garde derniere_commande IS NULL OR derniere_commande < la date seuil.",
+       "WITH derniere AS (\n  SELECT c.nom, c.ville, c.pays, c.segment,\n         MAX(co.date_commande) AS derniere_commande\n  FROM clients c\n  LEFT JOIN commandes co ON co.client_id = c.id" + p[1].condition +
+       "\n  GROUP BY c.id, c.nom, c.ville, c.pays, c.segment\n)\nSELECT " + p[3].sql + "\nFROM derniere\nWHERE derniere_commande IS NULL OR derniere_commande < '" + p[0].date +
+       "'\nORDER BY " + p[2].sql + ";",
+       p[3].colonnes, ["clients","commandes"],
+       casMetier("Prévention de l’attrition : le service client veut les comptes silencieux depuis une date donnée, avec leur dernière commande, pour lancer une campagne de réactivation.", "cte"));
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"les commandes livrées", sql:"co.statut = 'livrée'"},
+      {libelle:"les commandes non annulées", sql:"co.statut <> 'annulée'"}],
+     [{libelle:"tous canaux confondus", sql:""},
+      {libelle:"uniquement pour le canal « commercial »", sql:" AND co.canal = 'commercial'"}],
+     [{libelle:"sur toute la période", sql:""},
+      {libelle:"en 2025", sql:" AND co.date_commande >= '2025-01-01' AND co.date_commande < '2026-01-01'"}],
+     [{libelle:"la moyenne des commandes de ce même client", facteur:"1"},
+      {libelle:"110 % de la moyenne des commandes de ce même client", facteur:"1.1"}],
+     [{libelle:"le montant décroissant, puis l’identifiant", sql:"montant DESC, id ASC"},
+      {libelle:"le client, puis la date", sql:"client ASC, date_commande ASC, id ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Commandes atypiques par client", "Commandes au-dessus de l’habitude du client",
+       "Pour " + p[0].libelle + ", " + p[1].libelle + ", " + p[2].libelle +
+       ", affiche l’identifiant, le nom du client, la date, le montant de la commande et la moyenne des commandes de ce client arrondie à deux décimales, uniquement pour les commandes dont le montant dépasse " +
+       p[3].libelle + ". Trie par " + p[4].libelle + ".",
+       "CTE des montants par commande, puis AVG(montant) OVER (PARTITION BY client_id) ajoute la moyenne du client sur chaque commande sans perdre le détail ; le filtre se fait dans une étape extérieure.",
+       "WITH montants AS (\n  SELECT co.id, co.client_id, c.nom AS client, co.date_commande,\n         SUM(l.quantite * l.prix_unitaire) AS montant\n  FROM commandes co\n  JOIN clients c ON c.id = co.client_id\n  JOIN lignes_commande l ON l.commande_id = co.id\n  WHERE " + p[0].sql + p[1].sql + p[2].sql +
+       "\n  GROUP BY co.id, co.client_id, c.nom, co.date_commande\n), compare AS (\n  SELECT id, client, date_commande, montant,\n         AVG(montant) OVER (PARTITION BY client_id) AS moyenne_client\n  FROM montants\n)\nSELECT id, client, date_commande, montant,\n       ROUND(moyenne_client, 2) AS moyenne_client\nFROM compare\nWHERE montant > " + p[3].facteur + " * moyenne_client\nORDER BY " + p[4].sql + ";",
+       ["id","client","date_commande","montant","moyenne_client"], ["commandes","clients","lignes_commande"],
+       casMetier("Détection d’anomalies : une commande énorme pour un petit client mérite un contrôle. La comparaison doit se faire par rapport à l’historique de chaque client, pas à la moyenne générale.", "cte-fenetre:AVG"));
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"tous départements confondus, qui gagnent plus que leur manager", condition:"e.salaire > m.salaire"},
+      {libelle:"tous départements confondus, qui gagnent moins que leur manager", condition:"e.salaire < m.salaire"},
+      {libelle:"dans le département « ventes », qui gagnent moins que leur manager", condition:"e.departement = 'ventes' AND e.salaire < m.salaire"},
+      {libelle:"dans le département « données », qui gagnent moins que leur manager", condition:"e.departement = 'données' AND e.salaire < m.salaire"},
+      {libelle:"dans le département « support », qui gagnent plus que leur manager", condition:"e.departement = 'support' AND e.salaire > m.salaire"}],
+     [{libelle:"l’écart décroissant, puis le nom", sql:"ecart DESC, e.nom ASC"},
+      {libelle:"le département, puis le nom", sql:"e.departement ASC, e.nom ASC"}],
+     [projectionEx("le nom, le département, le salaire, le nom du manager, le salaire du manager et l’écart",
+                   "e.nom, e.departement, e.salaire, m.nom AS manager, m.salaire AS salaire_manager, e.salaire - m.salaire AS ecart",
+                   ["nom","departement","salaire","manager","salaire_manager","ecart"]),
+      projectionEx("le nom, le poste, le salaire, le nom du manager, le salaire du manager et l’écart",
+                   "e.nom, e.poste, e.salaire, m.nom AS manager, m.salaire AS salaire_manager, e.salaire - m.salaire AS ecart",
+                   ["nom","poste","salaire","manager","salaire_manager","ecart"])]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Salaires et managers", "Comparer chaque salaire à celui du manager",
+       "Affiche " + p[2].libelle + " des employés " + p[0].libelle + ". Trie par " + p[1].libelle + ".",
+       "Auto-jointure : employes e JOIN employes m ON m.id = e.manager_id met le salarié et son manager sur la même ligne, ce qui permet de comparer les deux salaires et de calculer l’écart.",
+       "SELECT " + p[2].sql + "\nFROM employes e\nJOIN employes m ON m.id = e.manager_id\nWHERE " + p[0].condition +
+       "\nORDER BY " + p[1].sql + ";",
+       p[2].colonnes, ["employes"],
+       casMetier("Audit RH : un salarié payé plus que son manager n’est pas forcément une erreur, mais les RH veulent la liste pour la vérifier avant les entretiens annuels.", "libre"));
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"toute remise, même faible", seuil:"0"},
+      {libelle:"une remise d’au moins 5 %", seuil:"5"},
+      {libelle:"une remise d’au moins 3 %", seuil:"3"}],
+     [{libelle:"les commandes livrées", sql:"co.statut = 'livrée'"},
+      {libelle:"les commandes non annulées", sql:"co.statut <> 'annulée'"}],
+     CANAUX,
+     [{libelle:"la remise décroissante, puis la commande, puis le produit", sql:"remise_pct DESC, commande_id ASC, produit ASC"},
+      {libelle:"la date, puis la commande, puis le produit", sql:"date_commande ASC, commande_id ASC, produit ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Contrôle des remises", "Lignes vendues sous le prix catalogue",
+       "Pour " + p[1].libelle + ", " + p[2].libelle +
+       ", affiche l’identifiant de la commande, la date, le nom du client, le nom du produit, le prix catalogue, le prix unitaire facturé et la remise en pourcentage arrondie à deux décimales, uniquement pour les lignes vendues sous le prix catalogue avec " +
+       p[0].libelle + ". Trie par " + p[3].libelle + ".",
+       "Une CTE calcule la remise ligne par ligne : 100.0 * (prix catalogue - prix facturé) / prix catalogue, en reliant lignes, produits, commandes et clients ; le filtre sur la remise se fait ensuite proprement.",
+       "WITH lignes_remise AS (\n  SELECT co.id AS commande_id, co.date_commande, c.nom AS client,\n         p.nom AS produit, p.prix AS prix_catalogue, l.prix_unitaire,\n         ROUND(100.0 * (p.prix - l.prix_unitaire) / p.prix, 2) AS remise_pct\n  FROM lignes_commande l\n  JOIN produits p ON p.id = l.produit_id\n  JOIN commandes co ON co.id = l.commande_id\n  JOIN clients c ON c.id = co.client_id\n  WHERE " + p[1].sql + p[2].sql + " AND l.prix_unitaire < p.prix\n)\nSELECT commande_id, date_commande, client, produit, prix_catalogue, prix_unitaire, remise_pct\nFROM lignes_remise\nWHERE remise_pct >= " + p[0].seuil +
+       "\nORDER BY " + p[3].sql + ";",
+       ["commande_id","date_commande","client","produit","prix_catalogue","prix_unitaire","remise_pct"],
+       ["lignes_commande","produits","commandes","clients"],
+       casMetier("Contrôle commercial : la direction veut voir où les remises partent, ligne par ligne, pour vérifier qu’elles restent dans la politique tarifaire.", "cte"));
+   }},
+  {niveau:"avance",
+   domaines:[
+     FILTRES_VENTES_AVANCE,
+     [{libelle:"« stratégique » à partir de 10 000 €, « important » à partir de 5 000 €, sinon « standard »", haut:"10000", bas:"5000"},
+      {libelle:"« stratégique » à partir de 8 000 €, « important » à partir de 3 000 €, sinon « standard »", haut:"8000", bas:"3000"}],
+     [{libelle:"le chiffre d’affaires décroissant, puis le nom", sql:"chiffre_affaires DESC, nom ASC"},
+      {libelle:"le profil, puis le chiffre d’affaires décroissant, puis le nom", sql:"profil_client ASC, chiffre_affaires DESC, nom ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Segmentation clients", "Classer les clients en profils de valeur",
+       "Calcule le chiffre d’affaires de chaque client " + p[0].libelle +
+       " (0 s’il n’a aucune commande correspondante), puis attribue un profil : " + p[1].libelle +
+       ". Affiche le nom, le pays, le segment, le chiffre d’affaires et le profil, triés par " + p[2].libelle + ".",
+       "CTE d’agrégation avec LEFT JOIN et COALESCE(..., 0) pour ne perdre aucun client, puis CASE WHEN chiffre_affaires >= seuil THEN ... dans le SELECT final.",
+       "WITH ca_client AS (\n  SELECT c.nom, c.pays, c.segment,\n         COALESCE(SUM(l.quantite * l.prix_unitaire), 0) AS chiffre_affaires\n  FROM clients c\n  LEFT JOIN commandes co ON co.client_id = c.id AND " + p[0].sql +
+       "\n  LEFT JOIN lignes_commande l ON l.commande_id = co.id\n  GROUP BY c.id, c.nom, c.pays, c.segment\n)\nSELECT nom, pays, segment, chiffre_affaires,\n       CASE WHEN chiffre_affaires >= " + p[1].haut + " THEN 'stratégique'\n            WHEN chiffre_affaires >= " + p[1].bas + " THEN 'important'\n            ELSE 'standard' END AS profil_client\nFROM ca_client\nORDER BY " + p[2].sql + ";",
+       ["nom","pays","segment","chiffre_affaires","profil_client"], ["clients","commandes","lignes_commande"],
+       casMetier("Segmentation commerciale : la direction veut répartir le portefeuille en profils de valeur pour adapter le niveau de service et les visites des commerciaux.", "cte"));
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"10 unités", stock:"10"}, {libelle:"50 unités", stock:"50"}, {libelle:"100 unités", stock:"100"}],
+     [{libelle:"une commande livrée", condition:" AND co.statut = 'livrée'"},
+      {libelle:"une commande non annulée", condition:" AND co.statut <> 'annulée'"}],
+     [{libelle:"en 2026", condition:" AND co.date_commande >= '2026-01-01'"},
+      {libelle:"depuis le 1er novembre 2025", condition:" AND co.date_commande >= '2025-11-01'"},
+      {libelle:"sur toute la période", condition:""}],
+     [{libelle:"le stock croissant, puis le nom", sql:"p.stock ASC, p.nom ASC"},
+      {libelle:"la catégorie, puis le stock croissant, puis le nom", sql:"p.categorie ASC, p.stock ASC, p.nom ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Réapprovisionnement", "Produits à réapprovisionner",
+       "Affiche le nom, la catégorie, le prix et le stock des produits dont le stock est inférieur ou égal à " + p[0].libelle +
+       " et qui ont été vendus dans au moins " + p[1].libelle + " " + p[2].libelle +
+       ". Trie par " + p[3].libelle + ".",
+       "EXISTS teste la présence d’au moins une vente récente du produit sans dupliquer les lignes, contrairement à un JOIN qui répéterait le produit à chaque ligne vendue.",
+       "SELECT p.nom, p.categorie, p.prix, p.stock\nFROM produits p\nWHERE p.stock <= " + p[0].stock +
+       "\n  AND EXISTS (\n    SELECT 1\n    FROM lignes_commande l\n    JOIN commandes co ON co.id = l.commande_id\n    WHERE l.produit_id = p.id" + p[1].condition + p[2].condition +
+       "\n  )\nORDER BY " + p[3].sql + ";",
+       ["nom","categorie","prix","stock"], ["produits","lignes_commande","commandes"],
+       casMetier("Gestion de stock : l’équipe logistique ne veut réapprovisionner que les produits à la fois bas en stock et réellement vendus récemment, pas le catalogue entier.", "exists"));
+   }},
+  {niveau:"avance",
+   domaines:[
+     MESURES_MENSUELLES.slice(0,3),
+     CANAUX,
+     [{libelle:"les commandes livrées", sql:"co.statut = 'livrée'"},
+      {libelle:"les commandes non annulées", sql:"co.statut <> 'annulée'"}],
+     [{libelle:"la valeur du mois suivant présent dans les données (NULL pour le dernier mois)", alias:"mois_suivant",
+       sql:"LEAD(valeur) OVER (ORDER BY mois)"},
+      {libelle:"l’écart avec le mois suivant présent dans les données (NULL pour le dernier mois)", alias:"ecart_suivant",
+       sql:"LEAD(valeur) OVER (ORDER BY mois) - valeur"},
+      {libelle:"l’écart avec le mois précédent présent dans les données (NULL pour le premier mois)", alias:"ecart_precedent",
+       sql:"valeur - LAG(valeur) OVER (ORDER BY mois)"},
+      {libelle:"le rang du mois, du plus fort au plus faible", alias:"rang_mois",
+       sql:"RANK() OVER (ORDER BY valeur DESC)"}]
+   ],
+   fabriquer:function(p){
+     var fonction = p[3].sql.indexOf("LEAD") === 0 || p[3].sql.indexOf("LEAD") > -1 ? "LEAD" :
+                    (p[3].sql.indexOf("LAG") > -1 ? "LAG" : "RANK");
+     return exerciceGenere("Fenêtres sur le temps, niveau expert", "Comparer chaque mois à ses voisins",
+       "Calcule, par mois, " + p[0].libelle + " pour " + p[2].libelle + ", " + p[1].libelle +
+       ". Affiche le mois au format AAAA-MM, la valeur du mois, puis " + p[3].libelle +
+       ", triés par mois croissant.",
+       "CTE mensuelle d’abord, puis " + fonction + " OVER (ORDER BY mois) regarde la ligne voisine sans auto-jointure : LAG = précédent, LEAD = suivant, RANK = classement des mois entre eux.",
+       "WITH mensuel AS (\n  SELECT strftime('%Y-%m', co.date_commande) AS mois,\n         " + p[0].sql + " AS valeur\n  " +
+       JOINTURES_LIGNES.replace(/\n/g, "\n  ") + "\n  WHERE " + p[2].sql + p[1].sql +
+       "\n  GROUP BY mois\n)\nSELECT mois, valeur,\n       " + p[3].sql + " AS " + p[3].alias +
+       "\nFROM mensuel\nORDER BY mois ASC;",
+       ["mois","valeur",p[3].alias], TABLES_LIGNES,
+       casMetier("Reporting de direction : comparer chaque mois au précédent ou au suivant, et classer les mois entre eux, sans tableur — directement dans la requête.", "cte-fenetre:" + fonction));
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"4 quartiles", n:"4"}, {libelle:"3 tiers", n:"3"}, {libelle:"2 moitiés", n:"2"}],
+     [{libelle:"le salaire, du plus élevé au plus faible", ordre:"salaire DESC", tri:"groupe ASC, salaire DESC, nom ASC"},
+      {libelle:"le salaire, du plus faible au plus élevé", ordre:"salaire ASC", tri:"groupe ASC, salaire ASC, nom ASC"}],
+     [{libelle:"dans toute l’entreprise", partition:"", condition:"1 = 1"},
+      {libelle:"dans chaque département", partition:"PARTITION BY departement ", condition:"1 = 1"}],
+     [{libelle:"le groupe, puis le salaire décroissant, puis le nom", sql:"groupe ASC, salaire DESC, nom ASC"},
+      {libelle:"le département, puis le groupe, puis le nom", sql:"departement ASC, groupe ASC, nom ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("NTILE et quartiles", "Répartir les salaires en " + p[0].libelle,
+       "Répartis les employés en " + p[0].libelle + " " + p[2].libelle + ", selon " + p[1].libelle +
+       ", avec NTILE. Affiche le nom, le département, le salaire et le numéro de groupe, triés par " + p[3].libelle + ".",
+       "NTILE(" + p[0].n + ") OVER (" + (p[2].partition ? "PARTITION BY departement " : "") +
+       "ORDER BY salaire ...) découpe les lignes triées en groupes de tailles aussi égales que possible : c’est l’outil des quartiles en analyse RH et commerciale.",
+       "SELECT nom, departement, salaire,\n       NTILE(" + p[0].n + ") OVER (" + p[2].partition + "ORDER BY " + p[1].ordre + ", nom ASC) AS groupe\nFROM employes\nORDER BY " + p[3].sql + ";",
+       ["nom","departement","salaire","groupe"], ["employes"],
+       casMetier("Analyse de distribution : les RH veulent les quartiles de salaire pour situer chaque salarié, comme les déciles de clients en marketing.", "fenetre:NTILE"));
+   }},
+  {niveau:"avance",
+   domaines:[
+     FILTRES_VENTES_AVANCE,
+     [{libelle:"4 quartiles", n:"4"}, {libelle:"3 tiers", n:"3"}],
+     [{libelle:"le groupe, puis le chiffre d’affaires décroissant, puis le nom", sql:"groupe ASC, chiffre_affaires DESC, nom ASC"},
+      {libelle:"le chiffre d’affaires décroissant, puis le nom", sql:"chiffre_affaires DESC, nom ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("NTILE clients", "Quartiles de clients par chiffre d’affaires",
+       "Calcule le chiffre d’affaires de chaque client " + p[0].libelle +
+       " (0 s’il n’a aucune commande correspondante), puis répartis les clients en " + p[1].libelle +
+       " du plus gros au plus petit chiffre d’affaires avec NTILE. Affiche le nom, le pays, le segment, le chiffre d’affaires et le groupe, triés par " + p[2].libelle + ".",
+       "CTE d’agrégation par client, puis NTILE(" + p[1].n + ") OVER (ORDER BY chiffre_affaires DESC, nom) : le premier groupe contient les clients qui pèsent le plus, base de toutes les analyses type Pareto.",
+       "WITH ca_client AS (\n  SELECT c.nom, c.pays, c.segment,\n         COALESCE(SUM(l.quantite * l.prix_unitaire), 0) AS chiffre_affaires\n  FROM clients c\n  LEFT JOIN commandes co ON co.client_id = c.id AND " + p[0].sql +
+       "\n  LEFT JOIN lignes_commande l ON l.commande_id = co.id\n  GROUP BY c.id, c.nom, c.pays, c.segment\n)\nSELECT nom, pays, segment, chiffre_affaires,\n       NTILE(" + p[1].n + ") OVER (ORDER BY chiffre_affaires DESC, nom ASC) AS groupe\nFROM ca_client\nORDER BY " + p[2].sql + ";",
+       ["nom","pays","segment","chiffre_affaires","groupe"], ["clients","commandes","lignes_commande"],
+       casMetier("Analyse Pareto : le marketing veut isoler le quartile de clients qui génère l’essentiel du chiffre d’affaires pour concentrer les actions commerciales.", "cte-fenetre:NTILE"));
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"la première commande de ce client", alias:"premiere_commande",
+       sql:"FIRST_VALUE(date_commande) OVER (PARTITION BY client_id ORDER BY date_commande ASC, id ASC)"},
+      {libelle:"la dernière commande de ce client", alias:"derniere_commande",
+       sql:"LAST_VALUE(date_commande) OVER (PARTITION BY client_id ORDER BY date_commande ASC, id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)"},
+      {libelle:"le nombre total de commandes de ce client", alias:"nb_commandes_client",
+       sql:"COUNT(*) OVER (PARTITION BY client_id)"},
+      {libelle:"le numéro de cette commande dans l’historique du client, de la plus ancienne à la plus récente", alias:"numero_dans_historique",
+       sql:"ROW_NUMBER() OVER (PARTITION BY client_id ORDER BY date_commande ASC, id ASC)"}],
+     [{libelle:"les commandes livrées", sql:"statut = 'livrée'"},
+      {libelle:"les commandes non annulées", sql:"statut <> 'annulée'"},
+      {libelle:"toutes les commandes", sql:"1 = 1"}],
+     [{libelle:"le client, puis la date, puis l’identifiant", sql:"client ASC, co.date_commande ASC, co.id ASC"},
+      {libelle:"la date, puis l’identifiant", sql:"co.date_commande ASC, co.id ASC"}]
+   ],
+   fabriquer:function(p){
+     var fonction = p[0].sql.split("(")[0];
+     return exerciceGenere("Historique client en fenêtre", "Chaque commande dans l’historique du client",
+       "Pour " + p[1].libelle + ", affiche l’identifiant de la commande, le nom du client, la date, le statut, puis " +
+       p[0].libelle + ". Trie par " + p[2].libelle + ".",
+       fonction + " OVER (PARTITION BY client_id ...) calcule une information du client entier tout en gardant une ligne par commande. Attention à LAST_VALUE : sans ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING, il renvoie la ligne courante.",
+       "SELECT co.id, c.nom AS client, co.date_commande, co.statut,\n       " + p[0].sql.replace(/client_id/g, "co.client_id").replace(/date_commande/g, "co.date_commande").replace(/\(PARTITION BY co.client_id ORDER BY co.date_commande ASC, id ASC/g, "(PARTITION BY co.client_id ORDER BY co.date_commande ASC, co.id ASC") + " AS " + p[0].alias +
+       "\nFROM commandes co\nJOIN clients c ON c.id = co.client_id\nWHERE " + p[1].sql.replace(/statut/g, "co.statut") +
+       "\nORDER BY " + p[2].sql + ";",
+       ["id","client","date_commande","statut",p[0].alias], ["commandes","clients"],
+       casMetier("Vision client 360 : le service client veut chaque commande replacée dans l’historique complet du client — première, dernière, rang dans l’historique — sans perdre le détail des lignes.", "fenetre:" + fonction));
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"la plus récente", ordre:"date_commande DESC, id DESC"},
+      {libelle:"la plus ancienne", ordre:"date_commande ASC, id ASC"}],
+     [{libelle:"les commandes livrées", sql:"statut = 'livrée'"},
+      {libelle:"les commandes non annulées", sql:"statut <> 'annulée'"},
+      {libelle:"toutes les commandes", sql:"1 = 1"}],
+     [{libelle:"le client, de A à Z", sql:"client ASC"},
+      {libelle:"la date décroissante, puis le client", sql:"date_commande DESC, client ASC"}]
+   ],
+   fabriquer:function(p){
+     return exerciceGenere("Déduplication par groupe", "Une seule commande par client : la " + p[0].libelle,
+       "Pour " + p[1].libelle + ", affiche une seule ligne par client : " + p[0].libelle +
+       " de ses commandes, avec l’identifiant, le nom du client, la date et le statut. Trie par " + p[2].libelle + ".",
+       "Le motif de déduplication universel : ROW_NUMBER() OVER (PARTITION BY client_id ORDER BY date_commande ...) dans une CTE, puis WHERE numero = 1. C’est ainsi qu’on garde le dernier événement par client, produit ou dossier.",
+       "WITH numerotees AS (\n  SELECT co.id, c.nom AS client, co.date_commande, co.statut,\n         ROW_NUMBER() OVER (PARTITION BY co.client_id ORDER BY " + p[0].ordre.replace(/date_commande/g, "co.date_commande").replace(/, id /g, ", co.id ") + ") AS numero\n  FROM commandes co\n  JOIN clients c ON c.id = co.client_id\n  WHERE " + p[1].sql.replace(/statut/g, "co.statut") +
+       "\n)\nSELECT id, client, date_commande, statut\nFROM numerotees\nWHERE numero = 1\nORDER BY " + p[2].sql + ";",
+       ["id","client","date_commande","statut"], ["commandes","clients"],
+       casMetier("Déduplication : avant un envoi ou un rapprochement, la data doit garder une seule ligne par client — la plus récente. C’est un des motifs SQL les plus demandés en poste.", "cte-fenetre:ROW_NUMBER"));
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"le cumul du chiffre d’affaires depuis la première commande affichée", alias:"cumul_client",
+       sql:"SUM(montant) OVER (PARTITION BY client_id ORDER BY date_commande ASC, id ASC)"},
+      {libelle:"la moyenne des montants de ce client jusqu’à cette commande, arrondie à deux décimales", alias:"moyenne_cumulee",
+       sql:"ROUND(AVG(montant) OVER (PARTITION BY client_id ORDER BY date_commande ASC, id ASC), 2)"},
+      {libelle:"l’écart avec la commande précédente du même client (NULL pour sa première commande)", alias:"ecart_precedent",
+       sql:"montant - LAG(montant) OVER (PARTITION BY client_id ORDER BY date_commande ASC, id ASC)"},
+      {libelle:"la part de cette commande dans le total du client, en pourcentage arrondi à deux décimales", alias:"part_client_pct",
+       sql:"ROUND(100.0 * montant / SUM(montant) OVER (PARTITION BY client_id), 2)"}],
+     [{libelle:"les commandes livrées", sql:"co.statut = 'livrée'"},
+      {libelle:"les commandes non annulées", sql:"co.statut <> 'annulée'"}],
+     CANAUX,
+     [{libelle:"le client, puis la date, puis l’identifiant", sql:"client ASC, date_commande ASC, id ASC"},
+      {libelle:"la date, puis l’identifiant", sql:"date_commande ASC, id ASC"}]
+   ],
+   fabriquer:function(p){
+     var fonction = p[0].sql.indexOf("LAG") > -1 ? "LAG" :
+                    (p[0].sql.indexOf("AVG") > -1 ? "AVG" : "SUM");
+     return exerciceGenere("Fenêtres par client, niveau expert", "Trajectoire d’achat de chaque client",
+       "Pour " + p[1].libelle + ", " + p[2].libelle +
+       ", affiche l’identifiant de la commande, le nom du client, la date, le montant de la commande, puis " +
+       p[0].libelle + ". Trie par " + p[3].libelle + ".",
+       "CTE des montants par commande, puis fenêtre PARTITION BY client_id ORDER BY date_commande : SUM cumule, AVG fait la moyenne mobile historique, LAG compare à la commande précédente du même client.",
+       "WITH montants AS (\n  SELECT co.id, co.client_id, c.nom AS client, co.date_commande,\n         SUM(l.quantite * l.prix_unitaire) AS montant\n  FROM commandes co\n  JOIN clients c ON c.id = co.client_id\n  JOIN lignes_commande l ON l.commande_id = co.id\n  WHERE " + p[1].sql + p[2].sql +
+       "\n  GROUP BY co.id, co.client_id, c.nom, co.date_commande\n)\nSELECT id, client, date_commande, montant,\n       " + p[0].sql + " AS " + p[0].alias +
+       "\nFROM montants\nORDER BY " + p[3].sql + ";",
+       ["id","client","date_commande","montant",p[0].alias], ["commandes","clients","lignes_commande"],
+       casMetier("Suivi de portefeuille : chaque commercial veut la trajectoire d’achat de ses clients commande après commande — cumul, moyenne, écart à la précédente, poids de chaque commande.", "cte-fenetre:" + fonction));
+   }},
+  {niveau:"avance",
+   domaines:[
+     [{libelle:"le total cumulé des salaires du département, du plus élevé au plus faible", alias:"cumul_departement",
+       sql:"SUM(salaire) OVER (PARTITION BY departement ORDER BY salaire DESC, nom ASC)"},
+      {libelle:"la part de ce salaire dans la masse salariale du département, en pourcentage arrondi à deux décimales", alias:"part_departement_pct",
+       sql:"ROUND(100.0 * salaire / SUM(salaire) OVER (PARTITION BY departement), 2)"},
+      {libelle:"l’écart avec le salaire juste au-dessus dans le département (NULL pour le plus élevé)", alias:"ecart_salaire_superieur",
+       sql:"LAG(salaire) OVER (PARTITION BY departement ORDER BY salaire DESC, nom ASC) - salaire"},
+      {libelle:"le salaire moyen du département, arrondi à deux décimales", alias:"salaire_moyen_departement",
+       sql:"ROUND(AVG(salaire) OVER (PARTITION BY departement), 2)"},
+      {libelle:"l’effectif du département", alias:"effectif_departement",
+       sql:"COUNT(*) OVER (PARTITION BY departement)"}],
+     [{libelle:"le département, puis le salaire décroissant, puis le nom", sql:"departement ASC, salaire DESC, nom ASC"},
+      {libelle:"le salaire décroissant, puis le nom", sql:"salaire DESC, nom ASC"}]
+   ],
+   fabriquer:function(p){
+     var fonction = p[0].sql.indexOf("LAG") > -1 ? "LAG" :
+                    (p[0].sql.indexOf("AVG") > -1 ? "AVG" :
+                    (p[0].sql.indexOf("COUNT") > -1 ? "COUNT" : "SUM"));
+     return exerciceGenere("Fenêtres salariales", "Chaque salaire dans son département",
+       "Affiche le nom, le département, le salaire, puis " + p[0].libelle +
+       ", pour tous les employés. Trie par " + p[1].libelle + ".",
+       fonction + " OVER (PARTITION BY departement ...) ajoute l’information du département sur chaque ligne salarié, sans GROUP BY qui écraserait le détail.",
+       "SELECT nom, departement, salaire,\n       " + p[0].sql + " AS " + p[0].alias +
+       "\nFROM employes\nORDER BY " + p[1].sql + ";",
+       ["nom","departement","salaire",p[0].alias], ["employes"],
+       casMetier("Masse salariale : la finance et les RH veulent situer chaque salaire dans son département — cumul, part, écart au salaire supérieur, moyenne et effectif — en gardant une ligne par salarié.", "fenetre:" + fonction));
+   }}
+
+];
+
+/* ---------- Numérotation stable des exercices ---------- */
+function tailleFamille(famille){
+  return famille.domaines.reduce(function(total, domaine){ return total * domaine.length; }, 1);
+}
+var COMPTES_EXERCICES = {};
+Object.keys(NIVEAUX).forEach(function(niveau){
+  COMPTES_EXERCICES[niveau] = FAMILLES_EXERCICES
+    .filter(function(f){ return f.niveau === niveau; })
+    .reduce(function(total, f){ return total + tailleFamille(f); }, 0);
+});
+var TOTAL_EXERCICES = Object.keys(COMPTES_EXERCICES).reduce(function(total, niveau){
+  return total + COMPTES_EXERCICES[niveau];
+}, 0);
+
+function exerciceParNumero(niveau, numero){
+  var total = COMPTES_EXERCICES[niveau];
+  var reste = ((numero - 1) % total + total) % total;
+  var numeroReel = reste + 1;
+  var familles = FAMILLES_EXERCICES.filter(function(f){ return f.niveau === niveau; });
+  for(var i = 0; i < familles.length; i++){
+    var taille = tailleFamille(familles[i]);
+    if(reste < taille){
+      var parametres = familles[i].domaines.map(function(domaine){
+        var choix = domaine[reste % domaine.length];
+        reste = Math.floor(reste / domaine.length);
+        return choix;
+      });
+      var exercice = familles[i].fabriquer(parametres);
+      if(!exercice.contexte)
+        exercice.contexte = CONTEXTES_THEMES[exercice.theme] ||
+          "Demande métier réelle : réponds exactement à la question, avec des colonnes propres et un tri stable, comme pour un collègue qui relira ta requête.";
+      if((!exercice.contrainte || exercice.contrainte === "libre") && niveau === "avance"){
+        if(contientCte(exercice.solution) && /\bOVER\s*\(/i.test(nettoyerSql(exercice.solution)))
+          exercice.contrainte = "cte-fenetre";
+        else if(contientCte(exercice.solution)) exercice.contrainte = "cte";
+        else if(contientSousRequete(exercice.solution)) exercice.contrainte = "sous-requete";
+      }
+      exercice.contrainteLibelle = libelleContrainte(exercice);
+      if(exercice.contrainte && exercice.contrainte !== "libre" &&
+         exercice.consigne.indexOf("Contrainte technique") === -1)
+        exercice.consigne += " Contrainte technique imposée : " + exercice.contrainteLibelle;
+      exercice.niveau = niveau;
+      exercice.numero = numeroReel;
+      exercice.total = total;
+      exercice.depart = ""; /* L’éditeur démarre toujours complètement vide. */
+      return exercice;
+    }
+    reste -= taille;
+  }
+  return null;
+}
 
 /* ============ Comparateur de dialectes ============ */
 var DIALECTES = [
@@ -654,13 +2118,6 @@ var QUIZ = [
  explication:"DBeaver est l’atelier, pas le moteur : il envoie ton SQL à la base à laquelle tu le connectes."}
 ];
 
-var EXEMPLES = [
-{nom:"Chiffre d’affaires par client", sql:"SELECT c.nom,\n       SUM(l.quantite * l.prix_unitaire) AS chiffre_affaires\nFROM clients c\nJOIN commandes co ON co.client_id = c.id\nJOIN lignes_commande l ON l.commande_id = co.id\nWHERE co.statut = 'livrée'\nGROUP BY c.nom\nORDER BY chiffre_affaires DESC;"},
-{nom:"Panier moyen par canal", sql:"SELECT co.canal,\n       COUNT(DISTINCT co.id) AS nb_commandes,\n       ROUND(SUM(l.quantite * l.prix_unitaire) / COUNT(DISTINCT co.id), 2) AS panier_moyen\nFROM commandes co\nJOIN lignes_commande l ON l.commande_id = co.id\nWHERE co.statut = 'livrée'\nGROUP BY co.canal;"},
-{nom:"Stock faible à réapprovisionner", sql:"SELECT nom, categorie, stock\nFROM produits\nWHERE stock < 50\nORDER BY stock;"},
-{nom:"Qui encadre qui ?", sql:"SELECT e.nom AS employe, m.nom AS manager\nFROM employes e\nLEFT JOIN employes m ON m.id = e.manager_id\nORDER BY m.nom, e.nom;"},
-{nom:"Évolution mensuelle du CA", sql:"SELECT strftime('%Y-%m', co.date_commande) AS mois,\n       SUM(l.quantite * l.prix_unitaire) AS ca\nFROM commandes co\nJOIN lignes_commande l ON l.commande_id = co.id\nWHERE co.statut = 'livrée'\nGROUP BY mois\nORDER BY mois;"}
-];
 </script>
 <script>
 "use strict";
@@ -676,33 +2133,6 @@ document.getElementById("liste-lecons").innerHTML = LECONS.map(function(l,i){
     '<span class="niveau">'+echapper(l.niveau)+'</span></summary><div class="lecon-corps"><p>'+l.texte+'</p>'+
     blocCode(l.code)+'<div class="piege"><b>Piège de pro —</b> '+l.piege+'</div></div></details>';
 }).join("");
-
-/* Tables du schéma */
-document.getElementById("liste-tables").innerHTML = TABLES.map(function(t){
-  return '<button type="button" class="table-bouton" data-table="'+t.nom+'"><b>'+t.nom+'</b><span>'+echapper(t.colonnes)+'</span></button>';
-}).join("");
-
-/* Exercices */
-var reussis = {};
-document.getElementById("liste-exercices").innerHTML = EXERCICES.map(function(e,i){
-  var classe = e.niveau==="facile"?"facile":(e.niveau==="moyen"?"moyen":"avance");
-  return '<article class="carte exercice" id="exercice-'+i+'"><div class="entete">'+
-    '<span class="numero">Exercice '+(i+1)+'</span><span class="niveau-etiquette '+classe+'">'+e.niveau+'</span>'+
-    '<span class="coche">✓ Réussi</span></div><h3 style="margin-top:10px">'+echapper(e.titre)+'</h3>'+
-    '<p>'+echapper(e.consigne)+'</p>'+
-    '<details><summary>Un indice</summary><p>'+echapper(e.indice)+'</p></details>'+
-    '<details><summary>Voir la solution</summary>'+blocCode(e.solution)+'</details>'+
-    '<div class="actions"><button type="button" class="bouton petit principal" data-charger="'+i+'">Charger dans l’atelier</button></div></article>';
-}).join("");
-
-function majProgression(){
-  var n = Object.keys(reussis).length;
-  document.getElementById("barre-progression").style.width = (n*10)+"%";
-  document.getElementById("pastille-progression").textContent = n+" / 10 exercices";
-  document.getElementById("texte-progression").textContent =
-    n===10 ? "Les 10 exercices sont réussis. Direction DBeaver, avec une vraie base !" :
-    n+" exercice"+(n>1?"s":"")+" réussi"+(n>1?"s":"")+" sur 10. La progression reste dans cette session.";
-}
 
 /* Comparateur */
 var onglets = document.getElementById("onglets-dialectes");
@@ -733,8 +2163,7 @@ document.getElementById("liste-quiz").innerHTML = QUIZ.map(function(q,i){
 document.getElementById("liste-quiz").addEventListener("click",function(ev){
   var b = ev.target.closest("[data-quiz]"); if(!b) return;
   var q = QUIZ[+b.dataset.quiz], choix = +b.dataset.choix;
-  var boutons = b.parentNode.children;
-  Array.prototype.forEach.call(boutons,function(x,j){
+  Array.prototype.forEach.call(b.parentNode.children,function(x,j){
     x.classList.remove("bonne","mauvaise");
     if(j===q.bonne) x.classList.add("bonne");
     else if(j===choix) x.classList.add("mauvaise");
@@ -763,22 +2192,29 @@ function copieSecours(texte){
 }
 brancherCopies(); afficherDialecte(0);
 
-/* Exemples */
-var selectExemples = document.getElementById("exemples");
-EXEMPLES.forEach(function(e,i){
-  var o=document.createElement("option"); o.value=i; o.textContent=e.nom; selectExemples.appendChild(o);
-});
 
-/* ============ Moteur SQL ============ */
-var SQL = null, base = null, exerciceEnCours = null;
+/* ============ État de l’atelier ============ */
+var SQL = null, base = null, baseReference = null;
+var niveauActuel = "debutant";
+var exerciceActuel = null;
+var tableAffichee = "clients";
+var essais = 0;
+var reussis = {};
+var lignesParTable = {};
+var resultatAttendu = null;
+var attenduVisible = false;
+
 var zoneRequete = document.getElementById("requete");
 var zoneMessage = document.getElementById("message");
 var zoneResultat = document.getElementById("resultat");
+var zoneAttendu = document.getElementById("resultat-attendu");
 var etatBase = document.getElementById("etat-base");
+var boutonAttendu = document.getElementById("bouton-attendu");
 
-function message(type, texte){
-  zoneMessage.className = "message visible "+type;
-  zoneMessage.textContent = texte;
+function message(type, texte, titre){
+  zoneMessage.className = "message visible " + type;
+  zoneMessage.innerHTML = (titre ? '<span class="verdict">' + echapper(titre) + '</span>' : "") +
+    echapper(texte);
 }
 function nouvelleBase(){
   var b = new SQL.Database();
@@ -789,43 +2225,262 @@ function executerSur(b, sql){
   var resultats = b.exec(sql);
   return resultats.length ? resultats[resultats.length-1] : null;
 }
-function afficherResultat(res, duree){
-  if(!res){
-    zoneResultat.innerHTML = '<p class="resultat-meta">Requête exécutée en '+duree+' ms, sans ligne à afficher (écriture ou commande).</p>';
-    return;
-  }
-  var html = '<p class="resultat-meta">'+res.values.length+' ligne'+(res.values.length>1?"s":"")+
-    ' · '+res.columns.length+' colonne'+(res.columns.length>1?"s":"")+' · '+duree+' ms</p><table><thead><tr>'+
-    res.columns.map(function(c){return "<th>"+echapper(c)+"</th>";}).join("")+"</tr></thead><tbody>"+
+function valeurHtml(v){
+  if(v===null) return '<span class="nul">NULL</span>';
+  if(typeof v==="number") return echapper(v.toLocaleString("fr-FR",{maximumFractionDigits:2}));
+  return echapper(v);
+}
+function tableauHtml(res){
+  return '<table><thead><tr>' +
+    res.columns.map(function(c){return "<th>"+echapper(c)+"</th>";}).join("") +
+    "</tr></thead><tbody>" +
     res.values.map(function(ligne){
-      return "<tr>"+ligne.map(function(v){
-        if(v===null) return '<td class="nul">NULL</td>';
-        if(typeof v==="number") return "<td>"+echapper(v.toLocaleString("fr-FR",{maximumFractionDigits:2}))+"</td>";
-        return "<td>"+echapper(v)+"</td>";
+      return "<tr>"+ligne.map(function(v,i){
+        return '<td data-label="'+echapper(res.columns[i])+'">'+valeurHtml(v)+"</td>";
       }).join("")+"</tr>";
     }).join("")+"</tbody></table>";
-  zoneResultat.innerHTML = html;
+}
+function afficherResultat(res, duree){
+  if(!res){
+    zoneResultat.innerHTML = '<p class="resultat-meta">Requête exécutée' +
+      (duree ? ' en '+duree+' ms' : '') + ', sans ligne à afficher (écriture ou commande).</p>';
+    return;
+  }
+  zoneResultat.innerHTML = '<p class="resultat-meta">Ton résultat : ' +
+    res.values.length + ' ligne' + (res.values.length>1?"s":"") + ' · ' +
+    res.columns.length + ' colonne' + (res.columns.length>1?"s":"") +
+    (duree ? ' · ' + duree + ' ms' : '') + '</p>' + tableauHtml(res);
 }
 function traduireErreur(e){
   var m = String(e && e.message || e);
-  if(/no such table/i.test(m)) return "Table introuvable : vérifie le nom dans la liste des tables à gauche. Détail : "+m;
-  if(/no such column/i.test(m)) return "Colonne introuvable : vérifie l’orthographe et la table d’origine. Détail : "+m;
+  if(/no such table/i.test(m)) return "Table introuvable : vérifie le nom dans l’aperçu des tables. Détail : "+m;
+  if(/no such column/i.test(m)) return "Colonne introuvable : vérifie l’orthographe et la table d’origine dans l’aperçu. Détail : "+m;
   if(/syntax error/i.test(m)) return "Erreur de syntaxe : cherche une virgule, une parenthèse ou un mot-clé mal placé. Détail : "+m;
   if(/ambiguous/i.test(m)) return "Colonne ambiguë : précise la table, par exemple c.nom plutôt que nom. Détail : "+m;
   return "La base a refusé la requête. Détail : "+m;
 }
+function codeUtile(sql){
+  return sql.replace(/--[^\n]*/g,"").replace(/\/\*[\s\S]*?\*\//g,"").replace(/[\s;]/g,"");
+}
+
+/* ============ Visualisation des tables ============ */
+function afficherOngletsTables(){
+  var utiles = exerciceActuel ? exerciceActuel.tables : [];
+  document.getElementById("liste-tables").innerHTML = TABLES.map(function(t){
+    var utile = utiles.indexOf(t.nom) !== -1;
+    var nb = lignesParTable[t.nom];
+    return '<button type="button" role="tab" aria-selected="' + (t.nom===tableAffichee) + '"' +
+      ' class="table-bouton' + (t.nom===tableAffichee ? " actif" : "") + '"' +
+      ' data-table="' + t.nom + '"><b>' + t.nom + '</b>' +
+      (utile ? '<span class="badge-utile">utile ici</span>' : '') +
+      '<span>' + t.colonnes.length + ' colonnes' +
+      (nb !== undefined ? ' · ' + nb + ' lignes' : '') + '</span></button>';
+  }).join("");
+}
+function afficherApercuTable(){
+  var t = TABLES.filter(function(x){ return x.nom === tableAffichee; })[0] || TABLES[0];
+  var html = '<div class="apercu-entete"><h4>' + echapper(t.nom) + '</h4>' +
+    '<p>' + echapper(t.description) + '</p>' +
+    '<div class="apercu-meta">' +
+    (lignesParTable[t.nom] !== undefined
+      ? lignesParTable[t.nom] + ' lignes · ' + t.colonnes.length + ' colonnes · données de référence'
+      : t.colonnes.length + ' colonnes · chargement des lignes…') +
+    '</div></div>' +
+    '<div class="schema-colonnes">' + t.colonnes.map(function(c){
+      return '<span class="schema-colonne"><b>' + echapper(c.nom) + '</b> ' +
+        echapper(c.type) + ' — ' + echapper(c.role) + '</span>';
+    }).join("") + '</div>';
+  if(baseReference){
+    try{
+      var res = executerSur(baseReference, "SELECT * FROM " + t.nom + " ORDER BY id;");
+      html += '<div class="defilement-table"><table class="tableau-donnees"><thead><tr>' +
+        res.columns.map(function(c){ return "<th>"+echapper(c)+"</th>"; }).join("") +
+        "</tr></thead><tbody>" +
+        res.values.map(function(ligne){
+          return "<tr>" + ligne.map(function(v,i){
+            return '<td data-label="'+echapper(res.columns[i])+'">'+valeurHtml(v)+"</td>";
+          }).join("") + "</tr>";
+        }).join("") + "</tbody></table></div>";
+    }catch(e){
+      html += '<p style="padding:14px 16px">Aperçu indisponible : ' + echapper(traduireErreur(e)) + '</p>';
+    }
+  }else{
+    html += '<p style="padding:14px 16px;color:var(--doux)">La structure est visible ci-dessus ; les lignes arrivent avec le moteur SQL.</p>';
+  }
+  document.getElementById("apercu-table").innerHTML = html;
+  afficherOngletsTables();
+}
+document.getElementById("liste-tables").addEventListener("click",function(ev){
+  var b = ev.target.closest("[data-table]"); if(!b) return;
+  tableAffichee = b.dataset.table;
+  afficherApercuTable();
+});
+
+/* ============ Exercices : chargement et progression ============ */
+function cleExercice(e){ return e.niveau + "-" + e.numero; }
+function majEssais(){
+  document.getElementById("exercice-essais").textContent =
+    essais === 0 ? "Aucune exécution pour cet exercice pour le moment."
+    : essais + " exécution" + (essais>1?"s":"") + " avec verdict pour cet exercice.";
+}
+function majProgression(){
+  var parNiveau = {debutant:0, intermediaire:0, avance:0};
+  Object.keys(reussis).forEach(function(cle){
+    var niveau = cle.split("-")[0];
+    if(parNiveau[niveau] !== undefined) parNiveau[niveau]++;
+  });
+  var total = Object.keys(reussis).length;
+  Object.keys(parNiveau).forEach(function(niveau){
+    var el = document.querySelector('[data-reussis="'+niveau+'"]');
+    if(el) el.textContent = parNiveau[niveau] + " réussi" + (parNiveau[niveau]>1?"s":"");
+  });
+  document.getElementById("pastille-progression").textContent =
+    total + " exercice" + (total>1?"s":"") + " réussi" + (total>1?"s":"");
+  document.getElementById("texte-progression").textContent = total === 0
+    ? "Aucun exercice réussi pour le moment. La progression reste dans cette session."
+    : total + " exercice" + (total>1?"s":"") + " réussi" + (total>1?"s":"") +
+      " pendant cette session : " + parNiveau.debutant + " en débutant, " +
+      parNiveau.intermediaire + " en intermédiaire, " + parNiveau.avance +
+      " en avancé. La progression reste dans cette session.";
+}
+function montrerEnonce(){
+  var enonce = document.getElementById("enonce-exercice");
+  if(!enonce) return;
+  enonce.classList.remove("nouvel-exercice");
+  void enonce.offsetWidth; /* relance la surbrillance à chaque nouvel exercice */
+  enonce.classList.add("nouvel-exercice");
+  var mouvementReduit = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(function(){
+    enonce.scrollIntoView({behavior: mouvementReduit ? "auto" : "smooth", block:"start"});
+  });
+}
+function chargerExercice(niveau, numero, montrer){
+  niveauActuel = niveau;
+  exerciceActuel = exerciceParNumero(niveau, numero);
+  essais = 0;
+  resultatAttendu = null;
+  attenduVisible = false;
+  zoneAttendu.hidden = true;
+  zoneAttendu.innerHTML = "";
+  boutonAttendu.disabled = true;
+  boutonAttendu.textContent = "Voir le résultat attendu";
+  zoneResultat.innerHTML = "";
+
+  Array.prototype.forEach.call(document.querySelectorAll(".niveau-bouton"),function(b){
+    b.classList.toggle("actif", b.dataset.niveau === niveau);
+  });
+  document.getElementById("numero-exercice").value = exerciceActuel.numero;
+  document.getElementById("numero-exercice").max = exerciceActuel.total;
+  document.getElementById("total-niveau").textContent =
+    "sur " + formaterNombre(exerciceActuel.total) + " au niveau " + NIVEAUX[niveau].libelle.toLowerCase();
+  document.getElementById("exercice-reference").textContent =
+    "Exercice n° " + formaterNombre(exerciceActuel.numero);
+  var etiquette = document.getElementById("exercice-niveau");
+  etiquette.textContent = NIVEAUX[niveau].libelle;
+  etiquette.className = "niveau-etiquette " +
+    (niveau==="debutant" ? "facile" : niveau==="intermediaire" ? "moyen" : "avance");
+  document.getElementById("exercice-theme").textContent = exerciceActuel.theme;
+  document.getElementById("exercice-contexte").innerHTML =
+    "<b>Contexte métier —</b> " + echapper(exerciceActuel.contexte || "");
+  document.getElementById("exercice-contrainte").textContent =
+    "Contrainte technique : " + (exerciceActuel.contrainteLibelle || "");
+  document.getElementById("exercice-titre").textContent = exerciceActuel.titre;
+  document.getElementById("exercice-consigne").textContent = exerciceActuel.consigne;
+  document.getElementById("exercice-colonnes").textContent =
+    "Colonnes attendues, dans cet ordre : " + exerciceActuel.colonnes.join(", ") +
+    " · Tables utiles : " + exerciceActuel.tables.join(", ");
+  document.getElementById("exercice-indice").textContent = exerciceActuel.indice;
+  document.getElementById("exercice-solution").innerHTML = blocCode(exerciceActuel.solution);
+  document.getElementById("details-indice").open = false;
+  document.getElementById("details-solution").open = false;
+  document.getElementById("exercice-coche").style.display =
+    reussis[cleExercice(exerciceActuel)] ? "inline" : "none";
+  document.getElementById("exercice-en-cours").textContent =
+    "Exercice en cours : " + NIVEAUX[niveau].libelle.toLowerCase() +
+    " n° " + formaterNombre(exerciceActuel.numero) + " — " + exerciceActuel.titre + ".";
+  zoneRequete.value = ""; /* Aucun code pré-rempli : l’utilisateur écrit toute la requête. */
+  tableAffichee = exerciceActuel.tables[0] || "clients";
+  majEssais();
+  afficherApercuTable();
+  brancherCopies();
+  message("info",
+    "Relis l’énoncé ci-dessus, visualise les tables utiles, écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier » pour obtenir immédiatement le verdict.",
+    "À toi de jouer");
+  if(montrer) montrerEnonce();
+}
+function exerciceAuHasard(niveau, montrer){
+  var total = COMPTES_EXERCICES[niveau];
+  var numero = 1 + Math.floor(Math.random() * total);
+  if(exerciceActuel && exerciceActuel.niveau === niveau && numero === exerciceActuel.numero && total > 1){
+    numero = numero % total + 1;
+  }
+  chargerExercice(niveau, numero, montrer);
+}
+Array.prototype.forEach.call(document.querySelectorAll(".niveau-bouton"),function(b){
+  b.addEventListener("click",function(){ exerciceAuHasard(b.dataset.niveau, true); });
+});
+document.getElementById("exercice-precedent").addEventListener("click",function(){
+  if(exerciceActuel) chargerExercice(niveauActuel, exerciceActuel.numero - 1, true);
+});
+document.getElementById("exercice-suivant").addEventListener("click",function(){
+  if(exerciceActuel) chargerExercice(niveauActuel, exerciceActuel.numero + 1, true);
+});
+document.getElementById("exercice-hasard").addEventListener("click",function(){
+  exerciceAuHasard(niveauActuel, true);
+});
+function allerAuNumero(){
+  var champ = document.getElementById("numero-exercice");
+  var numero = parseInt(champ.value, 10);
+  var total = COMPTES_EXERCICES[niveauActuel];
+  if(isNaN(numero) || numero < 1 || numero > total){
+    message("erreur",
+      "Choisis un numéro entre 1 et " + formaterNombre(total) +
+      " pour le niveau " + NIVEAUX[niveauActuel].libelle.toLowerCase() + ".",
+      "Numéro hors limites");
+    champ.value = exerciceActuel ? exerciceActuel.numero : 1;
+    return;
+  }
+  chargerExercice(niveauActuel, numero, true);
+}
+document.getElementById("exercice-aller").addEventListener("click", allerAuNumero);
+document.getElementById("numero-exercice").addEventListener("keydown",function(ev){
+  if(ev.key === "Enter"){ ev.preventDefault(); allerAuNumero(); }
+});
+
+/* Compteurs exacts, calculés depuis les familles d’exercices */
+Object.keys(COMPTES_EXERCICES).forEach(function(niveau){
+  var el = document.querySelector('[data-compte="'+niveau+'"]');
+  if(el) el.textContent = formaterNombre(COMPTES_EXERCICES[niveau]) + " exercices possibles";
+});
+document.getElementById("comptes-exercices").textContent =
+  formaterNombre(COMPTES_EXERCICES.debutant) + " au niveau débutant, " +
+  formaterNombre(COMPTES_EXERCICES.intermediaire) + " au niveau intermédiaire et " +
+  formaterNombre(COMPTES_EXERCICES.avance) + " au niveau avancé, soit " +
+  formaterNombre(TOTAL_EXERCICES) + " au total";
+
+/* ============ Exécution et verdict immédiat ============ */
 function executer(){
   if(!base){ message("info","La base charge encore, une seconde…"); return; }
   var sql = zoneRequete.value.trim();
-  if(!sql){ message("info","Écris d’abord une requête, puis exécute-la."); return; }
+  if(exerciceActuel){
+    verifierReponse();
+    return;
+  }
+  if(!codeUtile(sql)){
+    message("info","Écris d’abord une requête SQL, puis exécute-la.", "Rien à exécuter");
+    return;
+  }
   var debut = performance.now();
   try{
     var res = executerSur(base, sql);
-    afficherResultat(res, Math.max(1,Math.round(performance.now()-debut)));
-    message("succes","Requête exécutée sans erreur. Compare le résultat à ce que tu attendais : c’est le vrai test.");
+    afficherResultat(res, Math.max(1, Math.round(performance.now()-debut)));
+    message("info",
+      "Requête exécutée sur la base de travail.",
+      "Requête exécutée");
   }catch(e){
-    zoneResultat.innerHTML="";
-    message("erreur", traduireErreur(e));
+    zoneResultat.innerHTML = "";
+    message("erreur", traduireErreur(e), "Erreur dans ton code");
   }
 }
 document.getElementById("bouton-executer").addEventListener("click", executer);
@@ -835,37 +2490,12 @@ zoneRequete.addEventListener("keydown",function(ev){
 document.getElementById("bouton-reinitialiser").addEventListener("click",function(){
   if(!SQL) return;
   base = nouvelleBase();
-  message("info","Données réinitialisées : les cinq tables sont revenues à leur état de départ.");
-  executer();
-});
-selectExemples.addEventListener("change",function(){
-  if(this.value==="") return;
-  zoneRequete.value = EXEMPLES[+this.value].sql;
-  exerciceEnCours = null; majExerciceEnCours();
-  executer();
-});
-document.getElementById("liste-tables").addEventListener("click",function(ev){
-  var b = ev.target.closest("[data-table]"); if(!b) return;
-  zoneRequete.value = "SELECT *\nFROM "+b.dataset.table+"\nLIMIT 20;";
-  document.getElementById("atelier").scrollIntoView({behavior:"smooth"});
-  executer();
-});
-function majExerciceEnCours(){
-  document.getElementById("exercice-en-cours").textContent = exerciceEnCours===null
-    ? "Aucun exercice chargé pour le moment."
-    : "Exercice en cours : n°"+(exerciceEnCours+1)+" — "+EXERCICES[exerciceEnCours].titre+".";
-}
-document.getElementById("liste-exercices").addEventListener("click",function(ev){
-  var b = ev.target.closest("[data-charger]"); if(!b) return;
-  exerciceEnCours = +b.dataset.charger;
-  zoneRequete.value = EXERCICES[exerciceEnCours].depart;
-  majExerciceEnCours();
-  message("info","Exercice "+(exerciceEnCours+1)+" chargé : remplace les « … », exécute, puis vérifie.");
-  document.getElementById("atelier").scrollIntoView({behavior:"smooth"});
-  zoneRequete.focus();
+  message("info",
+    "Les données d’exploration sont revenues à leur état de départ. L’aperçu des tables et la correction utilisaient déjà ces données de référence.",
+    "Données réinitialisées");
 });
 
-/* Vérification d'exercice, sur une base neuve pour être équitable */
+/* ============ Correction automatique ============ */
 function normaliser(res, ordonne){
   if(!res) return "[]";
   var lignes = res.values.map(function(ligne){
@@ -878,57 +2508,144 @@ function normaliser(res, ordonne){
   if(!ordonne) lignes.sort();
   return JSON.stringify(lignes);
 }
-document.getElementById("bouton-verifier").addEventListener("click",function(){
-  if(!SQL){ message("info","La base charge encore, une seconde…"); return; }
-  if(exerciceEnCours===null){
-    message("info","Charge d’abord un exercice depuis la section Exercices, écris ta requête, puis reviens vérifier.");
-    return;
+function preparerResultatAttendu(){
+  if(!resultatAttendu && exerciceActuel && SQL){
+    resultatAttendu = executerSur(nouvelleBase(), exerciceActuel.solution);
   }
-  var e = EXERCICES[exerciceEnCours];
-  var sql = zoneRequete.value.trim();
-  if(sql.indexOf("...")!==-1){
-    message("info","Il reste des « … » dans ta requête : remplace-les par ton SQL avant de vérifier.");
-    return;
-  }
-  try{
-    var baseTest = nouvelleBase();
-    var obtenu = executerSur(baseTest, sql);
-    var attendu = executerSur(nouvelleBase(), e.solution);
-    afficherResultat(obtenu, 1);
-    if(normaliser(obtenu,e.ordonne)===normaliser(attendu,e.ordonne)){
-      reussis[exerciceEnCours]=true;
-      document.getElementById("exercice-"+exerciceEnCours).classList.add("reussi");
-      majProgression();
-      message("succes","✓ Exercice "+(exerciceEnCours+1)+" réussi : ton résultat correspond exactement à celui attendu. Au suivant !");
-    }else{
-      var nObtenu = obtenu?obtenu.values.length:0, nAttendu = attendu?attendu.values.length:0;
-      message("erreur","Pas encore : tu obtiens "+nObtenu+" ligne"+(nObtenu>1?"s":"")+", le résultat attendu en compte "+nAttendu+
-        (e.ordonne?" (l’ordre des lignes compte ici).":".")+" Indice : "+e.indice);
-    }
-  }catch(err){
-    message("erreur", traduireErreur(err));
+  boutonAttendu.disabled = !resultatAttendu;
+  return resultatAttendu;
+}
+boutonAttendu.addEventListener("click",function(){
+  var attendu = preparerResultatAttendu();
+  if(!attendu) return;
+  attenduVisible = !attenduVisible;
+  zoneAttendu.hidden = !attenduVisible;
+  boutonAttendu.textContent = attenduVisible ? "Masquer le résultat attendu" : "Voir le résultat attendu";
+  if(attenduVisible){
+    zoneAttendu.innerHTML = "<h4>Résultat attendu</h4>" +
+      '<p class="resultat-meta">' + attendu.values.length + ' ligne' +
+      (attendu.values.length>1?"s":"") + ' · ' + attendu.columns.length +
+      ' colonne' + (attendu.columns.length>1?"s":"") + '</p>' + tableauHtml(attendu);
   }
 });
+function verifierReponse(){
+  if(!SQL){ message("info","La base charge encore, une seconde…"); return; }
+  if(!exerciceActuel){
+    message("info","Choisis un niveau pour recevoir un exercice, écris ta requête, puis reviens vérifier.");
+    return;
+  }
+  essais++;
+  majEssais();
+  var sql = zoneRequete.value.trim();
+  var attendu = preparerResultatAttendu();
+
+  if(!codeUtile(sql)){
+    zoneResultat.innerHTML = "";
+    message("erreur",
+      "Tu n’as pas encore écrit de requête SQL. Regarde les tables utiles, écris tout ton code, puis exécute-le à nouveau. Indice : " +
+      exerciceActuel.indice,
+      "✗ Incorrect");
+    return;
+  }
+
+  var obtenu;
+  try{
+    /* Base neuve : la correction est équitable même après des essais en mode libre. */
+    obtenu = executerSur(nouvelleBase(), sql);
+  }catch(e){
+    zoneResultat.innerHTML = "";
+    message("erreur",
+      traduireErreur(e) + " Corrige ton code, puis exécute-le à nouveau pour obtenir le verdict.",
+      "✗ Incorrect");
+    return;
+  }
+
+  afficherResultat(obtenu, 0);
+  var exact = normaliser(obtenu, true) === normaliser(attendu, true);
+  var contrainte = verifierContrainte(exerciceActuel, sql);
+  if(exact && !contrainte.ok){
+    message("erreur",
+      "Ton résultat est exact, mais " + contrainte.message.charAt(0).toLowerCase() + contrainte.message.slice(1) +
+      " Réécris la même logique avec la technique demandée dans l’énoncé, puis exécute à nouveau : en entreprise, la lisibilité et la technique imposée comptent autant que le chiffre. Indice : " +
+      exerciceActuel.indice,
+      "✗ Incorrect");
+    return;
+  }
+  if(exact){
+    reussis[cleExercice(exerciceActuel)] = true;
+    document.getElementById("exercice-coche").style.display = "inline";
+    majProgression();
+    message("succes",
+      "Ton résultat correspond exactement au résultat attendu : mêmes colonnes, mêmes lignes, même ordre. " +
+      (essais === 1 ? "Réussi dès la première exécution. " : "Réussi en " + essais + " exécutions. ") +
+      "Clique sur « Suivant » ou « Exercice au hasard » pour continuer.",
+      "✓ Correct");
+    return;
+  }
+
+  var nObtenu = obtenu ? obtenu.values.length : 0;
+  var nAttendu = attendu ? attendu.values.length : 0;
+  var cObtenu = obtenu ? obtenu.columns.length : 0;
+  var cAttendu = attendu ? attendu.columns.length : 0;
+  var diagnostic;
+  if(cObtenu !== cAttendu){
+    diagnostic = "Tu renvoies " + cObtenu + " colonne" + (cObtenu>1?"s":"") +
+      ", alors que l’énoncé en demande " + cAttendu + " : " +
+      exerciceActuel.colonnes.join(", ") + ".";
+  }else if(nObtenu !== nAttendu){
+    diagnostic = "Tu obtiens " + nObtenu + " ligne" + (nObtenu>1?"s":"") +
+      ", alors que le résultat attendu en compte " + nAttendu +
+      ". Vérifie tes filtres, tes jointures et ton regroupement.";
+  }else if(normaliser(obtenu, false) === normaliser(attendu, false)){
+    diagnostic = "Tu as les bonnes lignes et les bonnes colonnes, mais pas dans l’ordre demandé. Relis la partie de l’énoncé qui parle du tri.";
+  }else{
+    diagnostic = "Le nombre de lignes et de colonnes est bon, mais certaines valeurs diffèrent. Compare ton résultat au résultat attendu, ligne par ligne.";
+  }
+  message("erreur",
+    diagnostic + (contrainte.ok ? "" : " " + contrainte.message) + " Indice : " + exerciceActuel.indice +
+    " Tu peux aussi afficher le résultat attendu avec le bouton prévu, sans voir la solution.",
+    "✗ Incorrect");
+}
 
 /* Chargement du moteur */
+chargerExercice("debutant", 1);
+majProgression();
 if(typeof initSqlJs==="function"){
   initSqlJs({locateFile:function(f){return "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+f;}})
   .then(function(sql){
-    SQL = sql; base = nouvelleBase();
-    etatBase.textContent = "● Base prête — 5 tables, 68 lignes d’entraînement";
-    etatBase.classList.add("ok");
-    ["bouton-executer","bouton-verifier","bouton-reinitialiser"].forEach(function(id){
-      document.getElementById(id).disabled=false;
+    SQL = sql;
+    base = nouvelleBase();
+    baseReference = nouvelleBase();
+    TABLES.forEach(function(t){
+      var res = executerSur(baseReference, "SELECT COUNT(*) FROM " + t.nom + ";");
+      lignesParTable[t.nom] = res.values[0][0];
     });
-    executer();
+    var totalLignes = Object.keys(lignesParTable).reduce(function(total, nom){
+      return total + lignesParTable[nom];
+    }, 0);
+    etatBase.textContent = "● Base prête — 5 tables, " + totalLignes + " lignes d’entraînement";
+    etatBase.classList.add("ok");
+    ["bouton-executer","bouton-reinitialiser"].forEach(function(id){
+      document.getElementById(id).disabled = false;
+    });
+    afficherApercuTable();
+    message("info",
+      "L’exercice débutant n° 1 est prêt : lis d’abord son énoncé ci-dessus, visualise la table clients, écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier ».",
+      "À toi de jouer");
   })
   .catch(function(){
     etatBase.textContent = "Base non chargée";
-    message("erreur","Le moteur SQL n’a pas pu se charger (connexion requise la première fois). Les leçons, les solutions et le guide Git restent lisibles ; recharge la page pour réessayer l’atelier.");
+    afficherApercuTable();
+    message("erreur",
+      "Le moteur SQL n’a pas pu se charger (connexion requise la première fois). Les énoncés, les indices, les solutions et la structure des tables restent lisibles ; recharge la page pour exécuter et vérifier ton code.",
+      "Atelier indisponible");
   });
 }else{
   etatBase.textContent = "Base non chargée";
-  message("erreur","Le moteur SQL n’a pas pu se charger (connexion requise la première fois). Les leçons, les solutions et le guide Git restent lisibles ; recharge la page pour réessayer l’atelier.");
+  afficherApercuTable();
+  message("erreur",
+    "Le moteur SQL n’a pas pu se charger (connexion requise la première fois). Les énoncés, les indices, les solutions et la structure des tables restent lisibles ; recharge la page pour exécuter et vérifier ton code.",
+    "Atelier indisponible");
 }
 
 /* ============ Téléchargements du projet ============ */
@@ -951,8 +2668,24 @@ document.getElementById("telecharger-readme").addEventListener("click",function(
 "# Apprendre le SQL — parcours professionnel",
 "",
 "Site statique en français pour apprendre le SQL avec un objectif professionnel :",
-"leçons, atelier SQL dans le navigateur, 10 exercices corrigés, comparateur",
-"Oracle / Snowflake, et guide DBeaver.",
+"leçons, visualisation des tables, atelier SQL dans le navigateur, exercices",
+"corrigés automatiquement, comparateur Oracle / Snowflake, et guide DBeaver.",
+"",
+"## Exercices",
+"",
+"- Débutant : " + formaterNombre(COMPTES_EXERCICES.debutant) + " exercices possibles.",
+"- Intermédiaire : " + formaterNombre(COMPTES_EXERCICES.intermediaire) + " exercices possibles.",
+"- Avancé : " + formaterNombre(COMPTES_EXERCICES.avance) + " exercices possibles (CTE, sous-requêtes, fonctions fenêtre complexes).",
+"Cas métier réels aux niveaux intermédiaire et avancé ; quand une CTE, une",
+"sous-requête ou une fonction fenêtre est imposée, la correction contrôle",
+"aussi cette contrainte de syntaxe en plus du résultat.",
+"- Total : " + formaterNombre(TOTAL_EXERCICES) + " exercices numérotés de façon stable.",
+"",
+"Pour chaque exercice, l’énoncé complet s’affiche en premier et la page défile",
+"jusqu’à lui ; l’utilisateur visualise ensuite les tables, écrit sa requête dans",
+"l’éditeur vide, puis",
+"clique sur « Exécuter et vérifier » : le site affiche le résultat et indique si le",
+"résultat est correct ou incorrect et explique l’écart.",
 "",
 "## Fichiers",
 "",
@@ -977,10 +2710,9 @@ document.getElementById("telecharger-readme").addEventListener("click",function(
 "",
 "Ne jamais mettre de mot de passe ni de vraies données clients dans le dépôt :",
 "un site GitHub Pages est public."
-].join("\n");
+  ].join("\n");
   telecharger("README.md",readme+"\n","text/markdown;charset=utf-8");
 });
-majProgression(); majExerciceEnCours();
 </script>
 </body>
 </html>
