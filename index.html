@@ -153,6 +153,12 @@ select{font:inherit;min-height:46px;border-radius:10px;border:1px solid var(--bo
 .niveau-bouton small{display:block;color:var(--doux);margin-top:3px}
 .niveau-compte{display:block;font-family:"IBM Plex Mono",monospace;font-size:.86rem;font-weight:600;color:var(--accent2);margin-top:5px}
 .niveau-reussis{display:inline-block;margin-top:9px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--vert);border:1px solid var(--bord);border-radius:999px;padding:2px 9px;background:var(--surface)}
+.ligne-progression{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.ligne-progression #texte-progression{margin:0;flex:1 1 320px}
+.bouton.danger{border-color:var(--rouge);color:var(--rouge)}
+.bouton.danger.plein{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.confirmation-remise{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}
+.confirmation-remise[hidden]{display:none}
 .barre-exercice{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 .choix-numero{display:flex;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap}
 .choix-numero input{width:104px;min-height:42px;border:1px solid var(--bord);border-radius:10px;background:var(--surface);color:var(--texte);font:inherit;font-family:"IBM Plex Mono",monospace;padding:8px 10px}
@@ -350,7 +356,7 @@ footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px
 <section id="atelier">
   <p class="surtitre">Atelier et exercices corrigés</p>
   <h2>D’abord l’énoncé, puis les tables, ensuite ton code</h2>
-  <p class="intro">Choisis un niveau, clique sur <strong>Suivant</strong> ou sur <strong>Exercice au hasard</strong> : l’énoncé complet de l’exercice s’affiche en premier et la page défile jusqu’à lui, pour que tu saches exactement ce qui est demandé avant d’écrire quoi que ce soit. Ensuite seulement, tu visualises les tables utiles, puis tu écris toute ta requête dans l’éditeur qui démarre complètement vide, et tu cliques sur <strong>Exécuter et vérifier</strong>. Le site affiche ton résultat et te dit immédiatement si c’est <strong>correct</strong> ; sinon, un message t’indique que c’est <strong>incorrect</strong> et t’aide à trouver l’écart. Chaque niveau compte plus de 1 000 exercices possibles — <span id="comptes-exercices">chargement des compteurs…</span> — générés par combinaisons de filtres, dimensions, mesures, tris et fonctions, et numérotés de façon stable pour pouvoir refaire le même exercice. Aux niveaux intermédiaire et avancé, ce sont de <strong>vrais cas d’entreprise</strong> — demandes d’un manager, du service commercial, des RH, de la finance ou de l’équipe data : meilleurs clients, clients sans commande, produits jamais vendus, salaires au-dessus de la moyenne du département, deuxième salaire par département, commandes au-dessus du panier moyen, part du chiffre d’affaires, clients fidèles, doublons, écarts à la moyenne, top N par groupe, remises à contrôler, réapprovisionnement… Le niveau avancé pousse les <strong>fonctions fenêtre</strong> très loin — <code>ROW_NUMBER</code>, <code>RANK</code>, <code>DENSE_RANK</code>, <code>LAG</code>, <code>LEAD</code>, <code>NTILE</code>, <code>FIRST_VALUE</code>/<code>LAST_VALUE</code>, <code>SUM</code>/<code>AVG</code>/<code>COUNT … OVER</code> avec <code>PARTITION BY</code> et <code>ORDER BY</code>, totaux cumulés, moyennes mobiles, écarts entre lignes successives, parts en pourcentage et déduplication de la ligne la plus récente par groupe — combinées avec CTE et sous-requêtes. Quand une fonction fenêtre est imposée, la correction contrôle aussi sa présence (<code>OVER (…)</code>). Chaque énoncé commence par le <strong>contexte métier</strong>, puis la consigne, les colonnes attendues et les tables utiles. Quand une <strong>CTE (<code>WITH …</code>)</strong> ou une <strong>sous-requête</strong> est imposée, c’est écrit dans l’énoncé et la correction contrôle aussi cette contrainte de syntaxe, en plus du résultat ; quand la technique est libre, toute formulation qui donne le résultat exact est acceptée.</p>
+  <p class="intro">Choisis un niveau, clique sur <strong>Suivant</strong> ou sur <strong>Exercice au hasard</strong> : l’énoncé complet de l’exercice s’affiche en premier et la page défile jusqu’à lui, pour que tu saches exactement ce qui est demandé avant d’écrire quoi que ce soit. Ensuite seulement, tu visualises les tables utiles, puis tu écris toute ta requête dans l’éditeur qui démarre complètement vide, et tu cliques sur <strong>Exécuter et vérifier</strong>. Le site affiche ton résultat et te dit immédiatement si c’est <strong>correct</strong> ; sinon, un message t’indique que c’est <strong>incorrect</strong> et t’aide à trouver l’écart. Chaque niveau compte plus de 1 000 exercices possibles — <span id="comptes-exercices">chargement des compteurs…</span> — générés par combinaisons de filtres, dimensions, mesures, tris et fonctions, et numérotés de façon stable pour pouvoir refaire le même exercice. Aux niveaux intermédiaire et avancé, ce sont de <strong>vrais cas d’entreprise</strong> — demandes d’un manager, du service commercial, des RH, de la finance ou de l’équipe data : meilleurs clients, clients sans commande, produits jamais vendus, salaires au-dessus de la moyenne du département, deuxième salaire par département, commandes au-dessus du panier moyen, part du chiffre d’affaires, clients fidèles, doublons, écarts à la moyenne, top N par groupe, remises à contrôler, réapprovisionnement… Le niveau avancé pousse les <strong>fonctions fenêtre</strong> très loin — <code>ROW_NUMBER</code>, <code>RANK</code>, <code>DENSE_RANK</code>, <code>LAG</code>, <code>LEAD</code>, <code>NTILE</code>, <code>FIRST_VALUE</code>/<code>LAST_VALUE</code>, <code>SUM</code>/<code>AVG</code>/<code>COUNT … OVER</code> avec <code>PARTITION BY</code> et <code>ORDER BY</code>, totaux cumulés, moyennes mobiles, écarts entre lignes successives, parts en pourcentage et déduplication de la ligne la plus récente par groupe — combinées avec CTE et sous-requêtes. Quand une fonction fenêtre est imposée, la correction contrôle aussi sa présence (<code>OVER (…)</code>). Chaque énoncé commence par le <strong>contexte métier</strong>, puis la consigne, les colonnes attendues et les tables utiles. Quand une <strong>CTE (<code>WITH …</code>)</strong> ou une <strong>sous-requête</strong> est imposée, c’est écrit dans l’énoncé et la correction contrôle aussi cette contrainte de syntaxe, en plus du résultat ; quand la technique est libre, toute formulation qui donne le résultat exact est acceptée. Ta <strong>progression est sauvegardée automatiquement dans ton navigateur</strong>, sans compte ni serveur : les exercices réussis (comptés par niveau sur les boutons ci-dessous), ton niveau et ton exercice en cours survivent à la fermeture et au rechargement de la page, et le bouton <strong>« Remettre ma progression à zéro »</strong> sous l’énoncé l’efface quand tu veux repartir de zéro.</p>
 
   <div class="atelier" id="exercices">
     <div class="atelier-barre">
@@ -417,7 +423,15 @@ footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px
           </details>
         </div>
       </article>
-      <p class="etat" id="texte-progression" style="margin-top:8px">Aucun exercice réussi pour le moment. La progression reste dans cette session.</p>
+      <div class="ligne-progression">
+        <p class="etat" id="texte-progression">Aucun exercice réussi pour le moment. Ta progression est sauvegardée automatiquement dans ce navigateur.</p>
+        <button type="button" class="bouton petit danger" id="bouton-remise-zero">Remettre ma progression à zéro</button>
+        <span class="confirmation-remise" id="confirmation-remise" hidden>
+          Tout effacer (exercices réussis, niveau et exercice en cours) ?
+          <button type="button" class="bouton petit danger plein" id="bouton-confirmer-remise">Oui, tout effacer</button>
+          <button type="button" class="bouton petit" id="bouton-annuler-remise">Annuler</button>
+        </span>
+      </div>
     </div>
 
     <div class="atelier-grille">
@@ -534,7 +548,7 @@ git commit -m "Premier site pour apprendre le SQL"</pre></div></div></div>
 git push -u origin main</pre></div></div></div>
     <div class="etape-ligne"><div><h3>Active GitHub Pages</h3><p>Dans ton dépôt : <strong>Settings</strong> → <strong>Pages</strong> → sous « Build and deployment », choisis <strong>Deploy from a branch</strong>, la branche <code>main</code> et le dossier <code>/ (root)</code>, puis <strong>Save</strong>. Quelques minutes plus tard, ton site répond à l’adresse <code>https://TON-PSEUDO.github.io/apprendre-sql/</code>. Chaque <code>git push</code> mettra le site à jour.</p>
     <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site?apiVersion=2022-11-28" target="_blank" rel="noopener">Documentation officielle GitHub Pages</a></p></div></div>
-    <div class="etape-ligne"><div><h3>Deux règles de sécurité</h3><p>Un site GitHub Pages est public, même si le dépôt est privé avec certains plans : ne mets jamais de mot de passe, de clé d’accès ni de vraies données clients dans le dépôt. Et si tu ajoutes un jour des comptes utilisateurs ou une progression sauvegardée sur serveur, il faudra un hébergement avec base de données — GitHub Pages ne sert que des fichiers statiques, ce qui suffit largement pour apprendre.</p></div></div>
+    <div class="etape-ligne"><div><h3>Deux règles de sécurité</h3><p>Un site GitHub Pages est public, même si le dépôt est privé avec certains plans : ne mets jamais de mot de passe, de clé d’accès ni de vraies données clients dans le dépôt. La progression des exercices est sauvegardée dans le navigateur de chaque visiteur (localStorage), sans compte : elle reste sur son appareil et ne part jamais dans le dépôt. Et si tu ajoutes un jour des comptes utilisateurs ou une progression partagée entre appareils sur un serveur, il faudra un hébergement avec base de données — GitHub Pages ne sert que des fichiers statiques, ce qui suffit largement pour apprendre.</p></div></div>
   </div>
 </section>
 
@@ -2200,6 +2214,54 @@ var exerciceActuel = null;
 var tableAffichee = "clients";
 var essais = 0;
 var reussis = {};
+
+/* ============ Sauvegarde de la progression dans le navigateur ============
+   Sans compte ni serveur : les exercices réussis, le niveau et l’exercice
+   en cours sont conservés dans le localStorage du navigateur, pour
+   survivre à la fermeture et au rechargement de la page. */
+var CLE_SAUVEGARDE = "apprendre-sql-progression-v1";
+var sauvegardeDispo = true;
+var exerciceSauvegarde = null; /* {niveau, numero} restauré au chargement */
+function chargerProgression(){
+  var brut = null;
+  try{
+    brut = window.localStorage.getItem(CLE_SAUVEGARDE);
+  }catch(e){
+    sauvegardeDispo = false;
+    return;
+  }
+  if(!brut) return;
+  var donnees;
+  try{ donnees = JSON.parse(brut); }catch(e){ return; }
+  if(!donnees || typeof donnees !== "object") return;
+  if(Array.isArray(donnees.reussis)){
+    donnees.reussis.forEach(function(cle){
+      var m = /^(debutant|intermediaire|avance)-(\d+)$/.exec(String(cle));
+      if(m && COMPTES_EXERCICES[m[1]] && +m[2] >= 1 && +m[2] <= COMPTES_EXERCICES[m[1]]){
+        reussis[m[1] + "-" + (+m[2])] = true;
+      }
+    });
+  }
+  if(COMPTES_EXERCICES[donnees.niveau] &&
+     +donnees.numero >= 1 && +donnees.numero <= COMPTES_EXERCICES[donnees.niveau]){
+    exerciceSauvegarde = {niveau: donnees.niveau, numero: +donnees.numero};
+  }
+}
+function sauvegarderProgression(){
+  if(!sauvegardeDispo) return;
+  try{
+    window.localStorage.setItem(CLE_SAUVEGARDE, JSON.stringify({
+      version: 1,
+      reussis: Object.keys(reussis),
+      niveau: niveauActuel,
+      numero: exerciceActuel ? exerciceActuel.numero : 1,
+      maj: new Date().toISOString()
+    }));
+  }catch(e){
+    sauvegardeDispo = false;
+  }
+}
+chargerProgression();
 var lignesParTable = {};
 var resultatAttendu = null;
 var attenduVisible = false;
@@ -2336,12 +2398,18 @@ function majProgression(){
   });
   document.getElementById("pastille-progression").textContent =
     total + " exercice" + (total>1?"s":"") + " réussi" + (total>1?"s":"");
+  var noteSauvegarde = sauvegardeDispo
+    ? "Progression sauvegardée automatiquement dans ce navigateur, sans compte : " +
+      "tes exercices réussis, ton niveau et ton exercice en cours survivent à la " +
+      "fermeture et au rechargement de la page."
+    : "La sauvegarde dans ce navigateur est indisponible (navigation privée ?) : " +
+      "la progression reste dans cette session.";
   document.getElementById("texte-progression").textContent = total === 0
-    ? "Aucun exercice réussi pour le moment. La progression reste dans cette session."
+    ? "Aucun exercice réussi pour le moment. " + noteSauvegarde
     : total + " exercice" + (total>1?"s":"") + " réussi" + (total>1?"s":"") +
-      " pendant cette session : " + parNiveau.debutant + " en débutant, " +
+      " au total : " + parNiveau.debutant + " en débutant, " +
       parNiveau.intermediaire + " en intermédiaire, " + parNiveau.avance +
-      " en avancé. La progression reste dans cette session.";
+      " en avancé. " + noteSauvegarde;
 }
 function montrerEnonce(){
   var enonce = document.getElementById("enonce-exercice");
@@ -2407,6 +2475,7 @@ function chargerExercice(niveau, numero, montrer){
   message("info",
     "Relis l’énoncé ci-dessus, visualise les tables utiles, écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier » pour obtenir immédiatement le verdict.",
     "À toi de jouer");
+  sauvegarderProgression(); /* niveau et exercice en cours, pour reprendre plus tard */
   if(montrer) montrerEnonce();
 }
 function exerciceAuHasard(niveau, montrer){
@@ -2446,6 +2515,33 @@ function allerAuNumero(){
 document.getElementById("exercice-aller").addEventListener("click", allerAuNumero);
 document.getElementById("numero-exercice").addEventListener("keydown",function(ev){
   if(ev.key === "Enter"){ ev.preventDefault(); allerAuNumero(); }
+});
+
+/* Remise à zéro de la progression sauvegardée, avec confirmation dans la page */
+var boutonRemiseZero = document.getElementById("bouton-remise-zero");
+var confirmationRemise = document.getElementById("confirmation-remise");
+boutonRemiseZero.addEventListener("click",function(){
+  boutonRemiseZero.hidden = true;
+  confirmationRemise.hidden = false;
+  document.getElementById("bouton-annuler-remise").focus();
+});
+document.getElementById("bouton-annuler-remise").addEventListener("click",function(){
+  confirmationRemise.hidden = true;
+  boutonRemiseZero.hidden = false;
+  boutonRemiseZero.focus();
+});
+document.getElementById("bouton-confirmer-remise").addEventListener("click",function(){
+  reussis = {};
+  exerciceSauvegarde = null;
+  try{ window.localStorage.removeItem(CLE_SAUVEGARDE); }catch(e){ sauvegardeDispo = false; }
+  confirmationRemise.hidden = true;
+  boutonRemiseZero.hidden = false;
+  chargerExercice("debutant", 1, true); /* repart du premier exercice débutant */
+  majProgression();
+  message("info",
+    "Tous les exercices réussis ont été effacés de ce navigateur et l’atelier est " +
+    "revenu à l’exercice débutant n° 1. Lis son énoncé ci-dessus pour recommencer.",
+    "Progression remise à zéro");
 });
 
 /* Compteurs exacts, calculés depuis les familles d’exercices */
@@ -2573,6 +2669,7 @@ function verifierReponse(){
   }
   if(exact){
     reussis[cleExercice(exerciceActuel)] = true;
+    sauvegarderProgression();
     document.getElementById("exercice-coche").style.display = "inline";
     majProgression();
     message("succes",
@@ -2607,8 +2704,13 @@ function verifierReponse(){
     "✗ Incorrect");
 }
 
-/* Chargement du moteur */
-chargerExercice("debutant", 1);
+/* Chargement du moteur : on reprend là où l’utilisateur s’était arrêté */
+var repriseProgression = !!(exerciceSauvegarde &&
+  (exerciceSauvegarde.niveau !== "debutant" || exerciceSauvegarde.numero !== 1 ||
+   Object.keys(reussis).length > 0));
+chargerExercice(
+  exerciceSauvegarde ? exerciceSauvegarde.niveau : "debutant",
+  exerciceSauvegarde ? exerciceSauvegarde.numero : 1);
 majProgression();
 if(typeof initSqlJs==="function"){
   initSqlJs({locateFile:function(f){return "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/"+f;}})
@@ -2630,7 +2732,10 @@ if(typeof initSqlJs==="function"){
     });
     afficherApercuTable();
     message("info",
-      "L’exercice débutant n° 1 est prêt : lis d’abord son énoncé ci-dessus, visualise la table clients, écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier ».",
+      "L’exercice " + NIVEAUX[niveauActuel].libelle.toLowerCase() + " n° " +
+      formaterNombre(exerciceActuel.numero) +
+      (repriseProgression ? " — repris là où tu t’étais arrêté, progression restaurée —" : "") +
+      " est prêt : lis d’abord son énoncé ci-dessus, visualise les tables utiles, écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier ».",
       "À toi de jouer");
   })
   .catch(function(){
@@ -2686,6 +2791,11 @@ document.getElementById("telecharger-readme").addEventListener("click",function(
 "l’éditeur vide, puis",
 "clique sur « Exécuter et vérifier » : le site affiche le résultat et indique si le",
 "résultat est correct ou incorrect et explique l’écart.",
+"",
+"La progression (exercices réussis par niveau, niveau et exercice en cours) est",
+"sauvegardée automatiquement dans le navigateur (localStorage), sans compte ni",
+"serveur : elle survit à la fermeture et au rechargement de la page, et le bouton",
+"« Remettre ma progression à zéro » sous l’énoncé l’efface.",
 "",
 "## Fichiers",
 "",
