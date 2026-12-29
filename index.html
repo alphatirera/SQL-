@@ -271,7 +271,70 @@ textarea#requete::placeholder{color:#7d9bb8}
   .schema-pleine{padding:16px}
   .schema-pleine .table-bouton{flex-basis:calc(50% - 4px)}
 }
-@media print{nav,.actions,.barre-outils,.onglets,.suggestions{display:none}body{background:#fff}}
+
+/* ===== Espace de travail type site d'entraînement SQL =====
+   Gauche : énoncé + tables utiles visibles. Droite : code + résultat.
+   Mobile : énoncé, tables, éditeur, résultat (ordre du document). */
+.conteneur{max-width:1420px}
+.nav-interieur{max-width:1420px}
+.panneau-exercice{padding:16px 20px}
+.niveau-bouton{padding:11px 14px}
+.espace-travail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start}
+.colonne-enonce{padding:20px;min-width:0;border-right:1px solid var(--bord)}
+.colonne-code{padding:20px;min-width:0;display:grid;gap:16px;position:sticky;top:68px;max-height:calc(100vh - 82px);overflow-y:auto;scrollbar-gutter:stable}
+.colonne-enonce .consigne-exercice{margin-top:0;box-shadow:none}
+.colonne-enonce .ligne-progression{margin-top:20px;border-top:1px solid var(--bord);padding-top:16px}
+/* Tables utiles, visibles dans l'exercice */
+.tables-exercice{margin-top:22px}
+.tables-exercice-entete{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tables-exercice-entete h3{margin-right:auto;font-size:1.25rem}
+.tables-exercice-intro{color:var(--doux);margin:6px 0 0}
+.table-exercice{border:1px solid var(--bord);border-radius:14px;overflow:hidden;margin-top:16px;background:var(--surface)}
+.table-exercice-entete{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;padding:12px 16px;background:var(--surface2);border-bottom:1px solid var(--bord)}
+.table-exercice-entete h4{font-family:"IBM Plex Mono",monospace;font-size:1.08rem;margin:0}
+.table-exercice-entete .etat{margin-left:auto}
+.table-exercice-desc{color:var(--doux);margin:0;padding:10px 16px 0}
+.table-exercice h5{font-family:Archivo,system-ui,sans-serif;font-size:.92rem;margin:16px 16px 8px}
+table.tableau-schema{width:calc(100% - 32px);margin:0 16px;border-collapse:collapse;font-size:.88rem}
+table.tableau-schema th,table.tableau-schema td{border:1px solid var(--bord);padding:7px 10px;text-align:left;vertical-align:top;word-break:break-word}
+table.tableau-schema thead th{background:var(--fond);font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--doux)}
+table.tableau-schema td.col-nom{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent)}
+table.tableau-schema td.col-type{font-family:"IBM Plex Mono",monospace;font-size:.82rem;white-space:nowrap}
+.apercu-lignes{margin:0 16px 6px;border:1px solid var(--bord);border-radius:10px;overflow:hidden}
+.apercu-lignes table.tableau-donnees{font-size:.8rem}
+.apercu-lignes table.tableau-donnees th,.apercu-lignes table.tableau-donnees td{padding:6px 8px}
+.apercu-lignes table.tableau-donnees thead th{position:static}
+.table-exercice-pied{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px 14px}
+.table-exercice-pied .etat{margin-right:auto}
+/* Panneaux code et résultat */
+.panneau-code,.panneau-resultat{border:1px solid var(--bord);border-radius:14px;overflow:hidden;background:var(--surface);min-width:0}
+.panneau-entete{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;padding:11px 16px;background:var(--surface2);border-bottom:1px solid var(--bord)}
+.panneau-entete h3{margin-right:auto;font-size:1.05rem}
+.panneau-corps{padding:16px}
+.editeur.panneau-code{padding:0}
+.panneau-code label{margin-top:0}
+.panneau-code textarea#requete{min-height:250px}
+.panneau-resultat .message{margin-top:0}
+.panneau-resultat .resultat{margin-top:14px}
+.resultat-vide{color:var(--doux);margin:0}
+@media (max-width:980px){
+  .espace-travail{grid-template-columns:minmax(0,1fr)}
+  .colonne-enonce{border-right:none;border-bottom:1px solid var(--bord)}
+  .colonne-code{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:700px){
+  .colonne-enonce,.colonne-code{padding:16px}
+  .panneau-exercice{padding:14px 16px}
+  .niveaux{grid-template-columns:1fr;gap:8px}
+  .niveau-bouton{padding:10px 14px;display:flex;align-items:center;gap:10px}
+  .niveau-bouton b{font-size:1rem;margin-right:auto}
+  .niveau-reussis{white-space:nowrap;margin-top:0}
+  .niveau-bouton small,.niveau-compte{display:none}
+  .panneau-code textarea#requete{min-height:210px}
+  table.tableau-schema td.col-type{white-space:normal}
+  .apercu-lignes{border:none;border-radius:0;margin:0 10px 6px}
+}
+@media print{nav,.actions,.barre-outils,.onglets,.suggestions{display:none}body{background:#fff}.colonne-code{position:static;max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -290,7 +353,7 @@ textarea#requete::placeholder{color:#7d9bb8}
 <main class="conteneur">
 
 <section class="panneau-onglet" id="panneau-exercices" role="tabpanel" aria-labelledby="onglet-exercices">
-  <p class="intro-courte">Choisis un niveau, lis l’énoncé, puis écris ta requête : <strong>les suggestions apparaissent pendant que tu tapes</strong> — <code>sel</code> propose <code>SELECT</code>, <code>cli</code> propose la table <code>clients</code>, <code>clients.</code> propose ses colonnes. <span id="comptes-exercices">chargement des compteurs…</span>.</p>
+  <p class="intro-courte">Comme sur les sites d’entraînement SQL : <strong>l’énoncé et les tables utiles d’un côté, ton code et le résultat de l’autre</strong> — tout est visible sans changer d’onglet. Les suggestions apparaissent pendant que tu tapes : <code>sel</code> propose <code>SELECT</code>, <code>cli</code> propose la table <code>clients</code>, <code>clients.</code> propose ses colonnes. <span id="comptes-exercices">chargement des compteurs…</span>.</p>
 
   <div class="atelier" id="exercices">
     <div class="atelier-barre">
@@ -331,6 +394,10 @@ textarea#requete::placeholder{color:#7d9bb8}
         <button type="button" class="bouton petit principal" id="exercice-suivant">Suivant →</button>
       </div>
 
+    </div>
+
+    <div class="espace-travail">
+      <div class="colonne-enonce">
       <article class="consigne-exercice" id="enonce-exercice" aria-live="polite">
         <p class="entete-etape"><span class="pastille-etape" aria-hidden="true">1</span> Lis l’énoncé de l’exercice</p>
         <div class="entete">
@@ -345,7 +412,7 @@ textarea#requete::placeholder{color:#7d9bb8}
         <p class="colonnes-attendues" id="exercice-colonnes"></p>
         <p class="contrainte-technique" id="exercice-contrainte"></p>
         <p class="etat" id="exercice-essais"></p>
-        <p class="suite-etapes"><b>2.</b> Regarde les tables utiles si besoin <button type="button" class="bouton petit" id="bouton-voir-tables">Voir les tables</button> <b>3.</b> Écris ta requête ci-dessous, <b>4.</b> clique sur « Exécuter et vérifier ».</p>
+        <p class="suite-etapes"><b>2.</b> Regarde les tables utiles juste en dessous, <b>3.</b> écris ta requête dans l’éditeur, <b>4.</b> clique sur « Exécuter et vérifier » : le verdict s’affiche dans le panneau Résultat.</p>
         <div class="aides-exercice">
           <details id="details-indice">
             <summary>Un indice</summary>
@@ -357,6 +424,17 @@ textarea#requete::placeholder{color:#7d9bb8}
           </details>
         </div>
       </article>
+
+      <section class="tables-exercice" aria-labelledby="titre-tables-exercice">
+        <div class="tables-exercice-entete">
+          <h3 id="titre-tables-exercice">Tables utiles</h3>
+          <span class="etat" id="tables-exercice-compte"></span>
+          <button type="button" class="bouton petit" id="bouton-voir-tables">Toutes les tables</button>
+        </div>
+        <p class="tables-exercice-intro">Le schéma de chaque table de cet exercice — colonnes et types — avec un aperçu de ses premières lignes. Pas besoin de changer d’onglet pour coder.</p>
+        <div id="tables-exercice-liste" aria-live="polite"></div>
+      </section>
+
       <div class="ligne-progression">
         <p class="etat" id="texte-progression">Aucun exercice réussi pour le moment. Ta progression est sauvegardée automatiquement dans ce navigateur.</p>
         <button type="button" class="bouton petit danger" id="bouton-remise-zero">Remettre ma progression à zéro</button>
@@ -366,12 +444,16 @@ textarea#requete::placeholder{color:#7d9bb8}
           <button type="button" class="bouton petit" id="bouton-annuler-remise">Annuler</button>
         </span>
       </div>
-    </div>
+      </div>
 
-    <div class="atelier-grille">
-      <div class="editeur">
-        <h3>Écris ton code</h3>
-        <label for="requete">Ta requête SQL — commence à taper, l’éditeur te propose la suite</label>
+      <div class="colonne-code">
+        <div class="editeur panneau-code">
+          <div class="panneau-entete">
+            <h3>Code SQL</h3>
+            <span class="etat">éditeur vide au départ, suggestions pendant la frappe</span>
+          </div>
+          <div class="panneau-corps">
+            <label for="requete">Ta requête SQL — commence à taper, l’éditeur te propose la suite</label>
         <div class="editeur-zone">
           <textarea id="requete" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="aide-editeur" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" placeholder="Tape sel… puis choisis SELECT dans les suggestions"></textarea>
           <div class="suggestions" id="suggestions" role="listbox" aria-label="Suggestions SQL" hidden></div>
@@ -383,9 +465,20 @@ textarea#requete::placeholder{color:#7d9bb8}
           <button type="button" class="bouton" id="bascule-suggestions" aria-pressed="true">Suggestions : activées</button>
         </div>
         <p class="raccourci" id="aide-editeur">Suggestions : <span class="mono">↑</span> <span class="mono">↓</span> pour choisir, <span class="mono">Entrée</span> ou <span class="mono">Tab</span> pour valider, <span class="mono">Échap</span> pour fermer, <span class="mono">Ctrl + Espace</span> pour les afficher. <span class="mono">Ctrl + Entrée</span> exécute et vérifie, comme dans DBeaver. <span id="exercice-en-cours"></span></p>
-        <div class="message" id="message" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="panneau-resultat" aria-labelledby="titre-resultat">
+          <div class="panneau-entete">
+            <h3 id="titre-resultat">Résultat</h3>
+            <span class="etat">verdict immédiat après exécution</span>
+          </div>
+          <div class="panneau-corps">
+            <div class="message" id="message" role="status" aria-live="polite"></div>
         <div class="resultat" id="resultat"></div>
         <div class="resultat attendu" id="resultat-attendu" hidden></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2268,7 +2361,70 @@ function codeUtile(sql){
   return sql.replace(/--[^\n]*/g,"").replace(/\/\*[\s\S]*?\*\//g,"").replace(/[\s;]/g,"");
 }
 
-/* ============ Visualisation des tables ============ */
+
+/* Tables utiles visibles directement dans l'exercice (schéma + aperçu),
+   comme sur les sites d'entraînement SQL : pas besoin d'ouvrir l'onglet Tables. */
+function afficherTablesExercice(){
+  var zone = document.getElementById("tables-exercice-liste");
+  if(!zone) return;
+  var noms = exerciceActuel ? exerciceActuel.tables : [];
+  var compte = document.getElementById("tables-exercice-compte");
+  if(compte) compte.textContent = noms.length + " table" + (noms.length>1?"s":"") +
+    " pour cet exercice";
+  zone.innerHTML = noms.map(function(nom){
+    var t = TABLES.filter(function(x){ return x.nom === nom; })[0];
+    if(!t) return "";
+    var nb = lignesParTable[t.nom];
+    var html = '<article class="table-exercice">' +
+      '<div class="table-exercice-entete"><h4>' + echapper(t.nom) + '</h4>' +
+      '<span class="etat">' + t.colonnes.length + ' colonnes' +
+      (nb !== undefined ? ' · ' + nb + ' lignes' : '') + '</span></div>' +
+      '<p class="table-exercice-desc">' + echapper(t.description) + '</p>' +
+      '<h5>Schéma</h5>' +
+      '<table class="tableau-schema"><thead><tr><th>Colonne</th><th>Type</th><th>Rôle</th></tr></thead><tbody>' +
+      t.colonnes.map(function(c){
+        return '<tr><td class="col-nom">' + echapper(c.nom) + '</td>' +
+          '<td class="col-type">' + echapper(c.type) + '</td>' +
+          '<td>' + echapper(c.role) + '</td></tr>';
+      }).join("") + '</tbody></table>' +
+      '<h5>Aperçu des données</h5>';
+    if(baseReference){
+      try{
+        var res = executerSur(baseReference,
+          "SELECT * FROM " + t.nom + " ORDER BY id LIMIT 5;");
+        html += '<div class="apercu-lignes"><table class="tableau-donnees"><thead><tr>' +
+          res.columns.map(function(c){ return "<th>"+echapper(c)+"</th>"; }).join("") +
+          "</tr></thead><tbody>" +
+          res.values.map(function(ligne){
+            return "<tr>" + ligne.map(function(v,i){
+              return '<td data-label="'+echapper(res.columns[i])+'">'+valeurHtml(v)+"</td>";
+            }).join("") + "</tr>";
+          }).join("") + "</tbody></table></div>";
+      }catch(e){
+        html += '<p style="padding:0 16px;color:var(--doux)">Aperçu indisponible : ' +
+          echapper(traduireErreur(e)) + '</p>';
+      }
+    }else{
+      html += '<p style="padding:0 16px;color:var(--doux)">Le schéma est visible ci-dessus ; ' +
+        'les lignes arrivent avec le moteur SQL.</p>';
+    }
+    html += '<div class="table-exercice-pied"><span class="etat">' +
+      (nb !== undefined
+        ? 'Aperçu : 5 premières lignes sur ' + nb + '.'
+        : 'Aperçu des 5 premières lignes.') +
+      '</span><button type="button" class="bouton petit" data-voir-table="' +
+      echapper(t.nom) + '">Voir toutes les lignes</button></div></article>';
+    return html;
+  }).join("");
+}
+document.getElementById("tables-exercice-liste").addEventListener("click",function(ev){
+  var b = ev.target.closest("[data-voir-table]"); if(!b) return;
+  tableAffichee = b.dataset.voirTable;
+  afficherApercuTable();
+  activerOnglet("tables");
+});
+
+/* ============ Visualisation des tables (onglet Tables, détail complet) ============ */
 function afficherOngletsTables(){
   var utiles = exerciceActuel ? exerciceActuel.tables : [];
   document.getElementById("liste-tables").innerHTML = TABLES.map(function(t){
@@ -2314,6 +2470,7 @@ function afficherApercuTable(){
   }
   document.getElementById("apercu-table").innerHTML = html;
   afficherOngletsTables();
+  afficherTablesExercice();
 }
 document.getElementById("liste-tables").addEventListener("click",function(ev){
   var b = ev.target.closest("[data-table]"); if(!b) return;
@@ -2377,7 +2534,7 @@ function chargerExercice(niveau, numero, montrer){
   zoneAttendu.innerHTML = "";
   boutonAttendu.disabled = true;
   boutonAttendu.textContent = "Voir le résultat attendu";
-  zoneResultat.innerHTML = "";
+  zoneResultat.innerHTML = '<p class="resultat-vide">Ton résultat et le verdict correct / incorrect s\u2019afficheront ici après exécution.</p>';
 
   Array.prototype.forEach.call(document.querySelectorAll(".niveau-bouton"),function(b){
     b.classList.toggle("actif", b.dataset.niveau === niveau);
@@ -2417,7 +2574,7 @@ function chargerExercice(niveau, numero, montrer){
   afficherApercuTable();
   brancherCopies();
   message("info",
-    "Relis l’énoncé ci-dessus, visualise les tables utiles, écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier » pour obtenir immédiatement le verdict.",
+    "Relis l’énoncé, regarde les tables utiles affichées juste en dessous, écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier » pour obtenir immédiatement le verdict.",
     "À toi de jouer");
   sauvegarderProgression(); /* niveau et exercice en cours, pour reprendre plus tard */
   if(montrer) montrerEnonce();
@@ -2679,7 +2836,7 @@ if(typeof initSqlJs==="function"){
       "L’exercice " + NIVEAUX[niveauActuel].libelle.toLowerCase() + " n° " +
       formaterNombre(exerciceActuel.numero) +
       (repriseProgression ? " — repris là où tu t’étais arrêté, progression restaurée —" : "") +
-      " est prêt : lis d’abord son énoncé ci-dessus, visualise les tables utiles, écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier ».",
+      " est prêt : lis d’abord son énoncé, regarde les tables utiles affichées juste en dessous, écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier ».",
       "À toi de jouer");
   })
   .catch(function(){
