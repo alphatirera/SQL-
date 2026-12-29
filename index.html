@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Apprendre le SQL — parcours professionnel</title>
+<title>Exercices SQL — entraînement</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -50,27 +50,6 @@ nav a:hover{background:var(--surface2)}
 .bouton.orange{background:var(--accent2);border-color:var(--accent2);color:#fff}
 .bouton.petit{min-height:40px;padding:7px 13px;font-size:.93rem}
 .bouton:disabled{opacity:.55;cursor:wait}
-/* Héros */
-.heros{padding:64px 0 40px;background:linear-gradient(160deg,var(--surface2),var(--fond) 65%)}
-.heros-grille{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.heros .accroche{font-size:1.18rem;color:var(--doux);max-width:560px}
-.etiquettes{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.etiquette{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600;border:1px solid var(--bord);background:var(--surface);border-radius:999px;padding:6px 12px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.terminal{background:var(--code-fond);color:var(--code-texte);border-radius:16px;box-shadow:var(--ombre);overflow:hidden}
-.terminal-barre{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.14);font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:#9db8d2}
-.point{width:11px;height:11px;border-radius:50%}
-.terminal pre{margin:0;padding:18px;font-size:.92rem;white-space:pre-wrap;word-break:break-word}
-.terminal .motcle{color:#ffa94d;font-weight:600}
-.terminal .chaine{color:#8ce99a}
-.mini-resultat{margin:0 18px 18px;border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;font-family:"IBM Plex Mono",monospace;font-size:.85rem}
-.mini-resultat table{width:100%;border-collapse:collapse}
-.mini-resultat th,.mini-resultat td{padding:8px 12px;text-align:left}
-.mini-resultat th{background:rgba(255,255,255,.1);color:#fff}
-.chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-.chiffre{background:var(--surface);border:1px solid var(--bord);border-radius:14px;padding:18px}
-.chiffre b{font-family:Archivo,sans-serif;font-size:1.9rem;display:block}
-.chiffre span{color:var(--doux);font-size:.93rem}
 /* Cartes et grilles */
 .grille{display:grid;gap:16px;margin-top:26px}
 .grille.c2{grid-template-columns:repeat(2,1fr)}
@@ -78,23 +57,6 @@ nav a:hover{background:var(--surface2)}
 .carte{background:var(--surface);border:1px solid var(--bord);border-radius:16px;padding:22px}
 .carte p{color:var(--doux)}
 .carte .numero{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent2)}
-/* Leçons */
-details.lecon{background:var(--surface);border:1px solid var(--bord);border-radius:16px;margin-top:14px;overflow:hidden}
-details.lecon summary{cursor:pointer;padding:20px 22px;font-family:Archivo,sans-serif;font-weight:800;font-size:1.08rem;min-height:44px;list-style:none;display:flex;gap:12px;align-items:baseline}
-details.lecon summary::-webkit-details-marker{display:none}
-details.lecon summary .num{font-family:"IBM Plex Mono",monospace;color:var(--accent2);font-size:.9rem}
-details.lecon summary .niveau{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;color:var(--doux);border:1px solid var(--bord);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.lecon-corps{padding:0 22px 22px;color:var(--doux)}
-.lecon-corps strong{color:var(--texte)}
-.piege{border:1px dashed var(--accent2);border-radius:12px;padding:14px 16px;margin-top:14px;color:var(--texte);background:color-mix(in srgb,var(--accent2) 7%,var(--surface))}
-.piege b{color:var(--accent2)}
-pre.code{background:var(--code-fond);color:var(--code-texte);border-radius:12px;padding:16px;font-size:.9rem;white-space:pre-wrap;word-break:break-word;margin:14px 0 0}
-.bloc-code{position:relative}
-.bloc-code .copier{position:absolute;top:8px;right:8px;min-height:36px;padding:5px 11px;font-size:.82rem;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font:inherit;font-weight:700}
-/* Ordre d'exécution */
-.ordre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
-.ordre .etape{font-family:"IBM Plex Mono",monospace;font-weight:600;background:var(--surface);border:1px solid var(--bord);border-radius:10px;padding:10px 14px}
-.ordre .fleche{color:var(--accent2);font-weight:900}
 /* Atelier */
 .atelier{background:var(--surface);border:1px solid var(--bord);border-radius:18px;box-shadow:var(--ombre);overflow:hidden;margin-top:26px}
 .atelier-barre{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--bord);background:var(--surface2)}
@@ -266,97 +228,69 @@ footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px
   section{padding-top:42px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progression div{transition:none}.consigne-exercice.nouvel-exercice{animation:none}}
-@media print{nav,.actions,.barre-outils,.onglets{display:none}body{background:#fff}}
+
+/* Onglets principaux : Exercices / Tables / Aide */
+.onglets-principaux{display:flex;gap:6px;background:var(--surface2);border:1px solid var(--bord);border-radius:999px;padding:4px}
+.onglet-principal{min-height:44px;padding:9px 22px;border:none;border-radius:999px;background:transparent;color:var(--texte);font:inherit;font-weight:800;cursor:pointer}
+.onglet-principal:hover{background:var(--surface)}
+.onglet-principal.actif{background:var(--accent);color:#fff}
+.panneau-onglet{padding:22px 0 8px}
+.panneau-onglet[hidden]{display:none}
+.panneau-onglet section{padding-top:30px}
+.intro-courte{color:var(--doux);margin:0 0 4px;max-width:820px}
+.intro-courte code{font-weight:600;color:var(--texte)}
+.atelier{margin-top:16px}
+.atelier-grille{grid-template-columns:1fr}
+.schema-pleine{padding:20px}
+.schema-pleine .table-bouton{flex:1 1 180px}
+.barre-retour{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.barre-retour h2{margin-right:auto}
+.suite-etapes .bouton{margin-left:8px;vertical-align:middle}
+/* Éditeur avec suggestions (autocomplétion) */
+.editeur-zone{position:relative}
+textarea#requete{font-size:1rem}
+textarea#requete::placeholder{color:#7d9bb8}
+.suggestions{position:absolute;z-index:40;width:min(360px,100%);max-height:272px;overflow:auto;background:var(--surface);border:1px solid var(--bord);border-radius:12px;box-shadow:var(--ombre);padding:5px}
+.suggestions[hidden]{display:none}
+.suggestion{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:none;border-radius:8px;padding:10px 11px;min-height:44px;cursor:pointer;color:var(--texte);font:inherit}
+.suggestion.actif{background:var(--surface2);box-shadow:inset 0 0 0 1px var(--accent)}
+.suggestion .nom{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.95rem;white-space:nowrap}
+.suggestion .nom .debut{color:var(--accent2)}
+.suggestion .detail{color:var(--doux);font-size:.83rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.suggestion .type{flex:none;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;border:1px solid var(--bord);border-radius:999px;padding:2px 8px;color:var(--doux)}
+.suggestion .type.table{color:var(--vert);border-color:var(--vert)}
+.suggestion .type.colonne{color:var(--accent);border-color:var(--accent)}
+.suggestion .type.fonction{color:var(--accent2);border-color:var(--accent2)}
+.suggestions-pied{padding:7px 11px 5px;border-top:1px solid var(--bord);color:var(--doux);font-size:.78rem}
+@media (max-width:760px){
+  .nav-interieur{padding:8px 14px}
+  .onglets-principaux{order:3;flex:1 1 100%}
+  .onglet-principal{flex:1;padding:9px 8px}
+  .pastille-progression{margin-left:auto}
+  .suite-etapes .bouton{display:flex;margin:10px 0 0;width:100%}
+  .schema-pleine{padding:16px}
+  .schema-pleine .table-bouton{flex-basis:calc(50% - 4px)}
+}
+@media print{nav,.actions,.barre-outils,.onglets,.suggestions{display:none}body{background:#fff}}
 </style>
 </head>
 <body>
 <nav aria-label="Navigation principale">
   <div class="nav-interieur">
     <span class="marque">SQL<span>.</span>atelier</span>
-    <a href="#parcours">Parcours</a>
-    <a href="#atelier">Atelier</a>
-    <a href="#enonce-exercice">Exercices</a>
-    <a href="#dialectes">Oracle / Snowflake</a>
-    <a href="#donnees">Données</a>
-    <a href="#git">Git et hébergement</a>
+    <div class="onglets-principaux" role="tablist" aria-label="Sections du site">
+      <button type="button" class="onglet-principal actif" role="tab" id="onglet-exercices" data-onglet="exercices" aria-controls="panneau-exercices" aria-selected="true">Exercices</button>
+      <button type="button" class="onglet-principal" role="tab" id="onglet-tables" data-onglet="tables" aria-controls="panneau-tables" aria-selected="false">Tables</button>
+      <button type="button" class="onglet-principal" role="tab" id="onglet-aide" data-onglet="aide" aria-controls="panneau-aide" aria-selected="false">Aide</button>
+    </div>
     <span class="pastille-progression" id="pastille-progression">0 exercice réussi</span>
   </div>
 </nav>
 
-<header class="heros">
-  <div class="conteneur">
-    <div class="heros-grille">
-      <div>
-        <p class="surtitre">Objectif professionnel · en français</p>
-        <h1>Apprends le SQL comme on l’utilise au travail.</h1>
-        <p class="accroche">Clients, commandes, chiffre d’affaires, employés : tu écris de vraies requêtes, tu les exécutes ici même, et tu apprends au passage ce qui change entre Oracle, Snowflake et ton outil du quotidien, DBeaver.</p>
-        <div class="etiquettes">
-          <span class="etiquette">Oracle</span><span class="etiquette">Snowflake</span>
-          <span class="etiquette">DBeaver</span><span class="etiquette">Données d’entreprise</span>
-          <span class="etiquette">Code source téléchargeable</span>
-        </div>
-        <div class="actions">
-          <a class="bouton principal" href="#atelier">Ouvrir l’atelier SQL</a>
-          <a class="bouton" href="#parcours">Voir le parcours</a>
-        </div>
-      </div>
-      <div class="terminal" aria-label="Exemple de requête SQL et son résultat">
-        <div class="terminal-barre"><span class="point" style="background:#ff6b6b"></span><span class="point" style="background:#ffd43b"></span><span class="point" style="background:#51cf66"></span>&nbsp;requete.sql — base d’entraînement</div>
-        <pre><span class="motcle">SELECT</span> c.nom,
-       <span class="motcle">SUM</span>(l.quantite * l.prix_unitaire) <span class="motcle">AS</span> chiffre_affaires
-<span class="motcle">FROM</span> clients c
-<span class="motcle">JOIN</span> commandes co <span class="motcle">ON</span> co.client_id = c.id
-<span class="motcle">JOIN</span> lignes_commande l <span class="motcle">ON</span> l.commande_id = co.id
-<span class="motcle">WHERE</span> co.statut = <span class="chaine">'livrée'</span>
-<span class="motcle">GROUP BY</span> c.nom
-<span class="motcle">ORDER BY</span> chiffre_affaires <span class="motcle">DESC</span>;</pre>
-        <div class="mini-resultat"><table>
-          <tr><th>nom</th><th>chiffre_affaires</th></tr>
-          <tr><td>Atlas Négoce</td><td>14 620 €</td></tr>
-          <tr><td>Sahel Distribution</td><td>12 143 €</td></tr>
-          <tr><td>Rhône Industrie</td><td>11 810 €</td></tr>
-        </table></div>
-      </div>
-    </div>
-    <div class="chiffres">
-      <div class="chiffre"><b>6</b><span>modules, du filtre simple aux fonctions fenêtre</span></div>
-      <div class="chiffre"><b>1 000+</b><span>exercices possibles par niveau, corrigés automatiquement</span></div>
-      <div class="chiffre"><b>5</b><span>tables métier à interroger librement</span></div>
-      <div class="chiffre"><b>3</b><span>dialectes comparés : Oracle, Snowflake, atelier</span></div>
-    </div>
-  </div>
-</header>
-
 <main class="conteneur">
 
-<section id="parcours">
-  <p class="surtitre">Le parcours</p>
-  <h2>Six modules, dans l’ordre où un poste te les demandera</h2>
-  <p class="intro">Chaque module tient en une idée, un exemple exécutable dans l’atelier ci-dessous, et le piège qui coûte cher en entreprise. Ouvre un module, lis, puis va tester.</p>
-  <div id="liste-lecons"></div>
-
-  <h3 style="margin-top:36px">L’ordre dans lequel la base lit ta requête</h3>
-  <p class="intro">Tu écris <code>SELECT</code> en premier, mais la base commence par <code>FROM</code>. C’est pour cela qu’un alias créé dans <code>SELECT</code> est inutilisable dans <code>WHERE</code>, et que <code>HAVING</code> filtre après le regroupement.</p>
-  <div class="ordre" aria-label="Ordre d'exécution d'une requête">
-    <span class="etape">FROM / JOIN</span><span class="fleche">→</span>
-    <span class="etape">WHERE</span><span class="fleche">→</span>
-    <span class="etape">GROUP BY</span><span class="fleche">→</span>
-    <span class="etape">HAVING</span><span class="fleche">→</span>
-    <span class="etape">SELECT</span><span class="fleche">→</span>
-    <span class="etape">ORDER BY</span><span class="fleche">→</span>
-    <span class="etape">LIMIT</span>
-  </div>
-
-  <div class="grille c2">
-    <div class="carte"><span class="numero">Semaines 1–2</span><h3>Les fondations</h3><p>Modules 1 à 3, puis les exercices du niveau débutant. Objectif : répondre seul à « combien a-t-on vendu, à qui, et où ? » sans aide.</p></div>
-    <div class="carte"><span class="numero">Semaines 3–4</span><h3>Le niveau confirmé</h3><p>Modules 4 à 6, exercices intermédiaires puis avancés, et une première connexion DBeaver à une vraie base. Objectif : classements, cumuls et requêtes relisibles par un collègue.</p></div>
-  </div>
-</section>
-
-<section id="atelier">
-  <p class="surtitre">Atelier et exercices corrigés</p>
-  <h2>D’abord l’énoncé, puis les tables, ensuite ton code</h2>
-  <p class="intro">Choisis un niveau, clique sur <strong>Suivant</strong> ou sur <strong>Exercice au hasard</strong> : l’énoncé complet de l’exercice s’affiche en premier et la page défile jusqu’à lui, pour que tu saches exactement ce qui est demandé avant d’écrire quoi que ce soit. Ensuite seulement, tu visualises les tables utiles, puis tu écris toute ta requête dans l’éditeur qui démarre complètement vide, et tu cliques sur <strong>Exécuter et vérifier</strong>. Le site affiche ton résultat et te dit immédiatement si c’est <strong>correct</strong> ; sinon, un message t’indique que c’est <strong>incorrect</strong> et t’aide à trouver l’écart. Chaque niveau compte plus de 1 000 exercices possibles — <span id="comptes-exercices">chargement des compteurs…</span> — générés par combinaisons de filtres, dimensions, mesures, tris et fonctions, et numérotés de façon stable pour pouvoir refaire le même exercice. Aux niveaux intermédiaire et avancé, ce sont de <strong>vrais cas d’entreprise</strong> — demandes d’un manager, du service commercial, des RH, de la finance ou de l’équipe data : meilleurs clients, clients sans commande, produits jamais vendus, salaires au-dessus de la moyenne du département, deuxième salaire par département, commandes au-dessus du panier moyen, part du chiffre d’affaires, clients fidèles, doublons, écarts à la moyenne, top N par groupe, remises à contrôler, réapprovisionnement… Le niveau avancé pousse les <strong>fonctions fenêtre</strong> très loin — <code>ROW_NUMBER</code>, <code>RANK</code>, <code>DENSE_RANK</code>, <code>LAG</code>, <code>LEAD</code>, <code>NTILE</code>, <code>FIRST_VALUE</code>/<code>LAST_VALUE</code>, <code>SUM</code>/<code>AVG</code>/<code>COUNT … OVER</code> avec <code>PARTITION BY</code> et <code>ORDER BY</code>, totaux cumulés, moyennes mobiles, écarts entre lignes successives, parts en pourcentage et déduplication de la ligne la plus récente par groupe — combinées avec CTE et sous-requêtes. Quand une fonction fenêtre est imposée, la correction contrôle aussi sa présence (<code>OVER (…)</code>). Chaque énoncé commence par le <strong>contexte métier</strong>, puis la consigne, les colonnes attendues et les tables utiles. Quand une <strong>CTE (<code>WITH …</code>)</strong> ou une <strong>sous-requête</strong> est imposée, c’est écrit dans l’énoncé et la correction contrôle aussi cette contrainte de syntaxe, en plus du résultat ; quand la technique est libre, toute formulation qui donne le résultat exact est acceptée. Ta <strong>progression est sauvegardée automatiquement dans ton navigateur</strong>, sans compte ni serveur : les exercices réussis (comptés par niveau sur les boutons ci-dessous), ton niveau et ton exercice en cours survivent à la fermeture et au rechargement de la page, et le bouton <strong>« Remettre ma progression à zéro »</strong> sous l’énoncé l’efface quand tu veux repartir de zéro.</p>
+<section class="panneau-onglet" id="panneau-exercices" role="tabpanel" aria-labelledby="onglet-exercices">
+  <p class="intro-courte">Choisis un niveau, lis l’énoncé, puis écris ta requête : <strong>les suggestions apparaissent pendant que tu tapes</strong> — <code>sel</code> propose <code>SELECT</code>, <code>cli</code> propose la table <code>clients</code>, <code>clients.</code> propose ses colonnes. <span id="comptes-exercices">chargement des compteurs…</span>.</p>
 
   <div class="atelier" id="exercices">
     <div class="atelier-barre">
@@ -411,7 +345,7 @@ footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px
         <p class="colonnes-attendues" id="exercice-colonnes"></p>
         <p class="contrainte-technique" id="exercice-contrainte"></p>
         <p class="etat" id="exercice-essais"></p>
-        <p class="suite-etapes">Quand tu sais ce qui est demandé : <b>2.</b> visualise les tables utiles ci-dessous si besoin, <b>3.</b> écris toute ta requête dans l’éditeur vide, <b>4.</b> clique sur « Exécuter et vérifier ».</p>
+        <p class="suite-etapes"><b>2.</b> Regarde les tables utiles si besoin <button type="button" class="bouton petit" id="bouton-voir-tables">Voir les tables</button> <b>3.</b> Écris ta requête ci-dessous, <b>4.</b> clique sur « Exécuter et vérifier ».</p>
         <div class="aides-exercice">
           <details id="details-indice">
             <summary>Un indice</summary>
@@ -435,23 +369,20 @@ footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px
     </div>
 
     <div class="atelier-grille">
-      <aside class="schema" aria-label="Visualiser les tables avant d’écrire le code">
-        <h3>2. Visualise les tables</h3>
-        <p>Choisis une table pour voir sa structure et toutes ses lignes avant d’écrire ton code. Les tables marquées <strong>utile ici</strong> sont celles de l’exercice en cours. L’aperçu montre les données de référence utilisées pour la correction.</p>
-        <div class="onglets-tables" id="liste-tables" role="tablist" aria-label="Choisir une table à visualiser"></div>
-        <div class="apercu-table" id="apercu-table" aria-live="polite"></div>
-      </aside>
-
       <div class="editeur">
-        <h3>3. Écris ton code</h3>
-        <label for="requete">Ta requête SQL — l’éditeur démarre vide, écris toute la requête</label>
-        <textarea id="requete" spellcheck="false" aria-describedby="aide-editeur"></textarea>
+        <h3>Écris ton code</h3>
+        <label for="requete">Ta requête SQL — commence à taper, l’éditeur te propose la suite</label>
+        <div class="editeur-zone">
+          <textarea id="requete" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="aide-editeur" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" placeholder="Tape sel… puis choisis SELECT dans les suggestions"></textarea>
+          <div class="suggestions" id="suggestions" role="listbox" aria-label="Suggestions SQL" hidden></div>
+        </div>
         <div class="barre-outils">
           <button class="bouton principal" id="bouton-executer" disabled>▶ Exécuter et vérifier</button>
           <button class="bouton" id="bouton-attendu" disabled>Voir le résultat attendu</button>
           <button class="bouton" id="bouton-reinitialiser" disabled>Réinitialiser les données</button>
+          <button type="button" class="bouton" id="bascule-suggestions" aria-pressed="true">Suggestions : activées</button>
         </div>
-        <p class="raccourci" id="aide-editeur"><span class="mono">Ctrl + Entrée</span> exécute la requête, comme dans DBeaver. <strong>Exécuter et vérifier</strong> affiche ton résultat et te dit immédiatement si c’est correct ou incorrect. <span id="exercice-en-cours"></span></p>
+        <p class="raccourci" id="aide-editeur">Suggestions : <span class="mono">↑</span> <span class="mono">↓</span> pour choisir, <span class="mono">Entrée</span> ou <span class="mono">Tab</span> pour valider, <span class="mono">Échap</span> pour fermer, <span class="mono">Ctrl + Espace</span> pour les afficher. <span class="mono">Ctrl + Entrée</span> exécute et vérifie, comme dans DBeaver. <span id="exercice-en-cours"></span></p>
         <div class="message" id="message" role="status" aria-live="polite"></div>
         <div class="resultat" id="resultat"></div>
         <div class="resultat attendu" id="resultat-attendu" hidden></div>
@@ -459,6 +390,24 @@ footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px
     </div>
   </div>
 </section>
+
+<section class="panneau-onglet" id="panneau-tables" role="tabpanel" aria-labelledby="onglet-tables" hidden>
+  <div class="barre-retour">
+    <h2>Les tables</h2>
+    <button type="button" class="bouton principal" id="bouton-retour-exercice">← Retour à l’exercice</button>
+  </div>
+  <div class="atelier schema-pleine">
+<aside class="schema" aria-label="Visualiser les tables avant d’écrire le code">
+        
+        <p class="intro-courte">Choisis une table pour voir ses colonnes et toutes ses lignes. Les tables marquées <strong>utile ici</strong> sont celles de l’exercice en cours. Pendant que tu écris ton code, ces noms de tables et de colonnes te sont proposés automatiquement.</p>
+        <div class="onglets-tables" id="liste-tables" role="tablist" aria-label="Choisir une table à visualiser"></div>
+        <div class="apercu-table" id="apercu-table" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="panneau-onglet" id="panneau-aide" role="tabpanel" aria-labelledby="onglet-aide" hidden>
+  <h2>Aide</h2>
+  <p class="intro-courte">À consulter seulement si tu en as besoin : les différences Oracle / Snowflake, DBeaver, les données d’exemple, un mini-quiz et le téléchargement du code source. Le reste du temps, tout se passe dans l’onglet <strong>Exercices</strong>.</p>
 
 <section id="dialectes">
   <p class="surtitre">Oracle, Snowflake et l’atelier</p>
@@ -552,10 +501,11 @@ git push -u origin main</pre></div></div></div>
   </div>
 </section>
 
+</section>
 </main>
 <footer>
   <div class="conteneur">
-    <p><strong>SQL.atelier</strong> — parcours professionnel en français. Données d’entraînement fictives, inspirées des schémas d’exemple Oracle et des tables de ventes TPC-H de Snowflake. À toi de jouer : une requête par jour vaut mieux qu’un marathon le dimanche.</p>
+    <p><strong>SQL.atelier</strong> — exercices SQL en français, corrigés immédiatement. Données d’entraînement fictives, inspirées des schémas d’exemple Oracle et des tables de ventes TPC-H de Snowflake.</p>
   </div>
 </footer>
 <script>
@@ -2141,13 +2091,6 @@ function blocCode(code){
     '<button type="button" class="copier" data-code="'+echapper(code)+'">Copier</button></div>';
 }
 
-/* Leçons */
-document.getElementById("liste-lecons").innerHTML = LECONS.map(function(l,i){
-  return '<details class="lecon"'+(i===0?" open":"")+'><summary><span class="num">0'+(i+1)+'</span> '+echapper(l.titre)+
-    '<span class="niveau">'+echapper(l.niveau)+'</span></summary><div class="lecon-corps"><p>'+l.texte+'</p>'+
-    blocCode(l.code)+'<div class="piege"><b>Piège de pro —</b> '+l.piege+'</div></div></details>';
-}).join("");
-
 /* Comparateur */
 var onglets = document.getElementById("onglets-dialectes");
 onglets.innerHTML = DIALECTES.map(function(d,i){
@@ -2412,6 +2355,7 @@ function majProgression(){
       " en avancé. " + noteSauvegarde;
 }
 function montrerEnonce(){
+  activerOnglet("exercices", false);
   var enonce = document.getElementById("enonce-exercice");
   if(!enonce) return;
   enonce.classList.remove("nouvel-exercice");
@@ -2773,7 +2717,8 @@ document.getElementById("telecharger-readme").addEventListener("click",function(
 "# Apprendre le SQL — parcours professionnel",
 "",
 "Site statique en français pour apprendre le SQL avec un objectif professionnel :",
-"leçons, visualisation des tables, atelier SQL dans le navigateur, exercices",
+"onglets Exercices / Tables / Aide, éditeur avec suggestions automatiques",
+"(mots-clés, tables et colonnes proposés pendant la frappe), exercices",
 "corrigés automatiquement, comparateur Oracle / Snowflake, et guide DBeaver.",
 "",
 "## Exercices",
@@ -2822,6 +2767,328 @@ document.getElementById("telecharger-readme").addEventListener("click",function(
 "un site GitHub Pages est public."
   ].join("\n");
   telecharger("README.md",readme+"\n","text/markdown;charset=utf-8");
+});
+</script>
+<script>
+"use strict";
+/* ============ Onglets : Exercices / Tables / Aide ============ */
+function activerOnglet(nom, defiler){
+  ["exercices","tables","aide"].forEach(function(n){
+    var bouton = document.getElementById("onglet-" + n);
+    var panneau = document.getElementById("panneau-" + n);
+    if(bouton){
+      bouton.classList.toggle("actif", n === nom);
+      bouton.setAttribute("aria-selected", n === nom ? "true" : "false");
+    }
+    if(panneau) panneau.hidden = n !== nom;
+  });
+  if(defiler !== false) window.scrollTo({top:0, behavior:"auto"});
+}
+Array.prototype.forEach.call(document.querySelectorAll(".onglet-principal"), function(b){
+  b.addEventListener("click", function(){ activerOnglet(b.dataset.onglet); });
+});
+document.getElementById("bouton-voir-tables").addEventListener("click", function(){
+  activerOnglet("tables");
+});
+document.getElementById("bouton-retour-exercice").addEventListener("click", function(){
+  activerOnglet("exercices", false);
+  document.getElementById("requete").focus({preventScroll:false});
+});
+
+/* ============ Suggestions pendant la frappe (autocomplétion SQL) ============
+   sel -> SELECT, cli -> clients, clients. -> ses colonnes.
+   Après FROM / JOIN : les tables. Après SELECT / WHERE : colonnes et fonctions. */
+var MOTS_CLES = [
+  ["SELECT","choisir les colonnes"],["FROM","table de départ"],
+  ["WHERE","filtrer les lignes"],["JOIN","joindre une autre table"],
+  ["LEFT JOIN","garder toutes les lignes de gauche"],
+  ["INNER JOIN","ne garder que les correspondances"],
+  ["ON","condition de jointure"],["GROUP BY","regrouper les lignes"],
+  ["ORDER BY","trier le résultat"],["HAVING","filtrer après le regroupement"],
+  ["LIMIT","limiter le nombre de lignes"],["OFFSET","sauter des lignes"],
+  ["AS","renommer (alias)"],["AND","et"],["OR","ou"],["NOT","négation"],
+  ["IN","dans une liste ou une sous-requête"],["LIKE","motif de texte, ex. 'A%'"],
+  ["BETWEEN","entre deux valeurs"],["IS NULL","valeur absente"],
+  ["IS NOT NULL","valeur présente"],["DISTINCT","sans doublons"],
+  ["CASE","si… alors…"],["WHEN","condition du CASE"],["THEN","résultat du CASE"],
+  ["ELSE","sinon"],["END","fin du CASE"],["WITH","CTE : étape intermédiaire"],
+  ["UNION","empiler deux résultats"],["UNION ALL","empiler, doublons gardés"],
+  ["EXISTS","au moins une ligne existe"],["ASC","ordre croissant"],
+  ["DESC","ordre décroissant"],["OVER","fonction fenêtre"],
+  ["PARTITION BY","découper par groupe (fenêtre)"],["BY","après GROUP ou ORDER"]
+];
+var FONCTIONS = [
+  ["COUNT","compter les lignes"],["SUM","additionner"],["AVG","moyenne"],
+  ["MIN","plus petite valeur"],["MAX","plus grande valeur"],
+  ["ROUND","arrondir"],["COALESCE","première valeur non NULL"],
+  ["CAST","convertir un type"],["UPPER","en majuscules"],["LOWER","en minuscules"],
+  ["LENGTH","longueur du texte"],["ABS","valeur absolue"],
+  ["ROW_NUMBER","numéro de ligne dans le groupe"],["RANK","rang, avec trous"],
+  ["DENSE_RANK","rang, sans trou"],["LAG","valeur de la ligne précédente"],
+  ["LEAD","valeur de la ligne suivante"],["NTILE","découper en N groupes"],
+  ["FIRST_VALUE","première valeur du groupe"],["LAST_VALUE","dernière valeur du groupe"]
+];
+function construireSuggestions(){
+  var liste = [];
+  MOTS_CLES.forEach(function(m){ liste.push({nom:m[0], type:"mot-clé", detail:m[1]}); });
+  FONCTIONS.forEach(function(f){ liste.push({nom:f[0], type:"fonction", detail:f[1], fonction:true}); });
+  TABLES.forEach(function(t){
+    liste.push({nom:t.nom, type:"table", detail:t.colonnes.length + " colonnes · " + t.description});
+  });
+  var parColonne = {};
+  TABLES.forEach(function(t){
+    t.colonnes.forEach(function(c){
+      if(!parColonne[c.nom]) parColonne[c.nom] = [];
+      parColonne[c.nom].push(t.nom);
+    });
+  });
+  Object.keys(parColonne).forEach(function(nom){
+    liste.push({nom:nom, type:"colonne", detail:"dans " + parColonne[nom].join(", ")});
+  });
+  return liste;
+}
+var TOUTES_SUGGESTIONS = construireSuggestions();
+
+function aliasDesTables(texte){
+  var alias = {}, motsReserves = {};
+  MOTS_CLES.forEach(function(m){ motsReserves[m[0].split(" ")[0]] = true; });
+  var re = /\b(?:from|join)\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s+(?:as\s+)?([A-Za-z_][A-Za-z0-9_]*))?/gi, m;
+  while((m = re.exec(texte)) !== null){
+    if(m[2] && !motsReserves[m[2].toUpperCase()]) alias[m[2].toLowerCase()] = m[1].toLowerCase();
+  }
+  return alias;
+}
+function tableParNom(nom){
+  nom = String(nom).toLowerCase();
+  for(var i=0;i<TABLES.length;i++) if(TABLES[i].nom === nom) return TABLES[i];
+  return null;
+}
+/* Renvoie {debut, partiel, items} ou null si rien à proposer. */
+function suggestionsPour(texteAvant, force){
+  /* Pas de suggestion à l'intérieur d'une chaîne '...' */
+  var apostrophes = (texteAvant.match(/'/g) || []).length;
+  if(apostrophes % 2 === 1) return null;
+
+  /* Après « table. » ou « alias. » : les colonnes de cette table */
+  var qualifie = /([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)?$/.exec(texteAvant);
+  if(qualifie){
+    var nomTable = aliasDesTables(texteAvant)[qualifie[1].toLowerCase()] || qualifie[1];
+    var table = tableParNom(nomTable);
+    if(!table) return null;
+    var partielQ = qualifie[2] || "";
+    var itemsQ = table.colonnes
+      .filter(function(c){ return c.nom.toLowerCase().indexOf(partielQ.toLowerCase()) === 0; })
+      .map(function(c){ return {nom:c.nom, type:"colonne", detail:table.nom + " · " + c.type + " · " + c.role}; });
+    return itemsQ.length ? {debut:texteAvant.length - partielQ.length, partiel:partielQ, items:itemsQ.slice(0,9)} : null;
+  }
+
+  var mPartiel = /[A-Za-z_][A-Za-z0-9_]*$/.exec(texteAvant);
+  var partiel = mPartiel ? mPartiel[0] : "";
+  var avant = texteAvant.slice(0, texteAvant.length - partiel.length);
+  var dernierMot = (/([A-Za-z_]+)\s*$/.exec(avant) || [,""])[1].toUpperCase();
+  var finitPar = texteAvant.slice(-1);
+
+  /* Contexte : que proposer en premier ? */
+  var priorite = {"mot-clé":0, "fonction":1, "table":2, "colonne":3, "alias":4};
+  var contexteTables = ["FROM","JOIN","INTO","UPDATE"].indexOf(dernierMot) !== -1;
+  var avantTrim = avant.replace(/\s+$/, "");
+  var contexteColonnes = ["SELECT","DISTINCT","WHERE","AND","OR","ON","HAVING","WHEN"].indexOf(dernierMot) !== -1
+    || avantTrim.slice(-1) === "," || avantTrim.slice(-1) === "(";
+  /* Après ORDER / GROUP : BY. Après LEFT / RIGHT / INNER : JOIN. */
+  if(!partiel && (dernierMot === "ORDER" || dernierMot === "GROUP")){
+    return {debut:texteAvant.length, partiel:"", items:[{nom:"BY", type:"mot-clé", detail:"compléter " + dernierMot + " BY"}]};
+  }
+  if(!partiel && ["LEFT","RIGHT","INNER"].indexOf(dernierMot) !== -1){
+    return {debut:texteAvant.length, partiel:"", items:[{nom:"JOIN", type:"mot-clé", detail:"compléter " + dernierMot + " JOIN"}]};
+  }
+  if(contexteTables) priorite = {"table":0, "mot-clé":1, "colonne":2, "fonction":3, "alias":4};
+  if(contexteColonnes) priorite = {"colonne":0, "fonction":1, "mot-clé":2, "table":3, "alias":4};
+
+  /* Sans début de mot, on ne s'ouvre qu'après un mot déclencheur, une
+     virgule, une parenthèse, ou sur demande (Ctrl + Espace). */
+  if(!partiel && !force && !contexteTables && !contexteColonnes) return null;
+
+  var candidats = TOUTES_SUGGESTIONS.slice();
+  if(contexteColonnes && !partiel){
+    candidats.unshift({nom:"*", type:"colonne", detail:"toutes les colonnes"});
+  }
+  /* Les alias déjà écrits (FROM clients c -> proposer c) */
+  var alias = aliasDesTables(texteAvant);
+  Object.keys(alias).forEach(function(a){
+    candidats.push({nom:a, type:"alias", detail:"alias de " + alias[a]});
+  });
+
+  var p = partiel.toLowerCase();
+  var ordreForce = ["SELECT","WITH","FROM","WHERE","JOIN","GROUP BY","ORDER BY","LIMIT"];
+  var items = candidats.filter(function(s){
+    if(!p && contexteTables) return s.type === "table";
+    if(!p && contexteColonnes) return s.type === "colonne" || s.type === "fonction";
+    return !p || s.nom.toLowerCase().indexOf(p) !== -1;
+  }).map(function(s, i){ return {s:s, i:i}; }).sort(function(x,y){
+    var a = x.s, b = y.s;
+    var pa = a.nom.toLowerCase().indexOf(p) === 0 ? 0 : 1;
+    var pb = b.nom.toLowerCase().indexOf(p) === 0 ? 0 : 1;
+    if(pa !== pb) return pa - pb;
+    if(priorite[a.type] !== priorite[b.type]) return priorite[a.type] - priorite[b.type];
+    if(!p){
+      var oa = ordreForce.indexOf(a.nom), ob = ordreForce.indexOf(b.nom);
+      if(oa !== -1 || ob !== -1) return (oa === -1 ? 99 : oa) - (ob === -1 ? 99 : ob);
+      return x.i - y.i; /* ordre du schéma pour les colonnes */
+    }
+    if(a.nom.length !== b.nom.length) return a.nom.length - b.nom.length;
+    return a.nom < b.nom ? -1 : 1;
+  }).map(function(x){ return x.s; }).slice(0, 8);
+  return items.length ? {debut:texteAvant.length - partiel.length, partiel:partiel, items:items} : null;
+}
+
+var editeur = document.getElementById("requete");
+var boiteSuggestions = document.getElementById("suggestions");
+var suggestionsActives = true;
+var etatSuggestions = null; /* {debut, partiel, items, index} */
+
+function fermerSuggestions(){
+  etatSuggestions = null;
+  boiteSuggestions.hidden = true;
+  boiteSuggestions.innerHTML = "";
+  editeur.setAttribute("aria-expanded", "false");
+  editeur.removeAttribute("aria-activedescendant");
+}
+function positionnerSuggestions(){
+  /* Miroir invisible pour mesurer la position du curseur dans le textarea */
+  var style = window.getComputedStyle(editeur);
+  var miroir = document.createElement("div");
+  ["fontFamily","fontSize","fontWeight","lineHeight","letterSpacing","paddingTop",
+   "paddingRight","paddingBottom","paddingLeft"].forEach(function(prop){
+    miroir.style[prop] = style[prop];
+  });
+  miroir.style.position = "absolute";
+  miroir.style.visibility = "hidden";
+  miroir.style.whiteSpace = "pre-wrap";
+  miroir.style.wordBreak = "break-word";
+  miroir.style.width = editeur.clientWidth + "px";
+  miroir.textContent = editeur.value.slice(0, editeur.selectionStart);
+  var marqueur = document.createElement("span");
+  marqueur.textContent = "​";
+  miroir.appendChild(marqueur);
+  editeur.parentNode.appendChild(miroir);
+  var x = marqueur.offsetLeft - editeur.scrollLeft;
+  var y = marqueur.offsetTop - editeur.scrollTop;
+  var hauteurLigne = parseFloat(style.lineHeight) || 24;
+  editeur.parentNode.removeChild(miroir);
+
+  var largeurZone = editeur.parentNode.clientWidth;
+  var largeurBoite = Math.min(360, largeurZone);
+  boiteSuggestions.style.left = Math.max(0, Math.min(x, largeurZone - largeurBoite)) + "px";
+  var hauteurBoite = boiteSuggestions.offsetHeight;
+  var yEcran = editeur.getBoundingClientRect().top + y + hauteurLigne;
+  if(window.innerHeight - yEcran < hauteurBoite + 12 && y - hauteurBoite > 0){
+    boiteSuggestions.style.top = (y - hauteurBoite - 4) + "px"; /* au-dessus du curseur */
+  }else{
+    boiteSuggestions.style.top = (y + hauteurLigne + 4) + "px";
+  }
+}
+function afficherSuggestions(){
+  if(!suggestionsActives){ fermerSuggestions(); return; }
+  var curseur = editeur.selectionStart;
+  if(curseur !== editeur.selectionEnd){ fermerSuggestions(); return; }
+  var res = suggestionsPour(editeur.value.slice(0, curseur), false);
+  if(!res){ fermerSuggestions(); return; }
+  etatSuggestions = {debut:res.debut, partiel:res.partiel, items:res.items, index:0};
+  dessinerSuggestions();
+}
+function dessinerSuggestions(){
+  var partiel = etatSuggestions.partiel;
+  boiteSuggestions.innerHTML = etatSuggestions.items.map(function(s, i){
+    var debut = "", reste = s.nom;
+    if(partiel && s.nom.toLowerCase().indexOf(partiel.toLowerCase()) === 0){
+      debut = s.nom.slice(0, partiel.length);
+      reste = s.nom.slice(partiel.length);
+    }
+    return '<button type="button" role="option" id="suggestion-' + i + '"' +
+      ' aria-selected="' + (i === etatSuggestions.index) + '"' +
+      ' class="suggestion' + (i === etatSuggestions.index ? " actif" : "") + '"' +
+      ' data-index="' + i + '">' +
+      '<span class="nom">' + (debut ? '<span class="debut">' + echapper(debut) + "</span>" : "") +
+      echapper(reste) + (s.fonction ? "()" : "") + "</span>" +
+      '<span class="detail">' + echapper(s.detail) + "</span>" +
+      '<span class="type ' + echapper(s.type) + '">' + echapper(s.type) + "</span></button>";
+  }).join("") +
+  '<div class="suggestions-pied">↑ ↓ choisir · Entrée valider · Échap fermer</div>';
+  boiteSuggestions.hidden = false;
+  editeur.setAttribute("aria-expanded", "true");
+  editeur.setAttribute("aria-activedescendant", "suggestion-" + etatSuggestions.index);
+  positionnerSuggestions();
+}
+function accepterSuggestion(i){
+  if(!etatSuggestions) return;
+  var s = etatSuggestions.items[i];
+  if(!s) return;
+  var curseur = editeur.selectionStart;
+  var avant = editeur.value.slice(0, etatSuggestions.debut);
+  var apres = editeur.value.slice(curseur);
+  var insertion, positionCurseur;
+  if(s.fonction){
+    insertion = s.nom + "()";
+    positionCurseur = avant.length + s.nom.length + 1; /* entre les parenthèses */
+  }else{
+    insertion = s.nom;
+    if(!/^[ ,;)\n]/.test(apres)) insertion += " ";
+    positionCurseur = avant.length + insertion.length;
+  }
+  editeur.value = avant + insertion + apres;
+  editeur.focus();
+  editeur.setSelectionRange(positionCurseur, positionCurseur);
+  fermerSuggestions();
+  /* Enchaîner : après FROM clients, ou COUNT(, proposer la suite */
+  afficherSuggestions();
+}
+boiteSuggestions.addEventListener("mousedown", function(ev){
+  var b = ev.target.closest("[data-index]");
+  if(!b) return;
+  ev.preventDefault(); /* garder le focus dans l’éditeur */
+  accepterSuggestion(+b.dataset.index);
+});
+boiteSuggestions.addEventListener("mousemove", function(ev){
+  var b = ev.target.closest("[data-index]");
+  if(!b || !etatSuggestions) return;
+  var i = +b.dataset.index;
+  if(i !== etatSuggestions.index){ etatSuggestions.index = i; dessinerSuggestions(); }
+});
+editeur.addEventListener("input", afficherSuggestions);
+editeur.addEventListener("click", function(){ if(etatSuggestions) afficherSuggestions(); });
+editeur.addEventListener("blur", function(){ setTimeout(fermerSuggestions, 120); });
+editeur.addEventListener("keydown", function(ev){
+  if((ev.ctrlKey || ev.metaKey) && ev.code === "Space"){
+    ev.preventDefault();
+    if(!suggestionsActives) return;
+    var res = suggestionsPour(editeur.value.slice(0, editeur.selectionStart), true);
+    if(res){
+      etatSuggestions = {debut:res.debut, partiel:res.partiel, items:res.items, index:0};
+      dessinerSuggestions();
+    }
+    return;
+  }
+  if(!etatSuggestions || ev.ctrlKey || ev.metaKey) return; /* Ctrl + Entrée exécute */
+  if(ev.key === "ArrowDown" || ev.key === "ArrowUp"){
+    ev.preventDefault();
+    var n = etatSuggestions.items.length;
+    etatSuggestions.index = (etatSuggestions.index + (ev.key === "ArrowDown" ? 1 : -1) + n) % n;
+    dessinerSuggestions();
+  }else if(ev.key === "Enter" || ev.key === "Tab"){
+    ev.preventDefault();
+    accepterSuggestion(etatSuggestions.index);
+  }else if(ev.key === "Escape"){
+    ev.preventDefault();
+    fermerSuggestions();
+  }
+});
+var bascule = document.getElementById("bascule-suggestions");
+bascule.addEventListener("click", function(){
+  suggestionsActives = !suggestionsActives;
+  bascule.textContent = suggestionsActives ? "Suggestions : activées" : "Suggestions : désactivées";
+  bascule.setAttribute("aria-pressed", suggestionsActives ? "true" : "false");
+  if(!suggestionsActives) fermerSuggestions();
+  editeur.focus();
 });
 </script>
 </body>
