@@ -273,7 +273,7 @@ textarea#requete::placeholder{color:#7d9bb8}
 }
 
 /* ===== Espace de travail type site d'entraînement SQL =====
-   Gauche : énoncé + tables utiles visibles. Droite : code + résultat.
+   Gauche : énoncé + toutes les tables visibles. Droite : code + résultat.
    Mobile : énoncé, tables, éditeur, résultat (ordre du document). */
 .conteneur{max-width:1420px}
 .nav-interieur{max-width:1420px}
@@ -284,7 +284,7 @@ textarea#requete::placeholder{color:#7d9bb8}
 .colonne-code{padding:20px;min-width:0;display:grid;gap:16px;position:sticky;top:68px;max-height:calc(100vh - 82px);overflow-y:auto;scrollbar-gutter:stable}
 .colonne-enonce .consigne-exercice{margin-top:0;box-shadow:none}
 .colonne-enonce .ligne-progression{margin-top:20px;border-top:1px solid var(--bord);padding-top:16px}
-/* Tables utiles, visibles dans l'exercice */
+/* Toutes les tables, visibles dans l'exercice (utiles en premier) */
 .tables-exercice{margin-top:22px}
 .tables-exercice-entete{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tables-exercice-entete h3{margin-right:auto;font-size:1.25rem}
@@ -300,10 +300,12 @@ table.tableau-schema th,table.tableau-schema td{border:1px solid var(--bord);pad
 table.tableau-schema thead th{background:var(--fond);font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--doux)}
 table.tableau-schema td.col-nom{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent)}
 table.tableau-schema td.col-type{font-family:"IBM Plex Mono",monospace;font-size:.82rem;white-space:nowrap}
-.apercu-lignes{margin:0 16px 6px;border:1px solid var(--bord);border-radius:10px;overflow:hidden}
+.table-exercice.utile{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.table-exercice-entete .badge-utile{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;color:#fff;background:var(--vert);border-radius:999px;padding:2px 7px;vertical-align:2px}
+.apercu-lignes{margin:0 16px 6px;border:1px solid var(--bord);border-radius:10px;max-height:340px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 .apercu-lignes table.tableau-donnees{font-size:.8rem}
 .apercu-lignes table.tableau-donnees th,.apercu-lignes table.tableau-donnees td{padding:6px 8px}
-.apercu-lignes table.tableau-donnees thead th{position:static}
+.apercu-lignes table.tableau-donnees thead th{position:sticky;top:0;background:var(--surface2);z-index:1}
 .table-exercice-pied{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px 14px}
 .table-exercice-pied .etat{margin-right:auto}
 /* Panneaux code et résultat */
@@ -332,7 +334,7 @@ table.tableau-schema td.col-type{font-family:"IBM Plex Mono",monospace;font-size
   .niveau-bouton small,.niveau-compte{display:none}
   .panneau-code textarea#requete{min-height:210px}
   table.tableau-schema td.col-type{white-space:normal}
-  .apercu-lignes{border:none;border-radius:0;margin:0 10px 6px}
+  .apercu-lignes{border:none;border-radius:0;margin:0 10px 6px;max-height:420px}
 }
 @media print{nav,.actions,.barre-outils,.onglets,.suggestions{display:none}body{background:#fff}.colonne-code{position:static;max-height:none;overflow:visible}}
 </style>
@@ -353,7 +355,7 @@ table.tableau-schema td.col-type{font-family:"IBM Plex Mono",monospace;font-size
 <main class="conteneur">
 
 <section class="panneau-onglet" id="panneau-exercices" role="tabpanel" aria-labelledby="onglet-exercices">
-  <p class="intro-courte">Comme sur les sites d’entraînement SQL : <strong>l’énoncé et les tables utiles d’un côté, ton code et le résultat de l’autre</strong> — tout est visible sans changer d’onglet. Les suggestions apparaissent pendant que tu tapes : <code>sel</code> propose <code>SELECT</code>, <code>cli</code> propose la table <code>clients</code>, <code>clients.</code> propose ses colonnes. <span id="comptes-exercices">chargement des compteurs…</span>.</p>
+  <p class="intro-courte">Comme sur les sites d’entraînement SQL : <strong>l’énoncé et toutes les tables d’un côté, ton code et le résultat de l’autre</strong> — tout est visible sans changer d’onglet. Les suggestions apparaissent pendant que tu tapes : <code>sel</code> propose <code>SELECT</code>, <code>cli</code> propose la table <code>clients</code>, <code>clients.</code> propose ses colonnes. <span id="comptes-exercices">chargement des compteurs…</span>.</p>
 
   <div class="atelier" id="exercices">
     <div class="atelier-barre">
@@ -412,7 +414,7 @@ table.tableau-schema td.col-type{font-family:"IBM Plex Mono",monospace;font-size
         <p class="colonnes-attendues" id="exercice-colonnes"></p>
         <p class="contrainte-technique" id="exercice-contrainte"></p>
         <p class="etat" id="exercice-essais"></p>
-        <p class="suite-etapes"><b>2.</b> Regarde les tables utiles juste en dessous, <b>3.</b> écris ta requête dans l’éditeur, <b>4.</b> clique sur « Exécuter et vérifier » : le verdict s’affiche dans le panneau Résultat.</p>
+        <p class="suite-etapes"><b>2.</b> Regarde toutes les tables juste en dessous (celles de l’exercice sont en premier), <b>3.</b> écris ta requête dans l’éditeur, <b>4.</b> clique sur « Exécuter et vérifier » : le verdict s’affiche dans le panneau Résultat.</p>
         <div class="aides-exercice">
           <details id="details-indice">
             <summary>Un indice</summary>
@@ -427,11 +429,10 @@ table.tableau-schema td.col-type{font-family:"IBM Plex Mono",monospace;font-size
 
       <section class="tables-exercice" aria-labelledby="titre-tables-exercice">
         <div class="tables-exercice-entete">
-          <h3 id="titre-tables-exercice">Tables utiles</h3>
+          <h3 id="titre-tables-exercice">Toutes les tables</h3>
           <span class="etat" id="tables-exercice-compte"></span>
-          <button type="button" class="bouton petit" id="bouton-voir-tables">Toutes les tables</button>
         </div>
-        <p class="tables-exercice-intro">Le schéma de chaque table de cet exercice — colonnes et types — avec un aperçu de ses premières lignes. Pas besoin de changer d’onglet pour coder.</p>
+        <p class="tables-exercice-intro">Les 5 tables de la base sont ici, en entier : le schéma — colonnes et types — et toutes leurs lignes, à faire défiler dans chaque tableau. Celles de cet exercice sont en premier, marquées « utile ici ». Pas besoin de changer d’onglet pour coder.</p>
         <div id="tables-exercice-liste" aria-live="polite"></div>
       </section>
 
@@ -2362,21 +2363,28 @@ function codeUtile(sql){
 }
 
 
-/* Tables utiles visibles directement dans l'exercice (schéma + aperçu),
-   comme sur les sites d'entraînement SQL : pas besoin d'ouvrir l'onglet Tables. */
+/* Toutes les tables visibles directement dans l'exercice : schéma et
+   toutes les lignes, avec un défilement interne à chaque tableau.
+   Celles de l'exercice en premier (badge « utile ici »), puis les autres.
+   Aucun clic et aucun changement d'onglet pour consulter les données. */
 function afficherTablesExercice(){
   var zone = document.getElementById("tables-exercice-liste");
   if(!zone) return;
-  var noms = exerciceActuel ? exerciceActuel.tables : [];
+  var utiles = exerciceActuel ? exerciceActuel.tables : [];
+  var ordonnees = utiles.map(function(nom){
+      return TABLES.filter(function(x){ return x.nom === nom; })[0];
+    }).filter(Boolean).concat(TABLES.filter(function(t){
+      return utiles.indexOf(t.nom) === -1;
+    }));
   var compte = document.getElementById("tables-exercice-compte");
-  if(compte) compte.textContent = noms.length + " table" + (noms.length>1?"s":"") +
-    " pour cet exercice";
-  zone.innerHTML = noms.map(function(nom){
-    var t = TABLES.filter(function(x){ return x.nom === nom; })[0];
-    if(!t) return "";
+  if(compte) compte.textContent = ordonnees.length + " tables · " +
+    utiles.length + " utile" + (utiles.length>1?"s":"") + " pour cet exercice";
+  zone.innerHTML = ordonnees.map(function(t){
+    var utile = utiles.indexOf(t.nom) !== -1;
     var nb = lignesParTable[t.nom];
-    var html = '<article class="table-exercice">' +
+    var html = '<article class="table-exercice' + (utile ? " utile" : "") + '">' +
       '<div class="table-exercice-entete"><h4>' + echapper(t.nom) + '</h4>' +
+      (utile ? '<span class="badge-utile">utile ici</span>' : '') +
       '<span class="etat">' + t.colonnes.length + ' colonnes' +
       (nb !== undefined ? ' · ' + nb + ' lignes' : '') + '</span></div>' +
       '<p class="table-exercice-desc">' + echapper(t.description) + '</p>' +
@@ -2387,12 +2395,14 @@ function afficherTablesExercice(){
           '<td class="col-type">' + echapper(c.type) + '</td>' +
           '<td>' + echapper(c.role) + '</td></tr>';
       }).join("") + '</tbody></table>' +
-      '<h5>Aperçu des données</h5>';
+      '<h5>Toutes les lignes' + (nb !== undefined ? ' (' + nb + ')' : '') + '</h5>';
+    var lignesAffichees = false;
     if(baseReference){
       try{
         var res = executerSur(baseReference,
-          "SELECT * FROM " + t.nom + " ORDER BY id LIMIT 5;");
-        html += '<div class="apercu-lignes"><table class="tableau-donnees"><thead><tr>' +
+          "SELECT * FROM " + t.nom + " ORDER BY id;");
+        html += '<div class="apercu-lignes" tabindex="0" aria-label="Toutes les lignes de la table ' +
+          echapper(t.nom) + '"><table class="tableau-donnees"><thead><tr>' +
           res.columns.map(function(c){ return "<th>"+echapper(c)+"</th>"; }).join("") +
           "</tr></thead><tbody>" +
           res.values.map(function(ligne){
@@ -2400,29 +2410,26 @@ function afficherTablesExercice(){
               return '<td data-label="'+echapper(res.columns[i])+'">'+valeurHtml(v)+"</td>";
             }).join("") + "</tr>";
           }).join("") + "</tbody></table></div>";
+        lignesAffichees = true;
       }catch(e){
-        html += '<p style="padding:0 16px;color:var(--doux)">Aperçu indisponible : ' +
+        html += '<p style="padding:0 16px;color:var(--doux)">Lignes indisponibles : ' +
           echapper(traduireErreur(e)) + '</p>';
       }
     }else{
       html += '<p style="padding:0 16px;color:var(--doux)">Le schéma est visible ci-dessus ; ' +
-        'les lignes arrivent avec le moteur SQL.</p>';
+        'toutes les lignes arrivent avec le moteur SQL.</p>';
     }
-    html += '<div class="table-exercice-pied"><span class="etat">' +
-      (nb !== undefined
-        ? 'Aperçu : 5 premières lignes sur ' + nb + '.'
-        : 'Aperçu des 5 premières lignes.') +
-      '</span><button type="button" class="bouton petit" data-voir-table="' +
-      echapper(t.nom) + '">Voir toutes les lignes</button></div></article>';
+    if(lignesAffichees){
+      html += '<div class="table-exercice-pied"><span class="etat">' +
+        (nb !== undefined
+          ? 'Les ' + nb + ' lignes sont affichées ci-dessus : fais défiler le tableau pour toutes les voir.'
+          : 'Toutes les lignes sont affichées ci-dessus : fais défiler le tableau pour toutes les voir.') +
+        '</span></div>';
+    }
+    html += '</article>';
     return html;
   }).join("");
 }
-document.getElementById("tables-exercice-liste").addEventListener("click",function(ev){
-  var b = ev.target.closest("[data-voir-table]"); if(!b) return;
-  tableAffichee = b.dataset.voirTable;
-  afficherApercuTable();
-  activerOnglet("tables");
-});
 
 /* ============ Visualisation des tables (onglet Tables, détail complet) ============ */
 function afficherOngletsTables(){
@@ -2574,7 +2581,7 @@ function chargerExercice(niveau, numero, montrer){
   afficherApercuTable();
   brancherCopies();
   message("info",
-    "Relis l’énoncé, regarde les tables utiles affichées juste en dessous, écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier » pour obtenir immédiatement le verdict.",
+    "Relis l’énoncé, regarde toutes les tables affichées juste en dessous (celles de l’exercice en premier), écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier » pour obtenir immédiatement le verdict.",
     "À toi de jouer");
   sauvegarderProgression(); /* niveau et exercice en cours, pour reprendre plus tard */
   if(montrer) montrerEnonce();
@@ -2739,7 +2746,7 @@ function verifierReponse(){
   if(!codeUtile(sql)){
     zoneResultat.innerHTML = "";
     message("erreur",
-      "Tu n’as pas encore écrit de requête SQL. Regarde les tables utiles, écris tout ton code, puis exécute-le à nouveau. Indice : " +
+      "Tu n’as pas encore écrit de requête SQL. Regarde toutes les tables affichées sous l’énoncé, écris tout ton code, puis exécute-le à nouveau. Indice : " +
       exerciceActuel.indice,
       "✗ Incorrect");
     return;
@@ -2836,7 +2843,7 @@ if(typeof initSqlJs==="function"){
       "L’exercice " + NIVEAUX[niveauActuel].libelle.toLowerCase() + " n° " +
       formaterNombre(exerciceActuel.numero) +
       (repriseProgression ? " — repris là où tu t’étais arrêté, progression restaurée —" : "") +
-      " est prêt : lis d’abord son énoncé, regarde les tables utiles affichées juste en dessous, écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier ».",
+      " est prêt : lis d’abord son énoncé, regarde toutes les tables affichées juste en dessous (celles de l’exercice en premier), écris toute ta requête dans l’éditeur vide, puis clique sur « Exécuter et vérifier ».",
       "À toi de jouer");
   })
   .catch(function(){
@@ -2943,9 +2950,6 @@ function activerOnglet(nom, defiler){
 }
 Array.prototype.forEach.call(document.querySelectorAll(".onglet-principal"), function(b){
   b.addEventListener("click", function(){ activerOnglet(b.dataset.onglet); });
-});
-document.getElementById("bouton-voir-tables").addEventListener("click", function(){
-  activerOnglet("tables");
 });
 document.getElementById("bouton-retour-exercice").addEventListener("click", function(){
   activerOnglet("exercices", false);
