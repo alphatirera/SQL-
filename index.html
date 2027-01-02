@@ -180,7 +180,7 @@ footer{margin-top:70px;border-top:1px solid var(--bord);padding:34px 0 calc(34px
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progression div{transition:none}.consigne-exercice.nouvel-exercice{animation:none}}
 
-/* Onglets principaux : Exercices / Tables / Aide */
+/* Onglets principaux : Exercices / Schémas / Tables / Aide */
 .onglets-principaux{display:flex;gap:6px;background:var(--surface2);border:1px solid var(--bord);border-radius:999px;padding:4px}
 .onglet-principal{min-height:44px;padding:9px 22px;border:none;border-radius:999px;background:transparent;color:var(--texte);font:inherit;font-weight:800;cursor:pointer}
 .onglet-principal:hover{background:var(--surface)}
@@ -325,6 +325,85 @@ footer{margin-top:44px}
   .tableau-dialectes td{border:none;border-bottom:1px solid var(--bord);padding:6px 2px}
   .tableau-dialectes td:last-child{border-bottom:none}
 }
+
+/* ===== Page Schémas : liaisons entre tables + méthode ===== */
+.schema-selecteur{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.schema-chip{min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--bord);
+background:var(--surface);color:var(--texte);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.schema-chip:hover{border-color:var(--accent)}
+.schema-chip.actif{background:var(--accent);border-color:var(--accent);color:#fff}
+.schema-chip span{opacity:.75;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600}
+.schema-legende{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--doux);font-size:.9rem;margin:10px 0 0}
+.badge-cle{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:700;
+border-radius:999px;padding:1px 7px;vertical-align:2px;white-space:nowrap}
+.badge-cle.pk{background:var(--accent);color:#fff}
+.badge-cle.fk{border:1px solid var(--accent);color:var(--accent)}
+.badge-cle.socle{border:1px dashed var(--doux);color:var(--doux)}
+.schema-entete{margin-top:22px}
+.schema-entete h3{font-size:1.45rem}
+.schema-entete p{color:var(--doux);max-width:920px}
+.schema-diagramme{position:relative;margin-top:16px}
+.schema-lignes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.schema-lignes line{stroke:var(--doux);stroke-width:1.4;opacity:.5}
+.schema-lignes line.surligne{stroke:var(--accent);stroke-width:2.6;opacity:1}
+.schema-lignes line.estompe{opacity:.12}
+.schema-grille{position:relative;z-index:1;display:grid;gap:18px;
+grid-template-columns:repeat(auto-fill,minmax(min(272px,100%),1fr))}
+.schema-table{background:var(--surface);border:1px solid var(--bord);border-radius:14px;
+padding:14px 16px;cursor:pointer;min-width:0}
+.schema-table:hover{border-color:var(--accent)}
+.schema-table:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.schema-table.socle{border-style:dashed;background:var(--surface2)}
+.schema-table.selectionnee{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.schema-table.voisine{border-color:var(--accent)}
+.schema-table.estompee{opacity:.38}
+.schema-table h4{font-family:"IBM Plex Mono",monospace;font-size:1.02rem;margin:0;overflow-wrap:anywhere}
+.schema-table .schema-desc{color:var(--doux);font-size:.88rem;margin:5px 0 10px}
+.schema-table ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.schema-table li{font-family:"IBM Plex Mono",monospace;font-size:.82rem;overflow-wrap:anywhere}
+.schema-table li .type{color:var(--doux);font-size:.74rem}
+.schema-table li .vers{color:var(--accent);font-weight:600}
+.schema-liaisons{margin-top:22px;background:var(--surface);border:1px solid var(--bord);
+border-radius:14px;padding:18px 20px}
+.schema-liaisons h4{font-size:1.1rem;margin:0 0 6px}
+.schema-liaisons>p{color:var(--doux);margin-top:0}
+.liaison-ligne{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;
+padding:9px 0;border-top:1px solid var(--bord)}
+.liaison-ligne code{font-weight:600;overflow-wrap:anywhere}
+.liaison-ligne .lecture{color:var(--doux);font-size:.92rem}
+.liaison-ligne .jointure{flex:1 1 100%;color:var(--doux);font-size:.88rem}
+.schema-notes{margin-top:14px;color:var(--doux)}
+.schema-notes strong{color:var(--texte)}
+/* Guide de méthode */
+.guide{margin-top:54px}
+.guide>h2{max-width:920px}
+.guide-section{margin-top:34px;max-width:980px}
+.guide-section h3{font-size:1.35rem;margin-bottom:6px}
+.guide-section h4{font-size:1.05rem;margin:20px 0 4px}
+.guide-section p,.guide-section li{color:var(--texte)}
+.guide-section .signal{background:var(--surface2);border-radius:10px;padding:12px 16px}
+.guide-section .signal strong{color:var(--accent)}
+pre.code-exemple{background:var(--code-fond);color:var(--code-texte);border-radius:12px;
+padding:16px 18px;font-size:.88rem;line-height:1.55;margin:12px 0}
+pre.code-exemple code{font-family:"IBM Plex Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.tableau-guide{width:100%;border-collapse:collapse;font-size:.93rem;margin:14px 0;background:var(--surface)}
+.tableau-guide th,.tableau-guide td{border:1px solid var(--bord);padding:9px 11px;text-align:left;vertical-align:top}
+.tableau-guide thead th{background:var(--surface2)}
+.tableau-guide td code{font-weight:600;overflow-wrap:anywhere}
+.piege{border:1px solid var(--bord);border-radius:12px;padding:13px 16px;background:var(--surface);margin:12px 0}
+.piege strong:first-child{color:var(--rouge)}
+@media (max-width:760px){
+  .onglet-principal{padding:9px 4px;font-size:.92rem}
+  .schema-lignes{display:none}
+  .schema-grille{gap:12px}
+  .schema-liaisons{padding:16px}
+  pre.code-exemple{font-size:.8rem;padding:13px 14px}
+  .tableau-guide,.tableau-guide tbody,.tableau-guide tr,.tableau-guide td{display:block;width:100%}
+  .tableau-guide thead{display:none}
+  .tableau-guide tr{border:1px solid var(--bord);border-radius:10px;padding:8px 10px;margin-bottom:10px;background:var(--surface)}
+  .tableau-guide td{border:none;border-bottom:1px solid var(--bord);padding:6px 2px}
+  .tableau-guide td:last-child{border-bottom:none}
+}
 </style>
 </head>
 <body>
@@ -333,6 +412,7 @@ footer{margin-top:44px}
     <span class="marque">SQL<span>.</span>atelier</span>
     <div class="onglets-principaux" role="tablist" aria-label="Sections du site">
       <button type="button" class="onglet-principal actif" role="tab" id="onglet-exercices" data-onglet="exercices" aria-controls="panneau-exercices" aria-selected="true">Exercices</button>
+      <button type="button" class="onglet-principal" role="tab" id="onglet-schemas" data-onglet="schemas" aria-controls="panneau-schemas" aria-selected="false">Schémas</button>
       <button type="button" class="onglet-principal" role="tab" id="onglet-tables" data-onglet="tables" aria-controls="panneau-tables" aria-selected="false">Tables</button>
       <button type="button" class="onglet-principal" role="tab" id="onglet-aide" data-onglet="aide" aria-controls="panneau-aide" aria-selected="false">Aide</button>
     </div>
@@ -433,9 +513,264 @@ footer{margin-top:44px}
   </div>
 </section>
 
+<section class="panneau-onglet" id="panneau-schemas" role="tabpanel" aria-labelledby="onglet-schemas" hidden>
+  <div class="barre-retour">
+    <h2>Schémas de liaison</h2>
+    <button type="button" class="bouton principal" id="bouton-retour-exercice-2">← Retour à l’exercice</button>
+  </div>
+  <p class="intro-courte">Chaque base de l’atelier, ses tables et les clés qui les relient. Choisis une base, puis clique une table pour isoler ses liaisons directes. La flèche se lit toujours dans le même sens : <strong>la table qui porte la clé étrangère pointe vers la table référencée</strong> — plusieurs lignes d’un côté, une seule de l’autre.</p>
+  <p class="intro-courte">Dans cet atelier, les univers partagent un socle commun (<code>clients</code>, <code>produits</code>, <code>magasins</code>, <code>employes</code>) : quand une base s’appuie dessus, ces tables apparaissent en pointillés avec la mention « socle partagé ». Chez Oracle ou Snowflake, chaque schéma d’origine est autonome ; ici, l’adaptation en français les a fusionnés dans une seule base pour pouvoir croiser les cas.</p>
+
+  <div class="schema-selecteur" id="schema-selecteur" role="group" aria-label="Choisir une base à afficher"></div>
+  <p class="schema-legende">
+    <span><span class="badge-cle pk">PK</span> clé primaire : identifie une ligne</span>
+    <span><span class="badge-cle fk">FK</span> clé étrangère : pointe vers une autre table</span>
+    <span><span class="badge-cle socle">socle partagé</span> table d’une autre base, réutilisée ici</span>
+    <span>Clique une table pour surligner ses voisines, reclique pour tout réafficher.</span>
+  </p>
+  <div id="schema-contenu" aria-live="polite"></div>
+
+  <div class="guide">
+    <h2>Choisir le bon outil : jointure, sous-requête, CTE, fonction fenêtre</h2>
+    <p class="intro-courte">Tu sais déjà écrire ces quatre formes. La vraie compétence professionnelle, c’est de reconnaître, dès la lecture de l’énoncé, laquelle répond à la question — et laquelle produira des doublons, un double comptage ou un résultat silencieusement faux. Tous les exemples ci-dessous tournent sur les tables de cet atelier : copie-les dans l’éditeur d’un cas pour les exécuter.</p>
+
+    <div class="guide-section">
+      <h3>Le réflexe de départ : quatre questions</h3>
+      <table class="tableau-guide">
+        <thead><tr><th>Question à te poser</th><th>Si la réponse est…</th><th>Outil</th></tr></thead>
+        <tbody>
+          <tr><td>Le résultat doit-il garder <strong>chaque ligne</strong>, avec un calcul à côté, ou <strong>réduire</strong> à une ligne par groupe ?</td><td>Chaque ligne + calcul du groupe à côté → fenêtre. Une ligne par groupe → <code>GROUP BY</code>.</td><td><code>OVER (PARTITION BY …)</code> ou <code>GROUP BY</code></td></tr>
+          <tr><td>As-tu besoin des <strong>colonnes</strong> de l’autre table, ou seulement de savoir si une ligne correspondante <strong>existe</strong> ?</td><td>Colonnes → jointure. Existence seule → <code>EXISTS</code> / <code>IN</code>, sans risque de doublons.</td><td><code>JOIN</code> ou sous-requête</td></tr>
+          <tr><td>Le filtre dépend-il d’un <strong>résultat calculé</strong> (moyenne, total, rang) plutôt que d’une valeur brute ?</td><td>Oui → le calcul doit se faire avant le filtre : sous-requête, CTE ou <code>HAVING</code> selon le cas.</td><td>Sous-requête / CTE / <code>HAVING</code></td></tr>
+          <tr><td>Le raisonnement se fait-il en <strong>étapes</strong> que tu veux nommer, relire ou réutiliser ?</td><td>Oui → CTE. Une seule étape courte et locale → sous-requête dans le <code>FROM</code> suffit.</td><td><code>WITH … AS (…)</code></td></tr>
+        </tbody>
+      </table>
+      <p>Ensuite, un seul modèle mental explique presque tous les pièges : <strong>l’ordre d’exécution logique</strong>. SQL ne s’exécute pas dans l’ordre où tu l’écris.</p>
+      <table class="tableau-guide">
+        <thead><tr><th>Étape</th><th>Ce qui se passe</th><th>Conséquence pratique</th></tr></thead>
+        <tbody>
+          <tr><td><code>FROM</code> / <code>JOIN … ON</code></td><td>Les tables sont assemblées, les lignes multipliées selon les cardinalités.</td><td>C’est ici que naissent les doublons et les doubles comptages.</td></tr>
+          <tr><td><code>WHERE</code></td><td>Filtrage ligne par ligne, avant tout regroupement.</td><td>Impossible d’y tester un agrégat ou une fonction fenêtre : ils n’existent pas encore.</td></tr>
+          <tr><td><code>GROUP BY</code></td><td>Les lignes sont réduites : une ligne par groupe.</td><td>Le détail individuel disparaît ; tout ce qui n’est ni groupé ni agrégé est interdit.</td></tr>
+          <tr><td><code>HAVING</code></td><td>Filtrage des groupes, après agrégation.</td><td>C’est le <code>WHERE</code> des agrégats : « les clients dont le CA dépasse… ».</td></tr>
+          <tr><td>Fonctions fenêtre</td><td>Calculées sur les lignes restantes, <strong>sans les réduire</strong>.</td><td>Pour filtrer sur un rang, il faut une requête externe : CTE ou sous-requête.</td></tr>
+          <tr><td><code>SELECT</code> / <code>DISTINCT</code></td><td>Choix des colonnes, alias, dédoublonnage éventuel.</td><td>Un alias créé ici n’est pas utilisable dans le <code>WHERE</code> de la même requête.</td></tr>
+          <tr><td><code>ORDER BY</code> / <code>LIMIT</code></td><td>Tri final, puis troncature.</td><td>Sans <code>ORDER BY</code> déterministe, « les 10 premiers » ne veut rien dire.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="guide-section">
+      <h3>1. Jointure ou sous-requête : colonnes contre existence</h3>
+      <p class="signal"><strong>Signal dans l’énoncé :</strong> « les clients qui n’ont jamais… », « les produits sans… », « au moins une fois » → existence. « Le nom du client de chaque commande » → colonnes de l’autre table.</p>
+      <p>Une jointure <code>1 → N</code> <strong>multiplie les lignes</strong> : un client joint à ses 3 commandes produit 3 lignes. C’est correct si tu veux le détail, faux si tu comptes ensuite les clients avec <code>COUNT(*)</code> — il faut <code>COUNT(DISTINCT c.id)</code>. À l’inverse, <code>EXISTS</code> teste l’existence sans jamais multiplier : c’est l’outil des questions « qui a / qui n’a pas ».</p>
+      <pre class="code-exemple"><code>-- Clients sans aucune commande livrée : existence, donc NOT EXISTS
+SELECT c.nom
+FROM clients c
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM commandes co
+  WHERE co.client_id = c.id
+    AND co.statut = 'livrée'
+);</code></pre>
+      <div class="piege"><strong>Piège — <code>NOT IN</code> et les NULL.</strong> <code>WHERE id NOT IN (SELECT manager_id FROM employes)</code> ne renvoie <em>aucune</em> ligne : <code>manager_id</code> contient des NULL, la comparaison devient inconnue pour tout le monde. Dès que la colonne de la sous-requête peut être NULL, <code>NOT EXISTS</code> est la forme sûre. Même vigilance avec l’anti-jointure <code>LEFT JOIN … WHERE … IS NULL</code>, qui reste correcte mais exige de tester une colonne non nullable de la table de droite, typiquement sa clé primaire.</div>
+      <p><code>IN (SELECT …)</code> reste lisible quand la liste est courte et sans NULL, et <code>EXISTS</code> est préférable dès que la condition corrèle les deux tables (une colonne de l’extérieur dans la sous-requête), comme ci-dessus. Retiens la règle : <strong>colonnes à afficher → JOIN ; simple test d’existence → EXISTS</strong>.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>2. Sous-requête scalaire : comparer à une valeur calculée</h3>
+      <p class="signal"><strong>Signal :</strong> « plus cher que la moyenne », « au-dessus du salaire moyen de son département », « le maximum de… » → une valeur de référence calculée, puis une comparaison.</p>
+      <pre class="code-exemple"><code>-- Référence globale : une seule valeur pour toute la requête
+SELECT nom, prix
+FROM produits
+WHERE prix &gt; (SELECT AVG(prix) FROM produits)
+ORDER BY prix DESC;
+
+-- Référence par groupe : sous-requête corrélée, relue pour chaque employé
+SELECT e.nom, e.departement, e.salaire
+FROM employes e
+WHERE e.salaire &gt; (
+  SELECT AVG(e2.salaire)
+  FROM employes e2
+  WHERE e2.departement = e.departement
+);</code></pre>
+      <p>La version corrélée dit exactement « par rapport à son département », mais elle conceptuellement réévalue la moyenne à chaque ligne. L’équivalent professionnel moderne : pré-calculer la moyenne par département dans une CTE, puis joindre — ou utiliser une fonction fenêtre, qui garde chaque employé et affiche la moyenne à côté (section 5). Choisis la corrélée quand la condition est vraiment ligne à ligne et ponctuelle ; la CTE ou la fenêtre dès que tu dois aussi <em>afficher</em> la valeur de référence.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>3. Agréger avant de joindre : le double comptage</h3>
+      <p class="signal"><strong>Signal :</strong> deux totaux issus de deux tables différentes rattachées à la même table parente — CA des commandes <em>et</em> total des factures par client.</p>
+      <p>C’est l’erreur la plus coûteuse en entreprise. Joindre <code>clients → commandes → lignes_commande</code> <strong>et</strong> <code>clients → factures_clients</code> dans la même requête crée un produit croisé partiel : chaque ligne de commande est répétée autant de fois qu’il y a de factures, et réciproquement. Les deux <code>SUM</code> sont gonflés, sans aucun message d’erreur. Sur les données de l’atelier, Sahel Distribution afficherait un CA de 24 286 € au lieu de 12 143 €.</p>
+      <pre class="code-exemple"><code>-- Chaque total est agrégé séparément, au grain du client, AVANT la jointure
+WITH ca AS (
+  SELECT co.client_id, SUM(l.quantite * l.prix_unitaire) AS ca
+  FROM commandes co
+  JOIN lignes_commande l ON l.commande_id = co.id
+  WHERE co.statut = 'livrée'
+  GROUP BY co.client_id
+),
+factures AS (
+  SELECT client_id, SUM(montant) AS total_facture
+  FROM factures_clients
+  GROUP BY client_id
+)
+SELECT c.nom, ca.ca, factures.total_facture
+FROM clients c
+JOIN ca       ON ca.client_id = c.id
+JOIN factures ON factures.client_id = c.id
+ORDER BY ca.ca DESC;</code></pre>
+      <p>La règle générale : <strong>avant de joindre deux branches <code>1 → N</code>, ramène chacune au grain commun</strong> (ici, une ligne par client). Une sous-requête dans le <code>FROM</code> fait la même chose ; la CTE gagne dès qu’il y a deux branches ou plus, parce que chaque étape porte un nom métier.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>4. CTE : nommer les étapes, y compris les hiérarchies</h3>
+      <p class="signal"><strong>Signal :</strong> « d’abord calculer…, puis ne garder que… », un résultat intermédiaire réutilisé deux fois, ou une structure en arbre (manager, catégorie parente).</p>
+      <p>Une CTE (<code>WITH nom AS (…)</code>) ne change pas ce que SQL peut exprimer par rapport aux sous-requêtes imbriquées ; elle change la <strong>lisibilité et la maintenance</strong> : chaque étape se lit, se teste et se corrige isolément. En revue de code, c’est presque toujours la forme attendue dès que la requête dépasse deux niveaux d’imbrication. Sa forme récursive est en revanche irremplaçable pour parcourir une hiérarchie de profondeur inconnue :</p>
+      <pre class="code-exemple"><code>-- Hiérarchie des employés : employes.manager_id pointe vers employes.id
+WITH RECURSIVE hierarchie AS (
+  SELECT id, nom, manager_id, 1 AS niveau
+  FROM employes
+  WHERE manager_id IS NULL          -- les racines
+  UNION ALL
+  SELECT e.id, e.nom, e.manager_id, h.niveau + 1
+  FROM employes e
+  JOIN hierarchie h ON e.manager_id = h.id
+)
+SELECT niveau, nom
+FROM hierarchie
+ORDER BY niveau, nom;</code></pre>
+      <p>Même motif pour <code>oe_categories.parent_id</code> et <code>employes_musique.manager_id</code>. Chez Oracle, l’équivalent historique est <code>CONNECT BY</code> ; Snowflake et SQLite acceptent la forme <code>WITH RECURSIVE</code> ci-dessus.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>5. Fonctions fenêtre : calculer sans réduire</h3>
+      <p class="signal"><strong>Signal :</strong> « pour chaque ligne, afficher aussi… », « le rang de chacun dans son groupe », « par rapport au mois précédent », « cumul », « part du total » → les lignes restent, le calcul s’ajoute à côté.</p>
+      <p>C’est la différence fondamentale avec <code>GROUP BY</code> : <code>GROUP BY departement</code> te donne une ligne par département et perd les employés ; <code>AVG(salaire) OVER (PARTITION BY departement)</code> garde les 10 employés et répète la moyenne de leur département sur chaque ligne.</p>
+      <pre class="code-exemple"><code>SELECT nom, departement, salaire,
+       AVG(salaire) OVER (PARTITION BY departement) AS moyenne_departement,
+       salaire - AVG(salaire) OVER (PARTITION BY departement) AS ecart
+FROM employes
+ORDER BY departement, salaire DESC;</code></pre>
+      <h4>Anatomie de <code>OVER</code></h4>
+      <table class="tableau-guide">
+        <thead><tr><th>Morceau</th><th>Rôle</th><th>Exemple</th></tr></thead>
+        <tbody>
+          <tr><td><code>PARTITION BY</code></td><td>Découpe en groupes indépendants, comme un <code>GROUP BY</code> qui ne réduirait pas. Absent = toute la table est un seul groupe.</td><td><code>SUM(ca) OVER ()</code> : total général, pour une part en %.</td></tr>
+          <tr><td><code>ORDER BY</code> dans <code>OVER</code></td><td>Ordonne les lignes <em>dans</em> chaque groupe : indispensable pour classer, cumuler, comparer au précédent.</td><td><code>ROW_NUMBER() OVER (PARTITION BY departement ORDER BY salaire DESC)</code></td></tr>
+          <tr><td>Cadre (<code>ROWS BETWEEN …</code>)</td><td>Limite les lignes prises en compte autour de la ligne courante : cumul, moyenne mobile.</td><td><code>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW</code> : moyenne des 3 derniers mois.</td></tr>
+        </tbody>
+      </table>
+      <div class="piege"><strong>Piège — le cadre par défaut.</strong> Avec un <code>ORDER BY</code> dans <code>OVER</code> et sans cadre explicite, le cadre est <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> : les lignes <em>ex æquo</em> sur la clé de tri (même date, par exemple) reçoivent le même cumul. Pour un solde bancaire ligne à ligne, écris explicitement <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> et un tri déterministe (<code>ORDER BY date_transaction, id</code>). Même famille de piège : <code>LAST_VALUE</code> sans cadre complet ne renvoie presque jamais ce qu’on attend.</div>
+    </div>
+
+    <div class="guide-section">
+      <h3>6. Classer et prendre le top-N par groupe</h3>
+      <p>Trois fonctions, trois réponses aux ex æquo. Pour des valeurs 100, 100, 90 :</p>
+      <table class="tableau-guide">
+        <thead><tr><th>Fonction</th><th>Rangs obtenus</th><th>À utiliser quand…</th></tr></thead>
+        <tbody>
+          <tr><td><code>ROW_NUMBER()</code></td><td>1, 2, 3</td><td>Il faut exactement N lignes par groupe, ex æquo départagés par un critère secondaire que tu dois expliciter dans le tri.</td></tr>
+          <tr><td><code>RANK()</code></td><td>1, 1, 3</td><td>Un classement sportif : les ex æquo partagent le rang et le rang suivant saute.</td></tr>
+          <tr><td><code>DENSE_RANK()</code></td><td>1, 1, 2</td><td>« Les 3 meilleurs niveaux de salaire par département », ex æquo inclus, sans trou.</td></tr>
+        </tbody>
+      </table>
+      <p>Le motif professionnel « top-N par groupe » combine fenêtre + requête externe, parce que le rang n’existe qu’après le <code>WHERE</code> (voir l’ordre d’exécution) :</p>
+      <pre class="code-exemple"><code>-- L'employé le mieux payé de chaque département
+WITH classes AS (
+  SELECT nom, departement, salaire,
+         ROW_NUMBER() OVER (
+           PARTITION BY departement
+           ORDER BY salaire DESC
+         ) AS rang
+  FROM employes
+)
+SELECT departement, nom, salaire
+FROM classes
+WHERE rang = 1
+ORDER BY salaire DESC;</code></pre>
+      <p>Chez Snowflake, <code>QUALIFY ROW_NUMBER() OVER (…) = 1</code> évite la requête externe ; Oracle et cet atelier demandent la CTE ou la sous-requête ci-dessus. <code>NTILE(4)</code> découpe en quartiles, <code>PERCENT_RANK()</code> donne une position relative entre 0 et 1 : utiles pour segmenter, rares dans les énoncés métier classiques.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>7. Comparer dans le temps : LAG, cumul, part du total</h3>
+      <p class="signal"><strong>Signal :</strong> « par rapport au mois précédent », « évolution », « solde après chaque mouvement », « pourcentage du total ».</p>
+      <pre class="code-exemple"><code>-- Évolution mensuelle : agréger d'abord, comparer ensuite
+WITH mensuel AS (
+  SELECT substr(date_vente, 1, 7) AS mois, SUM(montant) AS ca
+  FROM sh_ventes
+  GROUP BY mois
+)
+SELECT mois, ca,
+       LAG(ca) OVER (ORDER BY mois) AS ca_mois_precedent,
+       100.0 * (ca - LAG(ca) OVER (ORDER BY mois))
+             / LAG(ca) OVER (ORDER BY mois) AS variation_pct
+FROM mensuel
+ORDER BY mois;</code></pre>
+      <pre class="code-exemple"><code>-- Solde cumulé compte par compte, ligne à ligne
+SELECT compte_id, date_transaction, montant,
+       SUM(montant) OVER (
+         PARTITION BY compte_id
+         ORDER BY date_transaction, id
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS solde_cumule
+FROM transactions_bancaires
+ORDER BY compte_id, date_transaction, id;</code></pre>
+      <p><code>LEAD</code> lit la ligne suivante (délai avant le prochain événement, par exemple). Pour une part du total, <code>ca / SUM(ca) OVER ()</code> — ou <code>OVER (PARTITION BY canal)</code> pour une part dans chaque canal. Deux vigilances : <code>LAG</code> sur une série mensuelle suppose qu’aucun mois ne manque, sinon « le précédent » est le dernier mois <em>présent</em>, pas le mois calendaire précédent ; et toute comparaison temporelle exige un tri total et déterministe, clé de départage comprise.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>8. GROUP BY, HAVING et agrégats conditionnels</h3>
+      <p><code>WHERE</code> filtre avant regroupement, <code>HAVING</code> après : « les clients ayant au moins 2 commandes livrées » est un <code>HAVING COUNT(*) &gt;= 2</code> sur les commandes livrées, pas un <code>WHERE</code>. Et pour ventiler un même agrégat par statut sans multiplier les jointures, l’agrégat conditionnel est l’outil de pivot du quotidien :</p>
+      <pre class="code-exemple"><code>SELECT c.nom,
+       COUNT(*) AS commandes,
+       SUM(CASE WHEN co.statut = 'livrée'  THEN 1 ELSE 0 END) AS livrees,
+       SUM(CASE WHEN co.statut = 'annulée' THEN 1 ELSE 0 END) AS annulees
+FROM clients c
+JOIN commandes co ON co.client_id = c.id
+GROUP BY c.nom
+HAVING livrees &gt;= 2
+ORDER BY livrees DESC;</code></pre>
+      <p>À connaître aussi : <code>COUNT(colonne)</code> ignore les NULL alors que <code>COUNT(*)</code> compte les lignes — décisif après un <code>LEFT JOIN</code> pour compter « 0 commande » plutôt que 1. <code>COUNT(DISTINCT …)</code> corrige les doublons d’une jointure <code>1 → N</code>. Et <code>AVG</code> ignore les NULL : une moyenne de satisfaction sur <code>tickets_support.satisfaction</code> exclut les tickets sans note, ce qui est généralement voulu, mais doit être un choix, pas une surprise.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>9. Empiler, croiser, comparer une table à elle-même</h3>
+      <p><strong>UNION ALL</strong> empile des résultats de même forme : c’est le motif des trois canaux TPC-DS. Préfère <code>UNION ALL</code> à <code>UNION</code> sauf si tu veux explicitement dédoublonner — le tri de dédoublonnage coûte cher et masque souvent une erreur de grain.</p>
+      <pre class="code-exemple"><code>SELECT 'magasin'   AS canal, SUM(montant - remise) AS net FROM ds_ventes_magasin
+UNION ALL
+SELECT 'web',                SUM(montant - remise)        FROM ds_ventes_web
+UNION ALL
+SELECT 'catalogue',          SUM(montant - remise)        FROM ds_ventes_catalogue;</code></pre>
+      <p><strong>Auto-jointure</strong> : la même table sous deux alias, pour le manager de chaque employé (<code>employes e LEFT JOIN employes m ON m.id = e.manager_id</code>) ou pour comparer deux lignes d’une même table. <strong>CASE</strong> classe ligne par ligne (« tranche de CA », « en retard / à jour ») et, combiné à <code>SUM</code>, devient l’agrégat conditionnel ci-dessus. <strong>COALESCE</strong> remplace un NULL par une valeur métier — à réserver aux affichages et aux calculs où « absent = 0 » est une règle explicite, jamais pour faire taire un NULL incompris.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>Récapitulatif décisionnel</h3>
+      <table class="tableau-guide">
+        <thead><tr><th>Besoin</th><th>Outil</th><th>Signal dans l’énoncé</th><th>Piège principal</th></tr></thead>
+        <tbody>
+          <tr><td>Afficher les colonnes d’une table liée</td><td><code>JOIN</code></td><td>« le nom du client de chaque… »</td><td>Doublons si la liaison est <code>1 → N</code> et qu’on compte ensuite.</td></tr>
+          <tr><td>Tester qu’une ligne liée existe ou non</td><td><code>EXISTS</code> / <code>NOT EXISTS</code></td><td>« qui n’ont jamais… », « au moins une fois »</td><td><code>NOT IN</code> avec des NULL ne renvoie rien.</td></tr>
+          <tr><td>Comparer à une moyenne, un maximum calculé</td><td>Sous-requête scalaire ou corrélée</td><td>« supérieur à la moyenne de… »</td><td>Corrélation coûteuse ; préférer CTE ou fenêtre si la valeur doit aussi s’afficher.</td></tr>
+          <tr><td>Combiner deux totaux de branches différentes</td><td>CTE pré-agrégées, puis jointure</td><td>« CA et total facturé par client »</td><td>Double comptage par produit croisé partiel.</td></tr>
+          <tr><td>Raisonner en étapes nommées</td><td><code>WITH … AS</code></td><td>« d’abord…, puis… »</td><td>Aucun : c’est la forme de référence dès que ça se complexifie.</td></tr>
+          <tr><td>Parcourir une hiérarchie</td><td>CTE récursive</td><td>Manager, catégorie parente, arbre</td><td>Oublier la condition d’arrêt (les racines) ou créer un cycle.</td></tr>
+          <tr><td>Garder chaque ligne + calcul de groupe</td><td>Fenêtre <code>OVER (PARTITION BY …)</code></td><td>« pour chacun, afficher aussi… »</td><td>Filtrer sur le résultat exige une requête externe.</td></tr>
+          <tr><td>Top-N par groupe</td><td><code>ROW_NUMBER()</code> + CTE filtrée</td><td>« le meilleur de chaque… »</td><td>Ex æquo non départagés ; choisir <code>RANK</code>/<code>DENSE_RANK</code> en connaissance de cause.</td></tr>
+          <tr><td>Évolution, cumul, moyenne mobile</td><td><code>LAG</code>/<code>LEAD</code>, <code>SUM/AVG OVER</code> avec cadre</td><td>« par rapport au précédent », « cumulé »</td><td>Cadre par défaut <code>RANGE</code> et ex æquo ; mois manquants dans la série.</td></tr>
+          <tr><td>Réduire à une ligne par groupe, filtrer les groupes</td><td><code>GROUP BY</code> + <code>HAVING</code></td><td>« par client », « au moins 3… »</td><td>Confondre <code>WHERE</code> (avant) et <code>HAVING</code> (après).</td></tr>
+          <tr><td>Empiler des canaux ou des périodes</td><td><code>UNION ALL</code></td><td>« magasin, web et catalogue réunis »</td><td><code>UNION</code> dédoublonne en silence et coûte un tri.</td></tr>
+        </tbody>
+      </table>
+      <p>La démarche complète, devant un cas réel : identifie le <strong>grain</strong> du résultat attendu (une ligne par quoi ?), repère sur le schéma les cardinalités des liaisons à traverser, choisis l’outil avec le tableau ci-dessus, puis vérifie le nombre de lignes avant et après chaque jointure. C’est ce contrôle de grain, plus que la syntaxe, qui distingue une requête juste d’une requête plausible.</p>
+    </div>
+  </div>
+</section>
+
 <section class="panneau-onglet" id="panneau-tables" role="tabpanel" aria-labelledby="onglet-tables" hidden>
   <div class="barre-retour">
     <h2>Tables</h2>
+    <button type="button" class="bouton" id="bouton-voir-schemas">Voir les schémas de liaison</button>
     <button type="button" class="bouton principal" id="bouton-retour-exercice">← Retour à l’exercice</button>
   </div>
   <div class="atelier schema-pleine">
@@ -1132,9 +1467,9 @@ document.getElementById("telecharger-donnees").addEventListener("click", functio
 </script>
 <script>
 "use strict";
-/* ============ Onglets : Exercices / Tables / Aide ============ */
+/* ============ Onglets : Exercices / Schémas / Tables / Aide ============ */
 function activerOnglet(nom, defiler){
-  ["exercices","tables","aide"].forEach(function(n){
+  ["exercices","schemas","tables","aide"].forEach(function(n){
     var bouton = document.getElementById("onglet-" + n);
     var panneau = document.getElementById("panneau-" + n);
     if(bouton){
@@ -1143,10 +1478,15 @@ function activerOnglet(nom, defiler){
     }
     if(panneau) panneau.hidden = n !== nom;
   });
+  if(nom === "schemas" && window.dessinerLiaisonsSchema)
+    requestAnimationFrame(window.dessinerLiaisonsSchema);
   if(defiler !== false) window.scrollTo({top:0, behavior:"auto"});
 }
 Array.prototype.forEach.call(document.querySelectorAll(".onglet-principal"), function(b){
   b.addEventListener("click", function(){ activerOnglet(b.dataset.onglet); });
+});
+document.getElementById("bouton-voir-schemas").addEventListener("click", function(){
+  activerOnglet("schemas");
 });
 document.getElementById("bouton-retour-exercice").addEventListener("click", function(){
   activerOnglet("exercices", false);
@@ -1448,6 +1788,248 @@ bascule.addEventListener("click", function(){
   if(!suggestionsActives) fermerSuggestions();
   editeur.focus();
 });
+</script>
+<script>
+"use strict";
+/* ============ Page Schémas : diagrammes de liaison par base ============
+   Générés depuis TABLES (même source que les onglets Exercices et Tables) :
+   chaque colonne dont le rôle dit « clé étrangère vers X.id » devient une
+   liaison. Aucune liaison n'est recopiée à la main. */
+var ORDRE_BASES = ["Oracle CO", "Oracle HR", "Oracle OE", "Oracle PM", "Oracle SH",
+  "Snowflake TPC-H", "Snowflake TPC-DS", "DBeaver · Chinook", "Sakila · locations",
+  "Banque et finance", "Support et produit"];
+var NOTES_BASES = {
+  "Oracle CO": "Le cœur transactionnel de l’atelier : <strong>clients → commandes → lignes_commande ← produits</strong>. Une commande a plusieurs lignes, chaque ligne vise un produit : le montant d’une commande n’existe nulle part, il se calcule par <code>SUM(quantite * prix_unitaire)</code> sur ses lignes. <code>magasins</code> se branche par les stocks (un produit dans plusieurs magasins, un magasin stocke plusieurs produits : table de jonction <code>stocks_magasin</code>) et par les expéditions. <code>clients</code>, <code>produits</code> et <code>magasins</code> servent ensuite de socle à presque toutes les autres bases.",
+  "Oracle HR": "Deux structures différentes : une <strong>chaîne géographique</strong> <code>hr_regions → hr_pays → hr_lieux → hr_departements</code>, et une <strong>hiérarchie</strong> <code>employes.manager_id → employes.id</code> (auto-référence, à parcourir en CTE récursive ou auto-jointure). <code>hr_departements.manager_id</code> peut être NULL : département sans manager. Deux liaisons se font par valeur, sans clé étrangère déclarée : <code>hr_historique.poste_code = hr_postes.code</code> et <code>employes.departement = hr_departements.nom</code> — vérifie toujours la couverture avant de joindre dessus.",
+  "Oracle OE": "La logistique : <code>oe_entrepots</code> reçoit les inventaires et les retours fournisseurs, tous deux rattachés aussi à <code>produits</code> (socle). <code>oe_categories.parent_id</code> est une hiérarchie auto-référencée comme celle des managers. <code>oe_promotions</code> est une table de référence sans clé étrangère : elle ne se rattache que par sa période de validité (<code>date_debut</code> / <code>date_fin</code>), donc par une jointure d’intervalle, pas d’égalité.",
+  "Oracle PM": "Quatre tables satellites autour de <code>produits</code> (socle) : descriptions par langue, médias, documents et campagnes. Motif classique <code>1 → N</code> répété : joindre deux de ces tables entre elles via le produit multiplierait les lignes — agrège chacune au grain du produit avant de les combiner.",
+  "Oracle SH": "Un schéma en étoile : la table de faits <code>sh_ventes</code> au centre, rattachée aux dimensions <code>clients</code> et <code>produits</code> (socle), <code>sh_canaux</code> et <code>sh_promotions</code> (nullable : vente sans promotion). <code>sh_couts</code> croise produit × canal. <code>sh_temps</code> et <code>sh_pays</code> sont des dimensions de référence sans clé étrangère déclarée : jointure par valeur (<code>date_jour</code>, nom de pays) possible, mais leur couverture dans les données réduites est partielle — contrôle-la avant de t’appuyer dessus.",
+  "Snowflake TPC-H": "La seule base entièrement autonome de l’atelier, sans socle partagé : <code>tpch_regions → tpch_nations</code>, puis fournisseurs et clients par nation. <code>tpch_offres</code> est la table de jonction pièces × fournisseurs (qui fournit quoi, à quel coût, avec quel stock). La chaîne commerciale <code>tpch_clients → tpch_commandes → tpch_lignes</code> reprend le motif commandes/lignes, chaque ligne visant une pièce <em>et</em> un fournisseur.",
+  "Snowflake TPC-DS": "Trois canaux de vente parallèles — magasin, web, catalogue — chacun avec sa table de retours rattachée à la vente d’origine : c’est le terrain naturel de <code>UNION ALL</code> pour réunir les canaux au même grain. Le socle <code>clients</code> / <code>produits</code> / <code>magasins</code> est partagé avec les autres bases. <code>ds_dates</code>, <code>ds_promotions</code>, <code>ds_raisons_retour</code> et <code>ds_entrepots</code> sont des références sans clé étrangère : <code>ds_ventes_web.entrepot = ds_entrepots.nom</code> et le <code>motif</code> des retours renvoie à <code>ds_raisons_retour.motif</code>, par valeur.",
+  "DBeaver · Chinook": "Le magasin de musique de DBeaver : <code>artistes → albums → pistes</code>, puis <code>factures_musique → lignes_facture_musique → pistes</code>. <code>pistes_playlist</code> est la jonction <code>N ↔ N</code> entre playlists et pistes, avec la position dans la playlist. Adaptation de l’atelier : les factures pointent vers <code>clients</code> (socle), tandis que <code>clients_musique</code> reste rattachée à son conseiller <code>employes_musique</code>, elle-même hiérarchique. <code>types_media</code> n’a aucune liaison déclarée ici.",
+  "Sakila · locations": "Chaîne courte et lisible : <code>films → locations_films → paiements_location</code>, la location se rattachant aussi au client et au magasin (socle). <code>date_retour</code> NULL signifie « pas encore rendu » : c’est un état métier porté par un NULL, à tester avec <code>IS NULL</code>, jamais avec <code>= NULL</code>.",
+  "Banque et finance": "Le client (socle) détient des comptes, chaque compte porte ses mouvements signés — crédits positifs, débits négatifs : le solde cumulé est une somme fenêtre sur <code>transactions_bancaires</code>. <code>factures_clients</code> se rattache directement au client, en parallèle des commandes : c’est la deuxième branche <code>1 → N</code> du piège de double comptage décrit dans la méthode ci-dessous.",
+  "Support et produit": "Quatre usages rattachés au socle <code>clients</code> / <code>employes</code> : tickets de support (client + employé traitant), sessions web et leurs événements (<code>sessions_web → evenements_web</code>, <code>client_id</code> nullable pour les visiteurs anonymes), abonnements SaaS et congés des employés. Le NULL de <code>sessions_web.client_id</code> et celui de <code>tickets_support.satisfaction</code> sont des informations, pas des erreurs."
+};
+var baseSchemaAffichee = "Oracle CO";
+var tableSchemaSelectionnee = null;
+
+function liaisonsDe(t){
+  var res = [];
+  t.colonnes.forEach(function(c){
+    var m = /clé étrangère vers ([a-z0-9_]+)\.([a-z0-9_]+)/.exec(c.role || "");
+    if(m) res.push({enfant:t.nom, colonne:c.nom, parent:m[1], colonneParent:m[2],
+      nullable:/NULL/.test(c.role)});
+  });
+  return res;
+}
+function tableParNom(nom){
+  for(var i = 0; i < TABLES.length; i++) if(TABLES[i].nom === nom) return TABLES[i];
+  return null;
+}
+function basesPresentes(){
+  return ORDRE_BASES.filter(function(u){
+    return TABLES.some(function(t){ return t.univers === u; });
+  });
+}
+function afficherSelecteurSchemas(){
+  document.getElementById("schema-selecteur").innerHTML = basesPresentes().map(function(u){
+    var n = TABLES.filter(function(t){ return t.univers === u; }).length;
+    return '<button type="button" class="schema-chip' + (u === baseSchemaAffichee ? " actif" : "") +
+      '" data-base-schema="' + echapper(u) + '" aria-pressed="' + (u === baseSchemaAffichee) + '">' +
+      echapper(u) + ' <span>' + n + ' tables</span></button>';
+  }).join("");
+}
+function carteSchema(t, socle, isolee){
+  var liaisons = {};
+  liaisonsDe(t).forEach(function(l){ liaisons[l.colonne] = l; });
+  var cols = t.colonnes.map(function(c){
+    var badge = "", vers = "";
+    if(c.role === "clé primaire") badge = ' <span class="badge-cle pk">PK</span>';
+    if(liaisons[c.nom]){
+      badge = ' <span class="badge-cle fk">FK</span>';
+      vers = ' <span class="vers">→ ' + echapper(liaisons[c.nom].parent) + '.' +
+        echapper(liaisons[c.nom].colonneParent) + '</span>' +
+        (liaisons[c.nom].nullable ? ' <span class="type">(NULL possible)</span>' : '');
+    }
+    return '<li><b>' + echapper(c.nom) + '</b> <span class="type">' + echapper(c.type) + '</span>' +
+      badge + vers + '</li>';
+  }).join("");
+  return '<article class="schema-table' + (socle ? " socle" : "") + '" tabindex="0" role="button" ' +
+    'aria-pressed="false" data-table-schema="' + echapper(t.nom) + '" ' +
+    'aria-label="Table ' + echapper(t.nom) + (socle ? ", socle partagé depuis " + echapper(t.univers) : "") +
+    '. Cliquer pour surligner ses liaisons.">' +
+    '<h4>' + echapper(t.nom) + (socle ? ' <span class="badge-cle socle">socle · ' + echapper(t.univers) + '</span>' : '') + '</h4>' +
+    '<p class="schema-desc">' + echapper(t.description) + '</p>' +
+    (isolee ? '<p class="schema-desc"><strong>Référence sans clé étrangère déclarée</strong> dans l’atelier.</p>' : '') +
+    '<ul>' + cols + '</ul></article>';
+}
+function afficherSchema(){
+  afficherSelecteurSchemas();
+  var u = baseSchemaAffichee;
+  var tablesBase = TABLES.filter(function(t){ return t.univers === u; });
+  var nomsBase = {};
+  tablesBase.forEach(function(t){ nomsBase[t.nom] = true; });
+  var liaisons = [];
+  tablesBase.forEach(function(t){ liaisons = liaisons.concat(liaisonsDe(t)); });
+  var socle = [];
+  liaisons.forEach(function(l){
+    if(!nomsBase[l.parent] && socle.indexOf(l.parent) === -1) socle.push(l.parent);
+  });
+  var noeuds = socle.map(function(n){ return {t:tableParNom(n), socle:true}; })
+    .concat(tablesBase.map(function(t){ return {t:t, socle:false}; }));
+  /* Profondeur : les tables référencées d'abord, leurs enfants ensuite. */
+  var profondeur = {};
+  noeuds.forEach(function(n){ profondeur[n.t.nom] = n.socle ? -1 : 0; });
+  for(var passe = 0; passe < noeuds.length; passe++){
+    liaisons.forEach(function(l){
+      if(l.enfant !== l.parent && profondeur[l.enfant] !== undefined &&
+         profondeur[l.parent] !== undefined &&
+         profondeur[l.enfant] < profondeur[l.parent] + 1)
+        profondeur[l.enfant] = profondeur[l.parent] + 1;
+    });
+  }
+  noeuds.sort(function(a, b){
+    if(profondeur[a.t.nom] !== profondeur[b.t.nom])
+      return profondeur[a.t.nom] - profondeur[b.t.nom];
+    return TABLES.indexOf(a.t) - TABLES.indexOf(b.t);
+  });
+  var reliees = {};
+  liaisons.forEach(function(l){ reliees[l.enfant] = true; reliees[l.parent] = true; });
+  var cartes = noeuds.map(function(n){
+    return carteSchema(n.t, n.socle, !n.socle && !reliees[n.t.nom]);
+  }).join("");
+  var lignesLiaisons = liaisons.map(function(l){
+    var lecture = l.enfant === l.parent
+      ? 'auto-référence : chaque ligne de <code>' + echapper(l.enfant) + '</code> peut pointer vers une autre ligne de la même table'
+      : 'plusieurs lignes de <code>' + echapper(l.enfant) + '</code> pour une ligne de <code>' + echapper(l.parent) + '</code>' +
+        (nomsBase[l.parent] ? '' : ' (socle partagé)') +
+        (l.nullable ? ' ; la clé peut être NULL' : '');
+    return '<div class="liaison-ligne"><code>' + echapper(l.enfant) + '.' + echapper(l.colonne) +
+      ' → ' + echapper(l.parent) + '.' + echapper(l.colonneParent) + '</code>' +
+      '<span class="lecture">' + lecture + '</span>' +
+      '<span class="jointure">Jointure : <code>JOIN ' + echapper(l.parent) + ' ON ' +
+      echapper(l.parent) + '.' + echapper(l.colonneParent) + ' = ' +
+      echapper(l.enfant) + '.' + echapper(l.colonne) + '</code></span></div>';
+  }).join("");
+  /* Références entrantes depuis les autres bases, pour les tables du socle. */
+  var entrantes = tablesBase.map(function(t){
+    var sources = [];
+    TABLES.forEach(function(autre){
+      if(autre.univers === u) return;
+      liaisonsDe(autre).forEach(function(l){
+        if(l.parent === t.nom && sources.indexOf(autre.nom) === -1) sources.push(autre.nom);
+      });
+    });
+    return sources.length
+      ? '<code>' + echapper(t.nom) + '</code> est aussi référencée par ' + sources.length +
+        ' table' + (sources.length > 1 ? 's' : '') + ' d’autres bases (' +
+        sources.map(echapper).join(', ') + ').'
+      : "";
+  }).filter(Boolean).join(" ");
+  document.getElementById("schema-contenu").innerHTML =
+    '<div class="schema-entete"><h3>' + echapper(u) + '</h3>' +
+    '<p>' + tablesBase.length + ' tables · ' + liaisons.length + ' liaison' +
+    (liaisons.length > 1 ? 's' : '') + ' par clé étrangère' +
+    (socle.length ? ' · socle partagé : ' + socle.map(echapper).join(', ') : ' · base autonome, sans socle partagé') +
+    '. Les tables sont ordonnées des référencées vers celles qui les référencent.</p></div>' +
+    '<div class="schema-diagramme" id="schema-diagramme">' +
+    '<svg class="schema-lignes" id="schema-lignes" aria-hidden="true"></svg>' +
+    '<div class="schema-grille">' + cartes + '</div></div>' +
+    '<div class="schema-liaisons"><h4>Liaisons de ' + echapper(u) + ', une par une</h4>' +
+    '<p>Sens de lecture : la clé étrangère est portée par la table du côté « plusieurs ».</p>' +
+    lignesLiaisons +
+    '<p class="schema-notes">' + (NOTES_BASES[u] || "") + '</p>' +
+    (entrantes ? '<p class="schema-notes">' + entrantes + '</p>' : '') +
+    '</div>';
+  tableSchemaSelectionnee = null;
+  requestAnimationFrame(dessinerLiaisonsSchema);
+}
+function dessinerLiaisonsSchema(){
+  var diagramme = document.getElementById("schema-diagramme");
+  var svg = document.getElementById("schema-lignes");
+  if(!diagramme || !svg) return;
+  var panneau = document.getElementById("panneau-schemas");
+  if(panneau && panneau.hidden) return;
+  var zone = diagramme.getBoundingClientRect();
+  if(zone.width < 10) return;
+  svg.setAttribute("viewBox", "0 0 " + zone.width + " " + zone.height);
+  var centres = {};
+  Array.prototype.forEach.call(diagramme.querySelectorAll("[data-table-schema]"), function(carte){
+    var r = carte.getBoundingClientRect();
+    centres[carte.dataset.tableSchema] = {
+      x: r.left - zone.left + r.width / 2,
+      y: r.top - zone.top + r.height / 2
+    };
+  });
+  var tablesBase = TABLES.filter(function(t){ return t.univers === baseSchemaAffichee; });
+  var traits = "";
+  tablesBase.forEach(function(t){
+    liaisonsDe(t).forEach(function(l){
+      if(l.enfant === l.parent) return;
+      var a = centres[l.enfant], b = centres[l.parent];
+      if(!a || !b) return;
+      var classe = "";
+      if(tableSchemaSelectionnee)
+        classe = (l.enfant === tableSchemaSelectionnee || l.parent === tableSchemaSelectionnee)
+          ? "surligne" : "estompe";
+      traits += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y +
+        '" class="' + classe + '"></line>';
+    });
+  });
+  svg.innerHTML = traits;
+}
+window.dessinerLiaisonsSchema = dessinerLiaisonsSchema;
+function basculerSelectionSchema(nom){
+  tableSchemaSelectionnee = tableSchemaSelectionnee === nom ? null : nom;
+  var voisines = {};
+  if(tableSchemaSelectionnee){
+    TABLES.forEach(function(t){
+      liaisonsDe(t).forEach(function(l){
+        if(l.enfant === tableSchemaSelectionnee) voisines[l.parent] = true;
+        if(l.parent === tableSchemaSelectionnee) voisines[l.enfant] = true;
+      });
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-table-schema]"), function(carte){
+    var n = carte.dataset.tableSchema;
+    var selectionnee = n === tableSchemaSelectionnee;
+    carte.classList.toggle("selectionnee", selectionnee);
+    carte.classList.toggle("voisine", !!voisines[n] && !selectionnee);
+    carte.classList.toggle("estompee", !!tableSchemaSelectionnee && !selectionnee && !voisines[n]);
+    carte.setAttribute("aria-pressed", selectionnee ? "true" : "false");
+  });
+  dessinerLiaisonsSchema();
+}
+document.getElementById("schema-selecteur").addEventListener("click", function(ev){
+  var b = ev.target.closest("[data-base-schema]");
+  if(!b) return;
+  baseSchemaAffichee = b.dataset.baseSchema;
+  afficherSchema();
+});
+document.getElementById("schema-contenu").addEventListener("click", function(ev){
+  var carte = ev.target.closest("[data-table-schema]");
+  if(carte) basculerSelectionSchema(carte.dataset.tableSchema);
+});
+document.getElementById("schema-contenu").addEventListener("keydown", function(ev){
+  var carte = ev.target.closest("[data-table-schema]");
+  if(carte && (ev.key === "Enter" || ev.key === " ")){
+    ev.preventDefault();
+    basculerSelectionSchema(carte.dataset.tableSchema);
+  }
+});
+document.getElementById("bouton-retour-exercice-2").addEventListener("click", function(){
+  activerOnglet("exercices", false);
+  document.getElementById("requete").focus({preventScroll:false});
+});
+var minuteurSchema = null;
+window.addEventListener("resize", function(){
+  clearTimeout(minuteurSchema);
+  minuteurSchema = setTimeout(dessinerLiaisonsSchema, 150);
+});
+if(document.fonts && document.fonts.ready)
+  document.fonts.ready.then(function(){ dessinerLiaisonsSchema(); });
+afficherSchema();
 </script>
 </body>
 </html>
